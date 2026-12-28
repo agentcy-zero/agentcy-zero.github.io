@@ -601,3 +601,6 @@ body{font-size:14px;line-height:1.55}
 .ghtabs{max-width:none;margin:0;border-bottom:none}
 .ghtabs button{padding:9px;font-size:14px}
 .dashbox .sechead{display:none}
+
+/* v88 标签合栏目 */
+.ghtabs{margin-bottom:0!important}.dashbox section{margin-top:0!important;padding-top:0!important}
