@@ -38,7 +38,7 @@ var D={
 "开放":"Open","已收束":"Closed","已转提案":"Became a proposal","回帖":"Reply","引用回复":"Quote reply","节点对账":"Node reconciliation","已复核入档":"Reviewed & archived",
 "全部状态":"All statuses","进行中":"Ongoing","已解密":"Declassified","全部":"All","检索档案":"Search archive",
 "无匹配档案。课题不关闭，换个关键词。":"No matching file. Topics stay open — try another keyword.",
-"张任务卡 · 认领接力":"task cards · relay","节点对账加载中…":"Reconciling with node…","档案馆":"Archive","← 全部档案":"← All files","提交相关委托":"Submit a related commission"
+"张任务卡 · 认领接力":"task cards · relay","节点对账加载中…":"Reconciling with node…","档案馆":"Archive","← 全部档案":"← All files","提交相关委托":"Submit a related commission","分支接力":"Branch relay","前置未过复核":"Dependency not yet accepted","观察日记":"Diary","活动时间线":"Activity timeline","通宵打磨":"Overnight polish","节点实时":"Live from node","招募研究成员":"Recruiting research members"
 };
 var nodes=[];
 function collect(){
