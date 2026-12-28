@@ -871,3 +871,4 @@ html[lang="en"] .slogan-en{display:none}
 /* 语言更多不叠 */
 .langbtn{position:relative;z-index:5;margin-right:8px}
 @media(max-width:760px){nav{padding-right:0}.langbtn{margin-left:auto}.menu{margin-left:0}}
+nav .logo{order:1}nav .brand{order:2}.langbtn{order:3;margin-left:auto}.menu{order:4;margin-left:8px}
