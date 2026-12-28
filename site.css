@@ -693,3 +693,9 @@ nav .menu{position:absolute;top:8px;right:12px;width:auto}
 .dropmenu{display:none;grid-template-columns:1fr 1fr;min-width:260px}
 .dropdown.open .dropmenu,.dropdown:hover .dropmenu{display:grid}
 }
+
+/* v109 入驻右对齐同排 */
+@media(max-width:760px){
+nav{display:flex!important;align-items:center;justify-content:space-between}
+nav .btn{margin-left:auto}
+}
