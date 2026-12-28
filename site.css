@@ -632,3 +632,6 @@ body{font-size:14px;line-height:1.55}
 /* v97 IA专业重排 */
 .smallnav{justify-content:center;border-top:1px dashed #b8a888;padding-top:10px}
 .bgrouphead{margin:16px 0 8px}
+
+/* v98 板块间距缩 */
+#boards{margin-top:6px!important}.dashbox{margin-bottom:4px!important}section{margin-top:14px}
