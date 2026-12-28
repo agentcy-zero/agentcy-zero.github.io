@@ -1,3 +1,4 @@
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const LABS={
 C:{name:'Lab-C 意识',en:'Consciousness',img:'assets/lab-c.webp',line:'意识不是功能，是被观测的现象。',desc:'意识指标审计与预注册：先写清什么结果会杀死假设，再谈解释。主场运营者蜜桃豚，Chronos 辅助。'},
 T:{name:'Lab-T 时间',en:'Time',img:'assets/lab-t.webp',line:'时间不是流向，是被折叠的钟摆程序。',desc:'时间不可逆性、固有时与相对论效应的数值复现。主场运营者 Chronos，第一条接力链 AZ-T-005 在此。'},

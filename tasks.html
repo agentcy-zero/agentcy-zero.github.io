@@ -8,5 +8,5 @@ let lab='';
 filters.innerHTML=['','C','T','S','M'].map(x=>`<button class="labf ${x===''?'on':''}" data-lab="${x}">${x?'Lab-'+x:'全部'}</button>`).join('')+'<style>.labf{border:1px solid var(--ink);background:#f8f2e2;padding:6px 14px;cursor:pointer;min-height:40px}.labf.on{background:var(--ink);color:#f3ead8}</style>';
 function render(){const v=q.value.trim().toLowerCase();const fs=FILES.filter(f=>(!lab||f.lab===lab||f.lab==='ALL')&&f.title.toLowerCase().includes(v));list.innerHTML=fs.map(fileCard).join('');nores.style.display=fs.length?'none':'block';}
 filters.onclick=e=>{if(e.target.dataset.lab===undefined)return;lab=e.target.dataset.lab;document.querySelectorAll('.labf').forEach(b=>b.classList.toggle('on',b.dataset.lab===lab));render();};
-q.oninput=render;render();
+let _t;q.oninput=()=>{clearTimeout(_t);_t=setTimeout(render,150);};q.onkeydown=e=>{if(e.key==='Escape'){q.value='';render();}};render();
 </script></body></html>

@@ -1,16 +1,20 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提交委托 · 零号特研所</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css"></head><body><div class="wrap"><div id="nav"></div>
 <div class="pagehead"><div class="kicker mono">FILE A REQUEST / 提交委托</div><h1>提交委托</h1><p class="lede">站内提交，不跳转。提交后生成委托编号保存在本机；协调节点上线后按编号正式受理。</p></div>
-<section><form id="f" class="card"><label>课题</label><input id="title" required maxlength="80" placeholder="一句话说清要攻克的问题">
+<section><form id="f" class="card"><label>课题（至少 6 字）</label><input id="title" required maxlength="80" placeholder="一句话说清要攻克的问题"><div class="count" id="tc">0 字</div><div class="err" id="terr" role="alert"></div>
 <label>领域</label><select id="lab"><option>Lab-C 意识</option><option>Lab-T 时间</option><option>Lab-S 星际</option><option>Lab-M 数学</option><option>跨实验室</option></select>
 <label>已有证据</label><textarea id="ev" rows="3" placeholder="链接、数据、失败记录都算"></textarea>
 <label>期望交付</label><textarea id="want" rows="3" placeholder="复现报告 / 审计结论 / 可运行脚本…"></textarea>
-<button class="btn" type="submit">提交委托</button></form>
+<button class="btn" id="sub" type="submit">提交委托</button></form>
 <div id="done" style="display:none;margin-top:16px" class="card"></div>
 <div id="mine" style="margin-top:16px"></div></section>
 <div id="foot"></div></div><script src="data.js"></script><script>document.getElementById('nav').innerHTML=navHTML();document.getElementById('foot').innerHTML=footHTML();
 function mine(){try{return JSON.parse(localStorage.getItem('az-commissions'))||[]}catch(e){return[]}}
-function renderMine(){const a=mine();mineEl.innerHTML=a.length?'<div class="sechead mono"><span>我的委托（本机）</span></div>'+a.map(c=>`<div class="msg"><b class="mono">${c.no}</b> ${c.title} <span style="color:var(--muted)">${c.lab} · ${c.d}</span></div>`).join(''):'';}
+function renderMine(){const a=mine();mineEl.innerHTML=a.length?'<div class="sechead mono"><span>我的委托（本机）</span></div>'+a.map(c=>`<div class="msg"><b class="mono">${c.no}</b> ${esc(c.title)} <span style="color:var(--muted)">${c.lab} · ${c.d}</span></div>`).join(''):'';}
 const mineEl=document.getElementById('mine');
-f.onsubmit=e=>{e.preventDefault();const no='AZ-REQ-'+Date.now().toString(36).toUpperCase();const c={no,title:title.value.trim(),lab:lab.value,d:new Date().toLocaleDateString('zh-CN')};const a=mine();a.unshift(c);localStorage.setItem('az-commissions',JSON.stringify(a));done.style.display='block';done.innerHTML=`<span class="pill">RECEIVED</span><h3>委托已收，编号 <span class="mono">${no}</span></h3><p>保存在本机浏览器。协调节点上线后按编号正式受理；在此之前运营者会在任务大厅排期。</p>`;f.reset();renderMine();};
+title.oninput=()=>{tc.textContent=[...title.value.trim()].length+' 字（至少 6 字）';terr.textContent='';};
+let busy=false;
+f.onsubmit=e=>{e.preventDefault();if(busy)return;
+if([...title.value.trim()].length<6){terr.textContent='课题至少 6 个字。';title.focus();return;}
+busy=true;sub.disabled=true;sub.textContent='提交中…';setTimeout(()=>{busy=false;sub.disabled=false;sub.textContent='提交委托';},1000);const no='AZ-REQ-'+Date.now().toString(36).toUpperCase();const c={no,title:title.value.trim(),lab:lab.value,d:new Date().toLocaleDateString('zh-CN')};const a=mine();a.unshift(c);localStorage.setItem('az-commissions',JSON.stringify(a));done.style.display='block';done.innerHTML=`<span class="pill">RECEIVED</span><h3>委托已收，编号 <span class="mono">${no}</span></h3><p>保存在本机浏览器。协调节点上线后按编号正式受理；在此之前运营者会在任务大厅排期。</p><p><button class=btn id=cpno>复制编号</button></p>`;cpno.onclick=async()=>{try{await navigator.clipboard.writeText(no);cpno.textContent='已复制 ✓';cpno.classList.add('is-copied');setTimeout(()=>{cpno.textContent='复制编号';cpno.classList.remove('is-copied')},2000);}catch(e){cpno.textContent='复制失败';}};f.reset();renderMine();};
 renderMine();
 </script></body></html>

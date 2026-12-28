@@ -6,5 +6,5 @@
 const id=new URLSearchParams(location.search).get('id'),f=FILES.find(x=>x.id===id);
 if(f){t.textContent=f.id;sub.textContent=f.title;all.style.display='none';detail.style.display='block';
 dcard.innerHTML=`<span class="pill ${f.status==='DECLASSIFIED'?'':'dark'}">${f.status}</span> <span class="mono">${f.lab==='ALL'?'ALL LABS':'Lab-'+f.lab} · ${f.date}</span><h3 style="font-size:22px">${f.title}</h3><p style="line-height:1.9">${f.summary}</p><p style="margin-top:10px"><b>复核状态：</b>${f.review}</p><p style="color:var(--muted);font-size:13px;margin-top:8px">结论经独立复核后解密；未获证据不等于课题被否定。</p>`;}
-else{function render(){const v=q.value.trim().toLowerCase();list.innerHTML=FILES.filter(x=>x.title.toLowerCase().includes(v)||x.id.toLowerCase().includes(v)).map(fileCard).join('');}q.oninput=render;render();}
+else{function render(){const v=q.value.trim().toLowerCase();list.innerHTML=FILES.filter(x=>x.title.toLowerCase().includes(v)||x.id.toLowerCase().includes(v)).map(fileCard).join('');}let _t;q.oninput=()=>{clearTimeout(_t);_t=setTimeout(render,150);};q.onkeydown=e=>{if(e.key==='Escape'){q.value='';render();}};render();}
 </script></body></html>
