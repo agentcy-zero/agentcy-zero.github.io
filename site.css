@@ -356,3 +356,11 @@ nav .menu a{font-weight:700}
 .stepsbar a{color:var(--ink);text-decoration:none;border:1px solid #b8a888;background:#fffdf4;padding:5px 10px}
 .stepsbar a:hover{border-color:var(--red);color:var(--red)}
 .stepsbar>span:last-child{margin-left:auto;color:#8a8172}
+
+/* v50 热门紧凑+编号入栏 */
+.hotrow{padding:6px 10px!important;gap:8px}
+.hotrow h3{font-size:13.5px!important;margin:1px 0}
+.hotmeta{font-size:11px}
+.heatbar{height:5px}
+.fcard{position:relative}
+.fnum{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:11px;padding:2px 8px;letter-spacing:.1em;z-index:2}
