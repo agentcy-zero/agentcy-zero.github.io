@@ -845,3 +845,10 @@ form.card,#reg,.msg{margin-left:auto!important;margin-right:auto!important}
 /* 术语两栏 */
 .glossary,.gloss{columns:2;column-gap:32px;line-height:1.9}
 @media(max-width:760px){.glossary,.gloss{columns:1}}
+
+/* 中/EN 翻译按钮 */
+.langbtn{margin-left:10px;background:transparent;border:1.5px solid var(--ink);color:var(--ink);padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px;white-space:nowrap}
+.langbtn:hover{background:var(--ink);color:#f3ead8}
+@media(max-width:760px){.langbtn{padding:4px 9px;font-size:12px;min-height:32px}}
+html[lang="en"] .slogan-en{display:none}
+@media(max-width:760px){nav .brand{min-width:0;flex:1}nav .brand span{white-space:normal!important;line-height:1.3}nav .btn{padding:8px 10px}}
