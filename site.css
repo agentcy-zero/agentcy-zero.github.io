@@ -658,3 +658,8 @@ body{font-size:14px;line-height:1.55}
 .menu{overflow:visible!important;flex-wrap:wrap}
 .dropmenu{position:absolute;right:0;top:100%}
 }
+
+/* v103 手机菜单显示 */
+@media(max-width:760px){
+nav .menu{display:flex!important;gap:10px;font-size:13px;padding:6px 0}
+}
