@@ -461,3 +461,11 @@ nav .menu a{font-weight:700}
 .slogan{font-size:26px!important}
 .lede{font-size:14.5px}
 }
+
+/* v68 新手上导读热门并排条框 */
+.dashbox{border:none;background:transparent;padding:0}
+.ghrow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.guide3{grid-template-columns:1fr}
+.guide3 a{border:1px dashed #8a7a5c;box-shadow:none}
+.hotrow{border:1px dashed #8a7a5c!important}
+@media(max-width:760px){.ghrow{grid-template-columns:1fr}}
