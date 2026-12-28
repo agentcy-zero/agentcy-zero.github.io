@@ -552,3 +552,9 @@ nav .menu a{font-weight:700}
 .heroright{padding-top:64px}
 .hero img.title{width:min(480px,100%)!important}
 @media(max-width:760px){.herotop{grid-template-columns:1fr}.heroright{padding-top:0}}
+
+/* v82 导读热门标签页统一行 */
+.ghrow{grid-template-columns:1fr!important}
+.ghtabs{display:flex!important;max-width:520px}
+.dashbox>section:nth-of-type(2){display:none}
+.guide3 a,.hotrow{min-height:64px;box-sizing:border-box}
