@@ -535,3 +535,7 @@ nav .menu a{font-weight:700}
 .hero .quote{grid-column:1;grid-row:6}
 .hero>div:first-child .mono{grid-column:1;grid-row:5}
 }
+
+/* v78 上方小字回原位 */
+.hero .kicker{grid-column:1/-1!important;grid-row:1}
+.hero .docno{grid-column:1/-1!important;grid-row:2;justify-self:start}
