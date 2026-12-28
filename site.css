@@ -469,3 +469,9 @@ nav .menu a{font-weight:700}
 .guide3 a{border:1px dashed #8a7a5c;box-shadow:none}
 .hotrow{border:1px dashed #8a7a5c!important}
 @media(max-width:760px){.ghrow{grid-template-columns:1fr}}
+
+/* v69 并排防挤压 */
+.ghrow>*{min-width:0}
+.hotrow{display:grid;grid-template-columns:34px 1fr 92px;align-items:center}
+.hotrow h3{word-break:normal}
+@media(max-width:760px){.ghrow{grid-template-columns:1fr!important}.ghtabs{display:flex}}
