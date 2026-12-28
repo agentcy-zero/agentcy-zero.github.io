@@ -913,3 +913,5 @@ nav .logo{order:1}nav .brand{order:2}.langbtn{order:3;margin-left:auto}.menu{ord
 .azthread{margin-left:auto;margin-right:auto}
 
 .caret{display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor;vertical-align:middle;margin-left:2px;transition:transform .15s}.dropdown.open .caret{transform:rotate(180deg)}
+
+#aztasks p{display:flex;flex-wrap:wrap;align-items:center;gap:6px}#aztasks button{min-height:32px;padding:2px 12px;vertical-align:middle}
