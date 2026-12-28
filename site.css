@@ -669,3 +669,9 @@ nav .menu{display:flex!important;gap:10px;font-size:13px;padding:6px 0}
 nav{flex-wrap:wrap}
 nav .menu{order:3;width:100%;justify-content:space-between;border-top:1px dashed #b8a888;padding:8px 2px;font-size:13.5px}
 }
+
+/* v105 手机菜单横排 */
+@media(max-width:760px){
+nav{display:block!important}
+nav .menu{display:flex!important;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin:0;width:100%}
+}
