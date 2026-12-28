@@ -840,3 +840,4 @@ form.card,#reg,.msg{margin-left:auto!important;margin-right:auto!important}
 /* 编号进深栏图标24 */
 .fcard::before{top:3px!important;left:6px!important}
 .fcard .labic svg,.fcard svg.ic{width:24px!important;height:24px!important}
+.fcard::before{top:-24px!important;left:6px!important}
