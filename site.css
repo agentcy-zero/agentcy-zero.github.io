@@ -406,3 +406,6 @@ nav .menu a{font-weight:700}
 .steps3{border:none;background:transparent}
 .steps3 a{padding:12px 4px}
 .steps3 b{font-size:16px}
+
+/* v60 名录去首字 */
+#operators .letter{display:none}
