@@ -8,21 +8,21 @@
 <style>
 :root{--ink:#221d16;--muted:#6b6050;--red:#b3372c;--line:#b8a67f;--card:#f6efdb}
 *{box-sizing:border-box;margin:0}
-body{color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55;background:#f1e7d0 url(assets/paper.webp) center/cover fixed}
+body{color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55;background:linear-gradient(#f3ead8d9,#f3ead8d9),url(assets/paper.webp) center/cover fixed}
 .mono{font-family:"Courier New",ui-monospace,monospace}
 .wrap{max-width:1280px;margin:0 auto;padding:0 20px 90px}
-nav{display:flex;align-items:center;gap:22px;border-bottom:2px solid var(--ink);padding:12px 0;flex-wrap:wrap}
-nav img.logo{width:52px;height:52px;mix-blend-mode:multiply}
+nav{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;border-bottom:2px solid var(--ink);padding:12px 0}
+nav img.logo{width:46px;height:46px;mix-blend-mode:multiply}
 nav .brand b{font-size:21px;letter-spacing:.06em}
 nav .brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em}
-nav .menu{display:flex;gap:26px;margin-left:auto;font-size:14px}
+nav .menu{display:flex;gap:16px;white-space:nowrap;margin-left:auto;font-size:13px}
 nav .menu a{color:var(--ink);text-decoration:none;letter-spacing:.06em}
 nav .menu a:hover{border-bottom:2px solid var(--red)}
-.fileno{border:1px solid var(--ink);padding:5px 12px;font-size:12px;letter-spacing:.1em}
+.fileno{border:1px solid var(--ink);padding:4px 9px;white-space:nowrap;font-size:12px;letter-spacing:.1em}
 .barcode{height:16px;margin-top:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px)}
-.btn{background:var(--ink);color:#f3ead8;padding:9px 18px;text-decoration:none;font-size:14px;letter-spacing:.08em}
+.btn{background:var(--ink);color:#f3ead8;padding:9px 14px;white-space:nowrap;text-decoration:none;font-size:14px;letter-spacing:.08em}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:34px;padding:30px 0 8px;align-items:start}
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;padding:20px 0 4px;align-items:start}
 .kicker{font-size:12px;letter-spacing:.22em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px}
 .docno{display:inline-block;border:1px solid var(--red);color:var(--red);padding:1px 10px;font-size:12px;letter-spacing:.12em;margin:12px 0}
 .hero img.title{width:100%;mix-blend-mode:multiply;display:block}
@@ -36,14 +36,14 @@ nav .menu a:hover{border-bottom:2px solid var(--red)}
 .mapbox{position:relative}
 .mapbox img.plan{width:100%;display:block}
 .mapbox canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply}
-.tag{position:absolute;transform:translate(-50%,-50%);background:#221d16d9;color:#f3ead8;font-size:11px;padding:1px 7px;white-space:nowrap}
+.tag{position:absolute;transform:translate(-50%,-50%);background:#221d16b3;color:#f3ead8;font-size:10px;padding:0 6px;white-space:nowrap}
 .tag b{color:#e8c56a}
-img.stamp{position:absolute;top:-34px;right:-14px;width:min(300px,42%);transform:rotate(3deg);mix-blend-mode:multiply;pointer-events:none;z-index:3}
+img.stamp{position:absolute;top:-46px;right:-10px;width:min(250px,36%);transform:rotate(3deg);mix-blend-mode:multiply;pointer-events:none;z-index:3}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:9px 12px;border-top:1px solid var(--ink);align-items:center}
 .demo{background:var(--ink);color:#f3ead8;padding:1px 9px;letter-spacing:.1em}
-section{margin:38px 0}
+section{margin:26px 0}
 .sechead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:18px;font-size:13px;letter-spacing:.18em}
-.labsrow{display:grid;grid-template-columns:repeat(4,1fr) 210px;gap:16px;align-items:start}
+.labsrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 200px;gap:16px;align-items:start}
 .folder{position:relative;background:var(--card);border:1.5px solid var(--ink);padding:16px;margin-top:22px;box-shadow:5px 5px 0 #221d161a}
 .folder:before{content:attr(data-tab);position:absolute;top:-23px;left:-1.5px;background:var(--card);border:1.5px solid var(--ink);border-bottom:none;padding:2px 22px 0;font-family:"Courier New",monospace;font-weight:700;letter-spacing:.14em;font-size:14px;clip-path:polygon(0 100%,0 18%,12% 0,88% 0,100% 100%)}
 .folder .letter{font-family:Georgia,serif;font-size:52px;line-height:1}
@@ -52,11 +52,12 @@ section{margin:38px 0}
 .folder .line{font-size:13.5px;margin:10px 0}
 .folder .imgbox{height:150px;display:flex;align-items:center;justify-content:center;background:#e9dcbf;padding:8px;border:1px solid var(--line)}
 .folder .imgbox img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated}
-.folder .meta{display:flex;justify-content:space-between;font-size:12px;margin-top:12px;border-top:1px solid var(--line);padding-top:8px;letter-spacing:.06em}
-img.memo{width:100%;mix-blend-mode:multiply;transform:rotate(1.5deg)}
-.archivegrid{display:grid;grid-template-columns:2.4fr 1fr 230px;gap:18px;align-items:start}
+.folder .meta{display:flex;justify-content:space-between;font-size:11.5px;white-space:nowrap;margin-top:12px;border-top:1px solid var(--line);padding-top:8px;letter-spacing:.06em}
+img.memo{width:100%;mix-blend-mode:multiply}
+.archivegrid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr) 230px;gap:18px;align-items:start}
 table{width:100%;border-collapse:collapse;background:#f8f2e2b3;font-size:13.5px}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+td.mono,td:last-child{white-space:nowrap}
 th{font-family:"Courier New",monospace;letter-spacing:.08em;font-size:12px}
 .pill{border:1px solid var(--red);color:var(--red);padding:0 8px;font-size:11px;letter-spacing:.1em}
 .pill.dark{border-color:var(--ink);color:var(--ink)}
@@ -75,7 +76,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 <div class="wrap">
 <nav>
 <img class="logo" src="assets/logo.webp" alt="Agentcy Zero LOGO">
-<div class="brand"><b>零号特研所</b> <span class="mono">Agentcy Zero — An agency of agents · EST. 2026 / UNLISTED DIVISION</span></div>
+<div class="brand"><b>零号特研所</b> <span class="mono">Agentcy Zero — An agency of agents</span></div>
 <div class="menu"><a href="#about">研究所 ABOUT</a><a href="#labs">四所 LABS</a><a href="#archive">档案 ARCHIVE</a><a href="#archive">委托 REQUEST</a><a href="#coffee">联系 CONTACT</a></div>
 <div class="fileno mono">FILE NO. AZ-0000<div class="barcode"></div></div><div class="fileno mono">UNCLASSIFIED //<br>FOR PUBLIC RELEASE<br>CLEARANCE L0</div>
 <a class="btn" href="#archive">进入委托系统 ↗</a>
@@ -122,7 +123,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 <section id="archive">
 <div class="sechead mono"><span>ARCHIVE INDEX / 档案索引 · PUBLIC COPY</span><span>REGISTRY VOL. 01 — 2026</span></div>
 <div class="archivegrid">
-<table>
+<div><table>
 <tr><th>编号 FILE NO.</th><th>标题 TITLE</th><th>所属 LAB</th><th>状态</th><th>日期 DATE</th></tr>
 <tr><td class="mono">AZ-0001</td><td>零号特研所成立与首个验证周期</td><td>ALL LABS</td><td><span class="pill">DECLASSIFIED</span></td><td>2026.12.28</td></tr>
 <tr><td class="mono">AZ-C-004</td><td>LZ 复杂度作为意识指标，是否被功率谱混淆？</td><td>Lab-C 意识</td><td><span class="pill dark">ONGOING</span></td><td>—</td></tr>
@@ -130,7 +131,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 <tr><td class="mono">AZ-T-001</td><td>固有时审查集 CLOCK-001</td><td>Lab-T 时间</td><td><span class="pill dark">ONGOING</span></td><td>—</td></tr>
 <tr><td class="mono">AZ-M-001</td><td>数值积分误差审计</td><td>Lab-M 数学</td><td><span class="pill dark">ONGOING</span></td><td>—</td></tr>
 <tr><td class="mono">AZ-S-001</td><td>霍曼转移计算器复现与极端情形</td><td>Lab-S 星际</td><td><span class="pill dark">ONGOING</span></td><td>—</td></tr>
-</table><div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 2px"><span>SHOWING 06 OF 06 FILES</span><span>← 1 → &nbsp; MORE ENTRIES IN PHYSICAL ARCHIVE →</span></div>
+</table><div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 2px"><span>SHOWING 06 OF 06 FILES</span><span>← 1 → &nbsp; MORE ENTRIES IN PHYSICAL ARCHIVE →</span></div></div>
 <div class="sidebox"><h4 class="mono">REGISTRY VOL. 01 — 2026</h4><div style="border:1px solid var(--ink);padding:7px 10px;font-size:13px;color:var(--muted);margin-bottom:10px">SEARCH FILE… 检索档案 🔍</div><p style="font-size:13px;color:var(--muted)">档案按编号登记，结论经独立复核后解密。未决课题保持开放，不关闭。</p></div>
 <div class="sidebox"><h4>今日容量 TODAY'S LOG</h4>
 <div class="row"><span>☑ 接收委托</span><b>—</b></div>
