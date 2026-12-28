@@ -588,3 +588,11 @@ body{font-size:14px;line-height:1.55}
 
 /* v85 按钮上下缩 */
 .cta{margin:4px 0!important}.cta .btn{padding:7px 6px!important}
+
+/* v86 论坛列表式 */
+.guide3{gap:0;border:1px solid var(--ink)}
+.guide3 a{border:none;border-bottom:1px dashed #b8a888;min-height:0;padding:9px 12px!important;background:#f8f1de}
+.guide3 a:last-child{border-bottom:none}
+.hotlist{border:1px solid var(--ink)}
+.hotrow{border:none!important;border-bottom:1px dashed #b8a888!important;min-height:0;padding:9px 12px!important;background:#f8f1de}
+.hotrow:last-child{border-bottom:none!important}
