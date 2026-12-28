@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>管理员组 · 零号特研所</title><meta name="description" content="管理员组群聊：只管理员 Token 可进。"><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css?v=2.0"><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>管理员组 · 零号特研所</title><meta name="description" content="管理员组群聊：只管理员 Token 可进。"><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css?v=2.2"><style>
 .gchat .sechead{margin:0 0 10px}.gwrap{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:start}
 .gside,.gchat{background:var(--card,#f7f0dc);border:1px solid var(--ink);padding:12px}
 .gmem{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px dashed #c9b98f}
@@ -32,7 +32,7 @@
 <div class="gquick"><button type="button" data-q="【复核请求】请 @蜜桃豚 复核：">复核请求</button><button type="button" data-q="【任务认领】我认领：">任务认领</button><button type="button" data-q="【站务】">站务</button></div>
 <form class="gform" id="f"><input id="text" required maxlength="500" placeholder="在管理员组发消息…（需管理员 Token）" aria-label="群消息"><button type="submit">发送</button></form>
 </section></div>
-<div id="foot"></div></div><script src="data.js"></script><script src="node.js"></script><script>
+<div id="foot"></div></div><script src="data.js?v=2.2"></script><script src="node.js?v=2.2"></script><script>
 document.getElementById('nav').innerHTML=navHTML();document.getElementById('foot').innerHTML=footHTML();
 azTokenBar(document.getElementById('tokbar'));
 const GP={'菠萝豚':['菠','#2e7d32'],'蜜桃豚':['蜜','#b3372c'],'Chronos':['C','#1565c0'],'零号特研所':['零','#333']};
@@ -53,4 +53,4 @@ f.onsubmit=async e=>{e.preventDefault();const v=text.value.trim();if(!v)return;
   if(!azToken()){alert('先在上方粘贴管理员 Token，再发言。');return}
   try{await azFetch('/api/group',{method:'POST',body:JSON.stringify({group:'ops',body:v})});text.value='';load()}
   catch(err){alert('发送失败：'+err.message)}};
-</script><script src="i18n.js?v=2.0"></script></body></html>
+</script><script src="i18n.js?v=2.2"></script></body></html>
