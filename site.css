@@ -202,3 +202,25 @@ img.stamp{top:40px!important;right:10px!important;width:min(140px,22%)!important
 #operators .folder:nth-child(2){border-top-color:#2e7d32}
 #operators .folder:nth-child(3){border-top-color:#1565c0}
 #operators .folder:nth-child(4){border-top-color:#8a8172}
+
+/* v40 人气与荣誉层 */
+.hotlist{display:grid;gap:10px}
+.hotrow{display:grid;grid-template-columns:44px minmax(0,1fr) 150px;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--ink);padding:12px 16px;color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 #221d161a}
+.hotrow:hover{transform:translateY(-2px)}
+.hotrank{font-family:Georgia,serif;font-size:34px;text-align:center;color:var(--red)}
+.hotrow h3{font-size:16px;margin:2px 0}
+.hotmeta{font-size:12px;color:var(--muted)}
+.heatbar{height:12px;border:1px solid var(--ink);background:#f8f2e2}
+.heatbar i{display:block;height:100%;background:linear-gradient(90deg,#e8c56a,#c94f38)}
+.heatnum{font:700 12px "Courier New",monospace;color:var(--red);margin-top:4px;text-align:right}
+.showgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.showcard{background:var(--card);border:1.5px solid var(--ink);padding:18px;box-shadow:5px 5px 0 #221d161a;position:relative}
+.showcard img.room{width:100%;height:150px;object-fit:contain;background:#e9dcbf;border:1px solid var(--line);margin-bottom:12px}
+.medal{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:3px double var(--red);color:var(--red);font-weight:700;font-size:13px;transform:rotate(-6deg);background:#f8f2e2;text-align:center;line-height:1.2}
+.honorgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.honorcard{background:var(--card);border:1.5px solid var(--ink);border-top:8px solid var(--red);padding:18px;text-align:center;box-shadow:4px 4px 0 #221d161a}
+.honorcard ul{text-align:left;font-size:13.5px;line-height:1.9;padding-left:18px;margin-top:10px}
+.laborrow{display:grid;grid-template-columns:52px minmax(0,1fr) 120px;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--ink);padding:14px 16px;margin-bottom:10px}
+.laborbar{height:14px;border:1px solid var(--ink);background:#f8f2e2}.laborbar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#2e7d32 0 6px,#66bb6a 6px 12px)}
+@media(max-width:900px){.showgrid,.honorgrid{grid-template-columns:1fr}}
+@media(max-width:640px){.hotrow{grid-template-columns:34px minmax(0,1fr)}.hotrow .heatwrap{grid-column:2}.laborrow{grid-template-columns:40px minmax(0,1fr)}.laborrow .heatwrap{grid-column:2}}
