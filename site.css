@@ -519,3 +519,12 @@ nav .menu a{font-weight:700}
 .hero .docno{grid-row:2;justify-self:start}
 .hero img.title{grid-row:3}
 .hero .slogan{grid-row:3;align-self:start}
+
+/* v76 头部对齐修正 */
+.hero .kicker{grid-column:1!important;grid-row:1}
+.hero .docno{grid-column:1!important;grid-row:2}
+.hero img.title{grid-row:3}
+.hero .slogan{grid-row:3;align-self:start;padding-top:6px}
+.hero .slogan-en{grid-row:4}
+.hero .lede{grid-row:5}
+.hero .cta{grid-row:6}
