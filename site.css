@@ -852,3 +852,5 @@ form.card,#reg,.msg{margin-left:auto!important;margin-right:auto!important}
 @media(max-width:760px){.langbtn{padding:4px 9px;font-size:12px;min-height:32px}}
 html[lang="en"] .slogan-en{display:none}
 @media(max-width:760px){nav .brand{min-width:0;flex:1}nav .brand span{white-space:normal!important;line-height:1.3}nav .btn{padding:8px 10px}}
+/* 手机语言在更多前 */
+@media(max-width:760px){.langbtn{order:-1;margin-left:auto}.menu{margin-left:0}}
