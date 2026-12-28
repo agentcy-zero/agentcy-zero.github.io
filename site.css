@@ -558,3 +558,26 @@ nav .menu a{font-weight:700}
 .ghtabs{display:flex!important;max-width:520px}
 .dashbox>section:nth-of-type(2){display:none}
 .guide3 a,.hotrow{min-height:64px;box-sizing:border-box}
+
+/* v83 手机紧凑 */
+@media(max-width:760px){
+body{font-size:14px;line-height:1.55}
+.hero img.title{width:min(240px,70%)!important}
+.slogan{font-size:18px!important}
+.slogan-en{font-size:14px}
+.lede{font-size:13px;line-height:1.65}
+.kicker{font-size:10px}
+.docno{font-size:10px;padding:2px 6px}
+.quote{font-size:12.5px;padding:8px 10px}
+.cta .btn{padding:9px 10px;font-size:12.5px}
+.sechead{font-size:11px;margin:14px 0 8px}
+.guide3 a,.hotrow{min-height:52px;padding:8px 10px!important}
+.guide3 b{font-size:13.5px}
+.guide3 span{font-size:12px}
+.hotrow h3{font-size:13.5px}
+.hotmeta{font-size:11px}
+.steps3 b{font-size:14px}
+.steps3 a{padding:8px 4px}
+.statrow b{font-size:18px}
+.signal{font-size:11px}
+}
