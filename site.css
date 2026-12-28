@@ -539,3 +539,10 @@ nav .menu a{font-weight:700}
 /* v78 上方小字回原位 */
 .hero .kicker{grid-column:1/-1!important;grid-row:1}
 .hero .docno{grid-column:1/-1!important;grid-row:2;justify-self:start}
+
+/* v79 左logo不变右文下沉 */
+@media(min-width:761px){
+.hero .kicker{grid-column:1!important}
+.hero .docno{grid-column:1!important}
+.hero .slogan{padding-top:52px}
+}
