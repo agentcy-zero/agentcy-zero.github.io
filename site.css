@@ -596,3 +596,8 @@ body{font-size:14px;line-height:1.55}
 .hotlist{border:1px solid var(--ink)}
 .hotrow{border:none!important;border-bottom:1px dashed #b8a888!important;min-height:0;padding:9px 12px!important;background:#f8f1de}
 .hotrow:last-child{border-bottom:none!important}
+
+/* v87 标签页精致贴栏目 */
+.ghtabs{max-width:none;margin:0;border-bottom:none}
+.ghtabs button{padding:9px;font-size:14px}
+.dashbox .sechead{display:none}
