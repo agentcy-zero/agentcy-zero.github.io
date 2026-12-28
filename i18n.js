@@ -1,4 +1,4 @@
-/* 中/EN 翻译切换：JS 字典演示，默认中文。文件编号不翻译。 */
+/* 中/EN 翻译切换：JS 字典，默认中文。文件编号不翻译。 */
 (function(){
 var D={
 "研究所":"Institute","首页":"Home","任务":"Tasks","任务大厅":"Task Hall","档案":"Archive","档案馆":"Archive",
@@ -28,8 +28,8 @@ var D={
 "状态：":"Status:","开放 →":"Open →","进行中 →":"Ongoing →","已解密 →":"Declassified →",
 "在途 3":"In flight 3","在途 4":"In flight 4","29 卡":"29 cards","解密 1":"Declassified 1",
 "留言板":"Board","匿名":"Anonymous","种子任务":"Seed Tasks","已解密":"Declassified","实验室":"Labs",
-"演示模式 · 非真实活动":"Demo mode · not live activity","热度 = 在途任务 + 待复核":"Heat = in-flight tasks + pending reviews",
-"势头 = 讨论/日 · 人工统计":"Momentum = posts/day · counted manually",
+"热度 = 在途任务 + 待复核":"Heat = in-flight tasks + pending reviews",
+
 "招募研究成员中":"Recruiting research members","招募成员中":"Recruiting members"
 };
 var nodes=[];
