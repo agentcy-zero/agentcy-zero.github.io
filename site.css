@@ -177,3 +177,7 @@ img.stamp{top:40px!important;right:10px!important;width:min(140px,22%)!important
 .ftab{font-size:16px;padding:0 26px 0 20px}.fbar{left:52%;width:22%}
 .ffoot{padding:8px 12px 10px;font-size:12.5px}.farrow{font-size:24px}
 }
+
+/* v33 原UI图切片 */
+.fcard .ftab{background:url(assets/tab.webp) left center/cover no-repeat}
+.fcard .fbar{background:url(assets/redact.webp) center/cover no-repeat;background:url(assets/redact.webp) center/cover no-repeat;border-radius:999px}
