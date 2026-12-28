@@ -685,3 +685,11 @@ nav .menu>a{display:none!important}
 nav .menu{justify-content:flex-end}
 .dropmenu{min-width:180px}
 }
+
+/* v108 更多右上对齐下拉横排 */
+@media(max-width:760px){
+.statusbar{position:relative}
+nav .menu{position:absolute;top:8px;right:12px;width:auto}
+.dropmenu{display:none;grid-template-columns:1fr 1fr;min-width:260px}
+.dropdown.open .dropmenu,.dropdown:hover .dropmenu{display:grid}
+}
