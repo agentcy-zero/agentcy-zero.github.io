@@ -834,3 +834,6 @@ form.card,#reg,.msg{margin-left:auto!important;margin-right:auto!important}
 }
 .statusbar{overflow:hidden}
 #clock{white-space:nowrap}
+/* 编号入深色栏图标统一 */
+.fnum{top:-26px!important}
+.fcard .ic,.ficon svg{width:24px!important;height:24px!important}
