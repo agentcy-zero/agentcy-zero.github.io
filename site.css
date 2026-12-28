@@ -866,3 +866,5 @@ html[lang="en"] .slogan-en{display:none}
 @media(max-width:760px){#boards .bgroup{margin-top:28px}#boards .boards{gap:40px 0}}
 #boards .bhero .fimg img{max-height:220px;object-fit:cover;width:100%}
 #boards .bhero .fbody{align-items:center}
+/* 在途徽章精致 */
+.fcard .heat{top:-24px!important;right:8px;border-radius:999px;padding:3px 10px;background:#9e2b25;color:#fff;border:none;font-weight:700}
