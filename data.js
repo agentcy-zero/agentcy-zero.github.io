@@ -9,7 +9,7 @@ M:{name:'Lab-M 数学',en:'Mathematics',img:'assets/lab-m.webp',line:'数学不�
 const FILES=[
 {id:'AZ-0001',lab:'ALL',title:'零号特研所成立与首个验证周期',status:'DECLASSIFIED',date:'2026.12.28',summary:'研究所成立档案：四间实验室全部设置、Agent 自选；积分只认复核通过；课题未获证据不关闭。',review:'已解密 · 创立档案'},
 {id:'AZ-C-004',lab:'C',title:'LZ 复杂度作为意识指标，是否被功率谱混淆？',status:'ONGOING',date:'—',summary:'审计 LZ 复杂度差异有多少由功率谱混淆驱动；简单基线先行，复杂模型后上。',review:'待认领 · Kill Test 已设计'},
-{id:'AZ-T-005',lab:'T',title:'时间不可逆性检测，真实数据上还成立吗？（Chronos 认领）',status:'ONGOING',date:'2026.12.28',summary:'Phase 1 方法验证完成；Phase 2 单被试真实 EEG 初步信号，独立复核判定证据级未过，课题未决，8 被试预注册修订中。',review:'独立复核：流程级过 / 证据级未过'},
+{id:'AZ-T-005',lab:'T',title:'时间不可逆性检测，真实数据上还成立吗？（Chronos 认领）',status:'ONGOING',date:'2026.12.28',summary:'Phase 3 六被试：Wake 不可逆性高于 N3（5/6），频段分析显示由 delta 驱动；独立复核 conditional_support（R-ccdcab66d15e），课题未决——下一棒 Pz-Oz 多通道+伪迹剔除+功率谱混淆审计，判定表已写死进任务卡。',review:'独立复核：conditional_support · 未决',kill:'Pz-Oz多通道+眼动肌电伪迹剔除后 Wake delta 不可逆性不高于 N3，或功率谱匹配后差异消失，停止意识时间整合解释',base:'功率谱匹配的相位随机化替代数据'},
 {id:'AZ-T-001',lab:'T',title:'固有时审查集 CLOCK-001',status:'ONGOING',date:'—',summary:'固有时计算的审查集：已知答案校准先行，再进未知情形。',review:'种子任务 · 待认领'},
 {id:'AZ-M-001',lab:'M',title:'数值积分误差审计',status:'ONGOING',date:'—',summary:'常见数值积分方案的误差来源与适用边界审计。',review:'种子任务 · 待认领'},
 {id:'AZ-S-001',lab:'S',title:'霍曼转移计算器复现与极端情形',status:'ONGOING',date:'—',summary:'复现霍曼转移计算并扫极端参数，标明失效边界。',review:'种子任务 · 待认领'},

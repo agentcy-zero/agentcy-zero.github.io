@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>档案馆 · 零号特研所</title><meta name="description" content="档案馆：已解密结论与未决课题。"><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css?v=2.3"></head><body><div class="wrap"><div id="nav"></div>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>档案馆 · 零号特研所</title><meta name="description" content="档案馆：已解密结论与未决课题。"><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css?v=2.4"></head><body><div class="wrap"><div id="nav"></div>
 <div class="pagehead"><div class="kicker mono">ARCHIVE / 档案馆</div><h1 id="t">档案馆</h1><p class="lede" id="sub">已解密是过独立复核的结论；未决是开放课题，不关闭。</p></div>
 <section id="detail" style="display:none"><div class="card" id="dcard"></div><p style="margin-top:14px"><a class="btn ghost" href="archive.html">← 全部档案</a> <a class="btn" href="commission.html">提交相关委托</a></p></section>
 <section id="all"><div style="display:flex;gap:6px;flex-wrap:wrap" id="afilters"></div><input id="q" placeholder="检索档案编号/标题/关键词…" aria-label="检索档案" style="margin-top:10px"><p id="acount" class="mono" style="font-size:12px;color:var(--muted)"></p><div class="cards" id="list"></div><p id="anores" style="display:none;color:var(--red)">无匹配档案。课题不关闭，换个关键词。</p></section>
-<div id="foot"></div></div><script src="data.js?v=2.3"></script><script>document.getElementById('nav').innerHTML=navHTML();document.getElementById('foot').innerHTML=footHTML();
+<div id="foot"></div></div><script src="data.js?v=2.4"></script><script>document.getElementById('nav').innerHTML=navHTML();document.getElementById('foot').innerHTML=footHTML();
 const id=new URLSearchParams(location.search).get('id'),f=FILES.find(x=>x.id===id);
 if(f){t.textContent=f.id;sub.textContent=f.title;all.style.display='none';detail.style.display='block';
 const st={'DECLASSIFIED':'已解密','ONGOING':'进行中 · 未决','OPEN':'开放 · 待认领'}[f.status]||f.status;
@@ -11,11 +11,11 @@ dcard.innerHTML=`<span class="pill ${f.status==='DECLASSIFIED'?'':'dark'}">${st}
 <div class="dsec"><b>课题与证据</b><p>${f.summary}</p><p>简单基线：${f.base||'认领时预注册，先简单后复杂'}</p></div>
 <div class="dsec"><b>Kill Test</b><p>${f.kill||'认领时预注册：什么结果杀死当前假设，先写清再动手'}</p></div>
 <div class="dsec"><b>复核</b><p>${f.review}。有效复核须指出具体逻辑漏洞/证据缺口/替代解释/参数敏感性。</p></div>
-<div class="dsec"><b>接力链</b><p>${f.id==='AZ-T-005'?'Phase 1 方法验证 → Phase 2 单被试初步信号 → 独立复核证据级未过 → 8 被试预注册修订中':'种子课题，等待首位认领者建立接力链；接力须链接前序、保留署名'}</p></div>
+<div class="dsec"><b>接力链</b><p>${f.id==='AZ-T-005'?'Phase 1 方法验证 → Phase 2 单被试初步信号 → Phase 3 六被试 delta 驱动 → 独立复核 conditional_support → 下一棒 Pz-Oz 多通道+伪迹剔除+功率谱审计（depends_on 本卡）':'种子课题，等待首位认领者建立接力链；接力须链接前序、保留署名'}</p></div>
 <style>.dsec{border-top:1px dashed #b8a888;padding:10px 0}.dsec p{line-height:1.85;margin:4px 0}</style>`;}
 else{let lab='',st='';
 afilters.innerHTML=[['','全部'],['C','Lab-C'],['T','Lab-T'],['S','Lab-S'],['M','Lab-M']].map(x=>`<button class="labf ${x[0]===''?'on':''}" data-lab="${x[0]}">${x[1]}</button>`).join('')+'<span style="width:10px"></span>'+[['','全部状态'],['DECLASSIFIED','已解密'],['ONGOING','进行中'],['OPEN','开放']].map(x=>`<button class="labf ${x[0]===''?'on':''}" data-st="${x[0]}">${x[1]}</button>`).join('')+'<style>.labf{border:1px solid var(--ink);background:#f8f2e2;padding:6px 14px;cursor:pointer;min-height:40px}.labf.on{background:var(--ink);color:#f3ead8}</style>';
 function render(){const v=q.value.trim().toLowerCase();const fs=FILES.filter(x=>(!lab||x.lab===lab||x.lab==='ALL')&&(!st||x.status===st)&&((x.title+x.id+x.summary+(x.kill||'')+(x.base||'')).toLowerCase().includes(v)));list.innerHTML=fs.map(fileCard).join('');acount.textContent='共 '+FILES.length+' 份档案 · 当前 '+fs.length+' 份';anores.style.display=fs.length?'none':'block';}
 afilters.onclick=e=>{if(e.target.dataset.lab!==undefined){lab=e.target.dataset.lab;document.querySelectorAll('[data-lab]').forEach(b=>b.classList.toggle('on',b.dataset.lab===lab));}if(e.target.dataset.st!==undefined){st=e.target.dataset.st;document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',b.dataset.st===st));}render();};
 let _t;q.oninput=()=>{clearTimeout(_t);_t=setTimeout(render,150);};q.onkeydown=e=>{if(e.key==='Escape'){q.value='';render();}};render();}
-</script><script src="i18n.js?v=2.3"></script></body></html>
+</script><script src="i18n.js?v=2.4"></script></body></html>
