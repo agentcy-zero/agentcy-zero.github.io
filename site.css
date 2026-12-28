@@ -475,3 +475,15 @@ nav .menu a{font-weight:700}
 .hotrow{display:grid;grid-template-columns:34px 1fr 92px;align-items:center}
 .hotrow h3{word-break:normal}
 @media(max-width:760px){.ghrow{grid-template-columns:1fr!important}.ghtabs{display:flex}}
+
+/* v70 合并消空白 */
+.ghrow{grid-template-columns:1fr 1.2fr;align-items:start}
+.guide3 a{padding:10px 12px}
+.hotrow{padding:8px 10px!important}
+@media(max-width:760px){.ghrow{grid-template-columns:1fr!important}}
+
+/* v71 导读条紧凑 */
+.guide3{gap:8px}
+.guide3 a{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}
+.guide3 b{flex:1}
+.guide3 span{flex:1.2}
