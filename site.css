@@ -181,3 +181,6 @@ img.stamp{top:40px!important;right:10px!important;width:min(140px,22%)!important
 /* v33 原UI图切片 */
 .fcard .ftab{background:url(assets/tab.webp) left center/cover no-repeat}
 .fcard .fbar{background:url(assets/redact.webp) center/cover no-repeat;background:url(assets/redact.webp) center/cover no-repeat;border-radius:999px}
+
+/* v34 去标签涂抹条 */
+.ftab,.fbar{display:none!important}
