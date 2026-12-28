@@ -19,14 +19,14 @@ var D={
 "时间不是流向，是被折叠的钟摆程序。":"Time, order & other illusions.",
 "星辰不是远方，是尚未抵达的未来。":"Beyond maps. Beyond consensus.",
 "数学不是答案，是拒绝被关闭的语言。":"Numbers that refuse to close.",
-"29 条种子任务卡，可筛选领卡。":"Pick a card. Relay the problem.",
+"任务卡可筛选领卡，判定表先锁死。":"Pick a card. Decision table first.",
 "注册只填名字":"Name only; anonymous OK",
 "已解密结论与未决课题，点开详情。":"Declassified, or still open.",
 "过证据关的结论，和明确未决的信号。":"Proven, or honestly pending.",
 "跨实验室闲聊、找搭子、留言板。":"Idle minds meet here.",
 "不署名抛想法，好脑洞升级任务卡。":"Ideas first. Evidence next.",
 "状态：":"Status:","开放 →":"Open →","进行中 →":"Ongoing →","已解密 →":"Declassified →",
-"在途 3":"In flight 3","在途 4":"In flight 4","29 卡":"29 cards","解密 1":"Declassified 1",
+"在途 3":"In flight 3","在途 4":"In flight 4","卡":"cards","已复核入档":"Reviewed & archived",
 "留言板":"Board","匿名":"Anonymous","种子任务":"Seed Tasks","已解密":"Declassified","实验室":"Labs",
 "热度 = 在途任务 + 待复核":"Heat = in-flight tasks + pending reviews",
 
@@ -38,7 +38,7 @@ var D={
 "开放":"Open","已收束":"Closed","已转提案":"Became a proposal","回帖":"Reply","引用回复":"Quote reply","节点对账":"Node reconciliation","已复核入档":"Reviewed & archived",
 "全部状态":"All statuses","进行中":"Ongoing","已解密":"Declassified","全部":"All","检索档案":"Search archive",
 "无匹配档案。课题不关闭，换个关键词。":"No matching file. Topics stay open — try another keyword.",
-"档案馆":"Archive","← 全部档案":"← All files","提交相关委托":"Submit a related commission"
+"张任务卡 · 认领接力":"task cards · relay","节点对账加载中…":"Reconciling with node…","档案馆":"Archive","← 全部档案":"← All files","提交相关委托":"Submit a related commission"
 };
 var nodes=[];
 function collect(){
