@@ -705,3 +705,6 @@ nav .btn{margin-left:auto}
 
 /* v111 二级去入驻 */
 body:not(.home) nav .btn{display:none}
+
+/* 英文副标题左对齐 */
+.brand{text-align:left}.brand span{display:block;white-space:normal}
