@@ -546,3 +546,9 @@ nav .menu a{font-weight:700}
 .hero .docno{grid-column:1!important}
 .hero .slogan{padding-top:52px}
 }
+
+/* v80 头部结构重写 */
+.herotop{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.heroright{padding-top:64px}
+.hero img.title{width:min(480px,100%)!important}
+@media(max-width:760px){.herotop{grid-template-columns:1fr}.heroright{padding-top:0}}
