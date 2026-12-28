@@ -144,3 +144,36 @@ img.stamp{top:-76px!important;width:min(150px,24%)!important}
 
 img.stamp{top:40px!important;right:10px!important;width:min(140px,22%)!important;opacity:.92}
 @media(max-width:640px){img.stamp{top:52px!important;width:104px!important}}
+/* === 文件夹板块卡（参考图版式）v32 === */
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 18px;padding-top:26px;grid-auto-rows:1fr}
+.fcard{position:relative;display:flex;flex-direction:column;color:var(--ink);text-decoration:none;background:linear-gradient(110deg,#fff8e64d,transparent 55%),var(--card);border:1.5px solid var(--ink);box-shadow:inset 0 0 0 3px #fff8e666,4px 5px 0 #221d161a;transition:transform .18s,box-shadow .18s;box-sizing:border-box;width:100%}
+.fcard:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px #fff8e666,6px 9px 0 #221d1626}
+.ftop{position:absolute;top:-27px;left:-1.5px;right:-1.5px;height:27px;background:linear-gradient(#e9dcbf,#dfcda6);border:1.5px solid var(--ink);border-bottom:none;box-sizing:border-box}
+.ftab{position:absolute;top:-1px;left:-1px;height:27px;display:flex;align-items:center;padding:0 34px 0 26px;background:linear-gradient(#f6efdb,#e9dcbf);color:var(--red);font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:19px;letter-spacing:.14em;clip-path:polygon(0 100%,7% 0,93% 0,100% 100%)}
+.fbar{position:absolute;top:7px;left:44%;width:27%;height:12px;border-radius:6px;background:repeating-linear-gradient(90deg,#14110d 0 3px,#2b251c 3px 5px);box-shadow:inset 0 1px 2px #000}
+.fcard .heat{position:absolute;top:-22px;right:8px;z-index:3;border:1px solid #b3372c80;background:#f3ead8;color:var(--red);font:700 10px/1.2 "Courier New",monospace;padding:3px 6px}
+.fbody{flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;padding:18px 18px 14px}
+.fhead{display:flex;align-items:flex-start;gap:14px}
+.fletter{font-family:Georgia,"Times New Roman",serif;font-size:64px;line-height:.95;position:relative;padding-left:12px}
+.fletter sup{position:absolute;left:0;top:2px;font-size:17px}
+.fhead h3{font-size:30px;line-height:1.15;margin:4px 0 2px;font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.06em}
+.fen{font-family:Georgia,serif;font-size:16px;letter-spacing:.04em}
+.fzh{font-size:14.5px;margin:16px 0 8px;line-height:1.6}
+.fen2{font-family:Georgia,serif;font-size:14px;margin:0;line-height:1.5;color:#3d362b}
+.fimg{border:1.5px solid var(--ink);min-height:168px;overflow:hidden;background:#e9dcbf}
+.fimg img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.fglyph{border:1.5px solid var(--ink);min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:repeating-linear-gradient(0deg,transparent 0 23px,#b8a67f55 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#b8a67f33 23px 24px),#e9dcbf;color:var(--ink)}
+.fglyph b{font-family:"Songti SC","STSong","SimSun",serif;font-size:72px;line-height:1;font-weight:400}
+.fglyph span{font:700 10px "Courier New",monospace;letter-spacing:.22em;color:var(--muted)}
+.ffoot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid var(--line);padding:10px 18px 12px;font-family:"Courier New",monospace;font-size:14px;letter-spacing:.06em;line-height:1.55}
+.farrow{font-family:Georgia,serif;font-size:30px;line-height:1}
+@media(max-width:900px){.boards{grid-template-columns:1fr}}
+@media(max-width:640px){
+.boards{grid-template-columns:1fr;gap:36px 0}
+.fbody{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px;padding:14px 12px 10px}
+.fletter{font-size:46px;padding-left:10px}.fhead{gap:8px}.fhead h3{font-size:20px;white-space:nowrap}.fen{font-size:13px}
+.fzh{font-size:13px;margin:10px 0 6px}.fen2{font-size:12px}
+.fimg,.fglyph{min-height:128px}.fglyph b{font-size:52px}
+.ftab{font-size:16px;padding:0 26px 0 20px}.fbar{left:52%;width:22%}
+.ffoot{padding:8px 12px 10px;font-size:12.5px}.farrow{font-size:24px}
+}
