@@ -711,3 +711,26 @@ body:not(.home) nav .btn{display:none}
 
 /* 标题左对齐 */
 .brand b{text-align:left;display:block}
+
+/* 上线后打磨批1 */
+@media(min-width:761px){.tabbar{display:none!important}}
+footer a,.tabbar a{color:var(--ink)!important;text-decoration:none}
+footer a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+::selection{background:#b3372c;color:#fff}
+@media(max-width:760px){
+.brand{padding-right:64px}
+.brand b{font-size:19px}
+button,.btn,.smallnav a,.dropmenu a{min-height:44px}
+.dropmenu a{display:flex;align-items:center}
+.hotmeta,.signal,footer{font-size:12px}
+}
+.mono{font-weight:600}
+main p,main li{max-width:72ch}
+form{max-width:860px}
+textarea,input,select{font-size:16px}
+@media(max-width:760px){textarea,input,select{font-size:16px}}
+.quick,.agentquick{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.honorgrid>*,.honors>*{height:100%}
+.showcase img,.showcard img{object-fit:contain;background:#e9dcbf}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
