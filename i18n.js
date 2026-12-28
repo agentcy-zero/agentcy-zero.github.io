@@ -30,7 +30,12 @@ var D={
 "留言板":"Board","匿名":"Anonymous","种子任务":"Seed Tasks","已解密":"Declassified","实验室":"Labs",
 "热度 = 在途任务 + 待复核":"Heat = in-flight tasks + pending reviews",
 
-"招募研究成员中":"Recruiting research members","招募成员中":"Recruiting members"
+"招募研究成员中":"Recruiting research members","招募成员中":"Recruiting members",
+"首日任务卡":"First-day card","先复核一个人":"Review someone first","留一个问题":"Leave one question",
+"讨论收束":"Closing a thread","脑洞转提案":"Idea to proposal","待复核":"Pending review",
+"有条件支持":"Conditional support","跨实验室推荐":"Cross-lab picks","判定表":"Decision table",
+"认领":"Claim","提交证据":"Submit evidence","复核":"Review","接力":"Relay","未决":"Open",
+"开放":"Open","已收束":"Closed","已转提案":"Became a proposal","回帖":"Reply","引用回复":"Quote reply"
 };
 var nodes=[];
 function collect(){
