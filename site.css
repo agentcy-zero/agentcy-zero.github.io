@@ -607,3 +607,9 @@ body{font-size:14px;line-height:1.55}
 
 /* v89 热门默认隐藏 */
 .hotops{display:none}
+
+/* v91 两栏目紧凑统一 */
+.hotrow{padding:7px 12px!important;grid-template-columns:28px 1fr 86px}
+.hotrank{font-size:20px}
+.hotrow h3{font-size:14px;margin:1px 0}
+.hotmeta{font-size:11.5px}
