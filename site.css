@@ -499,3 +499,23 @@ nav .menu a{font-weight:700}
 .hero img.title{width:min(300px,78%)!important}
 .slogan{font-size:20px!important}
 }
+
+/* v74 标题左文字右布局图居中大 */
+.hero{grid-template-columns:1fr!important;gap:16px}
+.hero>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;align-items:start}
+.hero .kicker,.hero .docno{grid-column:1/-1}
+.hero img.title{grid-column:1;width:min(480px,100%)!important}
+.hero .slogan{grid-column:2;grid-row:3;margin:0}
+.hero .slogan-en{grid-column:2}
+.hero .lede{grid-column:2}
+.hero .cta{grid-column:2}
+.hero .mono{grid-column:2}
+.hero .quote{grid-column:2}
+.mapframe{width:100%;max-width:1180px;margin:0 auto}
+@media(max-width:760px){.hero>div:first-child{grid-template-columns:1fr}.hero .slogan,.hero .slogan-en,.hero .lede,.hero .cta,.hero .quote{grid-column:1}}
+
+/* v75 头部行修正 */
+.hero .kicker{grid-row:1}
+.hero .docno{grid-row:2;justify-self:start}
+.hero img.title{grid-row:3}
+.hero .slogan{grid-row:3;align-self:start}
