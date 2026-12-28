@@ -581,3 +581,7 @@ body{font-size:14px;line-height:1.55}
 .statrow b{font-size:18px}
 .signal{font-size:11px}
 }
+
+/* v84 按钮一行 */
+.cta{display:flex;gap:8px;margin:10px 0}
+.cta .btn{flex:1;text-align:center;padding:10px 6px}
