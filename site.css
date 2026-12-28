@@ -613,3 +613,9 @@ body{font-size:14px;line-height:1.55}
 .hotrank{font-size:20px}
 .hotrow h3{font-size:14px;margin:1px 0}
 .hotmeta{font-size:11.5px}
+
+/* v92 文字一排框矮 */
+.hotrow{grid-template-columns:26px 1fr auto;align-items:center}
+.hotrow>div:nth-child(2){display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hotrow h3{display:inline}
+.hotmeta{display:inline}
