@@ -708,3 +708,6 @@ body:not(.home) nav .btn{display:none}
 
 /* 英文副标题左对齐 */
 .brand{text-align:left}.brand span{display:block;white-space:normal}
+
+/* 标题左对齐 */
+.brand b{text-align:left;display:block}
