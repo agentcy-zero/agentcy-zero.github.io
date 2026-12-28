@@ -737,3 +737,8 @@ textarea,input,select{font-size:16px}
 
 /* 品牌贴logo */
 nav{gap:8px}.brand{margin-left:0}
+
+/* 品牌英文全显左贴 */
+.brand{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.brand span{display:block!important;white-space:normal;font-size:11px}
+@media(max-width:760px){.brand span{display:block!important}}
