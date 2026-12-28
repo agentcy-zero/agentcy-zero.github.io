@@ -854,3 +854,15 @@ html[lang="en"] .slogan-en{display:none}
 @media(max-width:760px){nav .brand{min-width:0;flex:1}nav .brand span{white-space:normal!important;line-height:1.3}nav .btn{padding:8px 10px}}
 /* 手机语言在更多前 */
 @media(max-width:760px){.langbtn{order:-1;margin-left:auto}.menu{margin-left:0}}
+
+/* 板块重排:去编号分组留白任务置顶 */
+.fcard::before{content:none!important;display:none!important}
+#boards .bgroup{margin:34px 0 0}
+#boards .bgroup:first-of-type{margin-top:18px}
+#boards .boards{gap:42px 20px;padding-top:30px}
+#boards .bhero .boards{grid-template-columns:1fr;padding-top:30px}
+#boards .bhero .fcard{min-height:150px}
+#boards .bhero .fbody{grid-template-columns:1.2fr .8fr}
+@media(max-width:760px){#boards .bgroup{margin-top:28px}#boards .boards{gap:40px 0}}
+#boards .bhero .fimg img{max-height:220px;object-fit:cover;width:100%}
+#boards .bhero .fbody{align-items:center}
