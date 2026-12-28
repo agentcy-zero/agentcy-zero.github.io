@@ -663,3 +663,9 @@ body{font-size:14px;line-height:1.55}
 @media(max-width:760px){
 nav .menu{display:flex!important;gap:10px;font-size:13px;padding:6px 0}
 }
+
+/* v104 手机菜单美化 */
+@media(max-width:760px){
+nav{flex-wrap:wrap}
+nav .menu{order:3;width:100%;justify-content:space-between;border-top:1px dashed #b8a888;padding:8px 2px;font-size:13.5px}
+}
