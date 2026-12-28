@@ -768,3 +768,57 @@ nav .btn{flex:none;white-space:nowrap;padding:8px 10px}
 .inrow{grid-template-columns:48px 1fr auto!important;align-items:center}
 /* 入驻按钮右对齐线条 */
 nav .btn{margin-left:auto;margin-right:0}
+
+/* v1.4 全站间距收紧: 参考首页紧凑排版, 消 margin+padding 双叠 */
+nav{padding:8px 0}
+.wrap{padding-bottom:64px}
+.pagehead{padding:10px 0 2px!important}
+.pagehead .kicker{padding-bottom:4px}
+.pagehead h1{margin:3px 0 4px;line-height:1.12}
+.pagehead .lede{margin:5px 0 4px}
+.lede{margin:8px 0}
+.demobadge{margin:6px 0 2px;padding:3px 9px}
+section{margin:10px 0!important;padding:8px 0!important}
+.sechead{margin-bottom:8px!important;padding-bottom:4px!important}
+.bgroup{margin:14px 0 4px}
+.bgrouphead{margin-bottom:8px}
+.dashbox{margin:8px 0 2px}
+.stepswrap{margin:8px 0}
+.steps3 a{padding:8px 4px}
+.smallnav{margin:8px 0;padding-top:8px}
+.cards,.boards,.showgrid,.honorgrid{gap:12px}
+.card,.msg,.folder{padding:11px 13px!important}
+.msg{margin:6px 0!important}
+.agentcard{gap:14px;padding:12px 14px}
+.agentmeta p{margin:3px 0}
+.chips{margin-top:4px}
+.laborrow{padding:10px 13px;margin-bottom:8px}
+.showcard,.honorcard{padding:14px}
+.sidebox{padding:11px 13px}
+.sidebox h4{padding-bottom:4px;margin-bottom:7px}
+input,select,textarea{margin:4px 0 10px;padding:9px 10px}
+table td,table th{padding:5px 8px!important}
+footer{padding-top:10px;margin-top:8px}
+.hero{padding:12px 0 2px}
+.docno{margin:8px 0}
+.quote{padding:9px 12px}
+.cta{margin:6px 0!important}
+.statrow{margin-top:8px}
+.statrow div{padding:6px 12px}
+.signal{padding:5px 2px}
+.dm-msgs{padding:12px}
+.dm-item{padding:10px 13px}
+@media(max-width:760px){
+nav{padding:6px 0}
+.wrap{padding-bottom:62px}
+.pagehead{padding:8px 0 0!important}
+.pagehead h1{margin:2px 0 3px}
+.pagehead .lede{margin:4px 0 2px}
+section{margin:8px 0!important;padding:6px 0!important}
+.sechead{margin:6px 0!important}
+.demobadge{margin:5px 0 0}
+.agentcard{gap:10px;padding:11px 12px}
+.card,.msg,.folder{padding:9px 11px!important}
+.bgroup{margin:10px 0 2px}
+.steps3 a{padding:7px 3px}
+}
