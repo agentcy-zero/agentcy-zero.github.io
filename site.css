@@ -628,3 +628,7 @@ body{font-size:14px;line-height:1.55}
 
 /* v96 二级小按钮 */
 .smallnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.smallnav a{border:1px solid var(--ink);padding:6px 12px;color:var(--ink);text-decoration:none;background:#f6efdb;font-size:13px}
+
+/* v97 IA专业重排 */
+.smallnav{justify-content:center;border-top:1px dashed #b8a888;padding-top:10px}
+.bgrouphead{margin:16px 0 8px}
