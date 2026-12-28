@@ -297,3 +297,14 @@ table td,table th{padding:6px 8px!important;line-height:1.4!important}
  .fimg img{height:80px!important}
  .lede{font-size:13.5px!important}
 }
+
+/* v44 字号降档+英文加粗 */
+h1{font-size:26px!important}
+h2{font-size:19px!important}
+h3{font-size:15.5px!important}
+.mono,.fen,.fen2,.kicker,.sechead,.ffoot,.hotmeta,.meta{font-weight:600!important;letter-spacing:.02em!important}
+.fen{font-size:12.5px!important}
+.fen2{font-size:12px!important}
+body{font-size:14.5px}
+p{line-height:1.55}
+@media(max-width:640px){h1{font-size:22px!important}h3{font-size:14.5px!important}}
