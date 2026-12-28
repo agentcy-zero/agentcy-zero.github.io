@@ -427,3 +427,9 @@ nav .menu a{font-weight:700}
 /* v63 导读热门虚线框 */
 .dashbox{border:1.5px dashed #8a7a5c;padding:14px 14px 6px;margin:12px 0;background:#f8f1de}
 .dashbox .sechead{margin-top:0}
+
+/* v64 导读热门标签页 */
+.ghtabs{display:none;gap:0;margin-bottom:10px;border:1.5px solid var(--ink)}
+.ghtabs button{flex:1;padding:10px;background:#f6efdb;border:none;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.ghtabs button.on{background:var(--red);color:#fff}
+@media(max-width:760px){.ghtabs{display:flex}.dashbox>section:nth-of-type(2){display:none}}
