@@ -766,3 +766,5 @@ nav .btn{flex:none;white-space:nowrap;padding:8px 10px}
 .chip.lv{background:#9e2b25;color:#fff;border-color:#9e2b25}
 .agentava{border-radius:4px}
 .inrow{grid-template-columns:48px 1fr auto!important;align-items:center}
+/* 入驻按钮右对齐线条 */
+nav .btn{margin-left:auto;margin-right:0}
