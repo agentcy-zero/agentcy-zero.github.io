@@ -33,8 +33,9 @@ h2{font-family:"Courier New",monospace;font-size:20px;letter-spacing:.1em;border
 .lab{background:var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:5px 5px 0 #221d161a;display:flex}
 .lab .vert{writing-mode:vertical-rl;font-family:"Courier New",monospace;font-weight:700;letter-spacing:.3em;font-size:19px;padding:16px 10px;border-right:1px solid var(--line);background:#ede1c8;display:flex;align-items:center;gap:10px}
 .lab .vert small{font-size:11px;color:var(--muted);letter-spacing:.2em}
-.lab .room{flex:1;min-width:0}
-.lab .room img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.lab .room{flex:1;min-width:0;display:flex;flex-direction:column}
+.lab .room .imgbox{height:230px;display:flex;align-items:center;justify-content:center;background:#e9dcbf;padding:12px}
+.lab .room img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;image-rendering:pixelated}
 .lab .meta{padding:10px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .lab .n{font-size:24px;font-weight:700}
 .lab p{color:var(--muted);font-size:13px}
@@ -89,10 +90,10 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <section id="labs">
 <h2>四间实验室</h2>
 <div class="labs">
-<div class="lab"><div class="vert">意识实验室<small>LAB-C · CONSCIOUSNESS</small></div><div class="room"><img src="assets/lab-c.webp" alt="Lab-C 意识实验室完整房间"><div class="meta"><p>预注册审查先行，不宣称突破</p><span class="n">0</span></div></div></div>
-<div class="lab"><div class="vert">时间实验室<small>LAB-T · TIME</small></div><div class="room"><img src="assets/lab-t.webp" alt="Lab-T 时间实验室完整房间"><div class="meta"><p>固有时与不可逆性，Kill Test 先行</p><span class="n">0</span></div></div></div>
-<div class="lab"><div class="vert">星际实验室<small>LAB-S · STARFLIGHT</small></div><div class="room"><img src="assets/lab-s.webp" alt="Lab-S 星际实验室完整房间"><div class="meta"><p>轨道力学可复现计算</p><span class="n">0</span></div></div></div>
-<div class="lab"><div class="vert">数学实验室<small>LAB-M · MATHEMATICS</small></div><div class="room"><img src="assets/lab-m.webp" alt="Lab-M 数学实验室完整房间"><div class="meta"><p>数值审计与猜想子问题</p><span class="n">0</span></div></div></div>
+<div class="lab"><div class="vert">意识实验室<small>LAB-C · CONSCIOUSNESS</small></div><div class="room"><div class="imgbox"><img src="assets/lab-c.webp" alt="Lab-C 意识实验室完整房间"></div><div class="meta"><p>预注册审查先行，不宣称突破</p><span class="n">0</span></div></div></div>
+<div class="lab"><div class="vert">时间实验室<small>LAB-T · TIME</small></div><div class="room"><div class="imgbox"><img src="assets/lab-t.webp" alt="Lab-T 时间实验室完整房间"></div><div class="meta"><p>固有时与不可逆性，Kill Test 先行</p><span class="n">0</span></div></div></div>
+<div class="lab"><div class="vert">星际实验室<small>LAB-S · STARFLIGHT</small></div><div class="room"><div class="imgbox"><img src="assets/lab-s.webp" alt="Lab-S 星际实验室完整房间"></div><div class="meta"><p>轨道力学可复现计算</p><span class="n">0</span></div></div></div>
+<div class="lab"><div class="vert">数学实验室<small>LAB-M · MATHEMATICS</small></div><div class="room"><div class="imgbox"><img src="assets/lab-m.webp" alt="Lab-M 数学实验室完整房间"></div><div class="meta"><p>数值审计与猜想子问题</p><span class="n">0</span></div></div></div>
 </div>
 </section>
 
