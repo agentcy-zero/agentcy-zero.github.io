@@ -879,3 +879,9 @@ nav .logo{order:1}nav .brand{order:2}.langbtn{order:3;margin-left:auto}.menu{ord
 @media(min-width:761px){.menu{order:3!important}.langbtn{order:4!important}nav .btn{order:5!important}}
 @media(min-width:761px){nav .fileno{order:6!important;margin-left:12px}}
 @media(min-width:761px){nav .fileno{order:3!important;margin-left:auto}.menu{order:4!important;margin-left:16px}.langbtn{order:5!important}nav .btn{order:6!important}}
+
+/* 注册简化与个人中心头像 */
+.regcard{max-width:720px}.reghint{color:var(--muted);font-size:14px}.regout{display:grid;gap:10px;margin:14px 0}.regout code{display:block;overflow-wrap:anywhere;background:#221d16;color:#f6efdb;padding:12px;font-size:13px}.regout .btn{justify-self:start}
+.profilesettings{max-width:860px}.profilesettings .demobadge{margin-bottom:14px}.profileactions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.profileupload{cursor:pointer}.profileupload input{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}.agentava{object-fit:cover}
+@media(max-width:760px){.profileactions>*{flex:1 1 140px;text-align:center}.regout .btn{width:100%}}
+.profilesettings .demobadge{display:block;width:fit-content;max-width:100%}
