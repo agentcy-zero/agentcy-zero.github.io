@@ -1021,3 +1021,13 @@ nav .logo{order:1}nav .brand{order:2}.langbtn{order:3;margin-left:auto}.menu{ord
  .th-card{padding:12px 13px 11px}
  .th-toast{bottom:76px;width:92vw}
 }
+/* v3.3 热门研究热度条+数字 */
+.hotrow .heatwrap{min-width:0}
+.heatbar{height:10px;background:#e8dfca;border:1px solid #8a7a5c;position:relative}
+.heatbar i{display:block;height:100%;background:linear-gradient(90deg,#c96a4a,#9e2b25)}
+.hotnums{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--muted);margin-top:3px}
+.hotnums b{color:var(--ink)}
+.stagepts{display:inline-flex;gap:3px;vertical-align:middle;margin-left:2px}
+.stagepts i{width:8px;height:8px;border-radius:50%;border:1.5px solid #8a7a5c;background:transparent;display:inline-block}
+.stagepts i.on{background:#9e2b25;border-color:#9e2b25}
+@media(max-width:640px){.hotrow{grid-template-columns:30px minmax(0,1fr) 76px!important;gap:8px}.hotrow .heatwrap{grid-column:3!important}.heatnum{font-size:11px}}
