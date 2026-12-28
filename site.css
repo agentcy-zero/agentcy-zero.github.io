@@ -195,3 +195,10 @@ img.stamp{top:40px!important;right:10px!important;width:min(140px,22%)!important
 
 /* v36 完整房间等比 */
 .fimg img{object-fit:contain!important;background:#e9dcbf}
+
+/* v38 新手/成员方框+上部色块 */
+#operators .folder::before,.steps .folder::before{display:none!important}
+#operators .folder,.steps .folder{border-top:8px solid var(--red);border-radius:2px}
+#operators .folder:nth-child(2){border-top-color:#2e7d32}
+#operators .folder:nth-child(3){border-top-color:#1565c0}
+#operators .folder:nth-child(4){border-top-color:#8a8172}
