@@ -420,3 +420,6 @@ nav .menu a{font-weight:700}
 .guide3 i{font-style:normal;color:var(--red);margin-top:auto}
 @media(max-width:760px){.guide3{grid-template-columns:1fr}}
 .hotrow{align-items:center}
+
+/* v62 编号上移顶栏同排 */
+.fnum{top:-25px!important}
