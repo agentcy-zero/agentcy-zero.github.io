@@ -585,3 +585,6 @@ body{font-size:14px;line-height:1.55}
 /* v84 按钮一行 */
 .cta{display:flex;gap:8px;margin:10px 0}
 .cta .btn{flex:1;text-align:center;padding:10px 6px}
+
+/* v85 按钮上下缩 */
+.cta{margin:4px 0!important}.cta .btn{padding:7px 6px!important}
