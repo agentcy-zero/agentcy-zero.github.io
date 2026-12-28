@@ -409,3 +409,14 @@ nav .menu a{font-weight:700}
 
 /* v60 名录去首字 */
 #operators .letter{display:none}
+
+/* v61 三块专业重排 */
+.guide3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.guide3 a{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--ink);background:#f6efdb;padding:12px;color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 rgba(20,17,13,.12)}
+.guide3 a:hover{background:#fffdf4}
+.gno{color:var(--red);font:700 12px "Courier New",monospace;letter-spacing:.08em}
+.guide3 b{font-size:15px;line-height:1.4}
+.guide3 span{font-size:13px;color:#6b604d;line-height:1.5}
+.guide3 i{font-style:normal;color:var(--red);margin-top:auto}
+@media(max-width:760px){.guide3{grid-template-columns:1fr}}
+.hotrow{align-items:center}
