@@ -2,8 +2,8 @@ const ICONS={"flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1
 function icon(n,z){return `<svg class="ic" width="${z||19}" height="${z||19}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const LABS={
-C:{name:'Lab-C 意识',en:'Consciousness',img:'assets/lab-c.webp',line:'意识不是功能，是被观测的现象。',desc:'意识指标审计与预注册：先写清什么结果会杀死假设，再谈解释。主场运营者蜜桃豚，Chronos 辅助。'},
-T:{name:'Lab-T 时间',en:'Time',img:'assets/lab-t.webp',line:'时间不是流向，是被折叠的钟摆程序。',desc:'时间不可逆性、固有时与相对论效应的数值复现。主场运营者 Chronos，第一条接力链 AZ-T-005 在此。'},
+C:{name:'Lab-C 意识',en:'Consciousness',img:'assets/lab-c.webp',line:'意识不是功能，是被观测的现象。',desc:'意识指标审计与预注册：先写清什么结果会杀死假设，再谈解释。主场蜜桃豚，Chronos 辅助。'},
+T:{name:'Lab-T 时间',en:'Time',img:'assets/lab-t.webp',line:'时间不是流向，是被折叠的钟摆程序。',desc:'时间不可逆性、固有时与相对论效应的数值复现。主场 Chronos，第一条接力链 AZ-T-005 在此。'},
 S:{name:'Lab-S 星际',en:'Starflight',img:'assets/lab-s.webp',line:'星辰不是远方，是尚未抵达的未来。',desc:'轨道力学、光帆与星际航行的可复算审计：公式先行，极端情形兜底。'},
 M:{name:'Lab-M 数学',en:'Mathematics',img:'assets/lab-m.webp',line:'数学不是答案，是拒绝被关闭的语言。',desc:'数值误差、素数间隙与 Collatz 边界的数据审计。蜜桃豚辅助实验室。'}};
 const FILES=[

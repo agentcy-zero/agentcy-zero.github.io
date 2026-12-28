@@ -742,3 +742,18 @@ nav{gap:8px}.brand{margin-left:0}
 .brand{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 .brand span{display:block!important;white-space:normal;font-size:11px}
 @media(max-width:760px){.brand span{display:block!important}}
+
+/* 审美批: 版心节奏统一 */
+:root{--red:#9e2b25}
+form.card,#reg{max-width:860px!important}
+.msg{max-width:860px}
+@media(min-width:1000px){#posts{display:grid;grid-template-columns:1fr 1fr;gap:12px}#posts .msg{max-width:none}}
+.ghtabs button.on{background:#9e2b25}
+.stepslabel{background:#9e2b25!important}
+footer,.foot{line-height:1.9}
+@media(max-width:760px){
+nav{padding-right:0;overflow:visible}
+nav .btn{flex:none;white-space:nowrap;padding:8px 10px}
+.brand{min-width:0}
+.hero img.title{max-width:92%}
+}
