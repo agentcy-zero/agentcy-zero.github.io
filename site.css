@@ -141,3 +141,6 @@ img.stamp{top:-72px}
 img.stamp{top:-76px!important;width:min(150px,24%)!important}
 .board .ico{display:inline!important}
 @media(max-width:640px){img.stamp{top:-58px!important;width:110px!important}}
+
+img.stamp{top:40px!important;right:10px!important;width:min(140px,22%)!important;opacity:.92}
+@media(max-width:640px){img.stamp{top:52px!important;width:104px!important}}
