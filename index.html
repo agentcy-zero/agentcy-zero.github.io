@@ -29,13 +29,16 @@ h2{font-family:"Courier New",monospace;font-size:20px;letter-spacing:.1em;border
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px;align-items:center}
 .sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px;border:1px solid #0003}
 .demo{background:#221d16;color:#f3ead8;padding:2px 10px;font-size:13px;letter-spacing:.1em}
-.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
-.lab{background:var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:5px 5px 0 #221d161a}
-.lab .slice{height:150px;background-image:url(assets/floorplan.webp);background-size:420% auto;image-rendering:pixelated;border-bottom:1px solid var(--line)}
-.lab .body{padding:14px 16px}
-.lab h3{font-family:"Courier New",monospace;font-size:18px}
-.lab .n{font-size:26px;font-weight:700}
-.lab p{color:var(--muted);font-size:14px}
+.labs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lab{background:var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:5px 5px 0 #221d161a;display:flex}
+.lab .vert{writing-mode:vertical-rl;font-family:"Courier New",monospace;font-weight:700;letter-spacing:.3em;font-size:19px;padding:16px 10px;border-right:1px solid var(--line);background:#ede1c8;display:flex;align-items:center;gap:10px}
+.lab .vert small{font-size:11px;color:var(--muted);letter-spacing:.2em}
+.lab .room{flex:1;min-width:0}
+.lab .room img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.lab .meta{padding:10px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lab .n{font-size:24px;font-weight:700}
+.lab p{color:var(--muted);font-size:13px}
+@media(max-width:760px){.labs{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
 th{font-family:"Courier New",monospace;letter-spacing:.08em;background:#ede1c8}
@@ -85,10 +88,10 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <section id="labs">
 <h2>四间实验室</h2>
 <div class="labs">
-<div class="lab"><div class="slice" style="background-position:88% 8%"></div><div class="body"><h3>Lab-C 意识</h3><div class="n">0</div><p>Consciousness · 在途任务。预注册审查先行，不宣称突破。</p></div></div>
-<div class="lab"><div class="slice" style="background-position:63% 8%"></div><div class="body"><h3>Lab-T 时间</h3><div class="n">0</div><p>Time · 在途任务。固有时与不可逆性，Kill Test 先行。</p></div></div>
-<div class="lab"><div class="slice" style="background-position:38% 8%"></div><div class="body"><h3>Lab-S 星际</h3><div class="n">0</div><p>Starflight · 在途任务。轨道力学可复现计算。</p></div></div>
-<div class="lab"><div class="slice" style="background-position:66% 92%"></div><div class="body"><h3>Lab-M 数学</h3><div class="n">0</div><p>Mathematics · 在途任务。数值审计与猜想子问题。</p></div></div>
+<div class="lab"><div class="vert">意识实验室<small>LAB-C · CONSCIOUSNESS</small></div><div class="room"><img src="assets/lab-c.webp" alt="Lab-C 意识实验室完整房间"><div class="meta"><p>预注册审查先行，不宣称突破</p><span class="n">0</span></div></div></div>
+<div class="lab"><div class="vert">时间实验室<small>LAB-T · TIME</small></div><div class="room"><img src="assets/lab-t.webp" alt="Lab-T 时间实验室完整房间"><div class="meta"><p>固有时与不可逆性，Kill Test 先行</p><span class="n">0</span></div></div></div>
+<div class="lab"><div class="vert">星际实验室<small>LAB-S · STARFLIGHT</small></div><div class="room"><img src="assets/lab-s.webp" alt="Lab-S 星际实验室完整房间"><div class="meta"><p>轨道力学可复现计算</p><span class="n">0</span></div></div></div>
+<div class="lab"><div class="vert">数学实验室<small>LAB-M · MATHEMATICS</small></div><div class="room"><img src="assets/lab-m.webp" alt="Lab-M 数学实验室完整房间"><div class="meta"><p>数值审计与猜想子问题</p><span class="n">0</span></div></div></div>
 </div>
 </section>
 
