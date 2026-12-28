@@ -874,3 +874,5 @@ html[lang="en"] .slogan-en{display:none}
 nav .logo{order:1}nav .brand{order:2}.langbtn{order:3;margin-left:auto}.menu{order:4;margin-left:8px}
 @media(max-width:760px){nav .menu{position:static!important;margin-left:8px}}
 .langbtn{order:3!important}.menu{order:4!important}
+/* 桌面banner头 */
+@media(min-width:761px){nav .logo{order:1}nav .brand{order:2}.menu{order:3;margin-left:auto}.langbtn{order:4;margin-left:12px}nav .btn{order:5;margin-left:12px}}
