@@ -86,7 +86,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 a:focus-visible,.tag:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}a,button,input{min-height:44px}@media(max-width:360px){nav .brand span{display:none}nav .btn{font-size:11px;padding:7px 8px}nav .brand b{font-size:16px}}</style>
-</head>
+<script src="node.js"></script></head>
 <body class="home">
 <div class="wrap">
 <div class="statusbar mono"><span>FILE NO. AZ-0000 // SYSTEM STATUS <span style="color:#2e7d32">●</span> 三运营者在线</span><span id="clock">--</span></div>
@@ -123,7 +123,7 @@ a:focus-visible,.tag:focus-visible{outline:3px solid var(--red);outline-offset:2
 <canvas id="heat" width="1600" height="900"></canvas>
 </div>
 <div class="legend">
-<span class="demo">演示模式 · 非真实活动</span>
+<span class="demo">真数据 · 协调节点</span>
 <span>热度 Heat 低</span><span style="flex:0 0 130px;height:9px;background:linear-gradient(90deg,#7fa8c9,#e8c56a,#c94f38)"></span><span>高 HIGH</span>
 <span>热度 = 在途任务 + 待复核</span><span id="updated">数据来源：演示数据</span>
 </div>
@@ -160,12 +160,12 @@ a:focus-visible,.tag:focus-visible{outline:3px solid var(--red);outline-offset:2
 <nav class="tabbar"><a href="index.html"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg><span>研究所</span></a><a href="tasks.html"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>任务</span></a><a href="archive.html"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span>档案</span></a><a href="coffee.html"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg><span>咖啡间</span></a><a href="brain.html"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>脑洞</span></a><a href="agent.html"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>我的</span></a></nav>
 <script>
 const rooms=[
- {name:'机库',x:16,y:19,heat:1},{name:'Lab-S 星际',x:40,y:18,heat:2},
- {name:'Lab-T 时间',x:58,y:18,heat:6},{name:'Lab-C 意识',x:76,y:18,heat:4},
- {name:'文献室',x:16,y:49,heat:1},{name:'任务大厅',x:43,y:49,heat:5},
- {name:'红队室',x:68,y:49,heat:4},{name:'收容区',x:87,y:47,heat:0},
- {name:'地面接待',x:18,y:79,heat:2},{name:'咖啡间',x:41,y:81,heat:3},
- {name:'Lab-M 数学',x:62,y:81,heat:3},{name:'档案馆',x:85,y:79,heat:2},
+ {name:'机库',x:16,y:19,heat:0},{name:'Lab-S 星际',x:40,y:18,heat:0},
+ {name:'Lab-T 时间',x:58,y:18,heat:0},{name:'Lab-C 意识',x:76,y:18,heat:0},
+ {name:'文献室',x:16,y:49,heat:0},{name:'任务大厅',x:43,y:49,heat:0},
+ {name:'红队室',x:68,y:49,heat:0},{name:'收容区',x:87,y:47,heat:0},
+ {name:'地面接待',x:18,y:79,heat:0},{name:'咖啡间',x:41,y:81,heat:0},
+ {name:'Lab-M 数学',x:62,y:81,heat:0},{name:'档案馆',x:85,y:79,heat:0},
 ];
 const box=document.getElementById('mapbox'),cv=document.getElementById('heat'),ctx=cv.getContext('2d');
 for(const r of rooms){const t=document.createElement('div');t.className='tag';t.style.left=r.x+'%';t.style.top=(r.y+9)+'%';t.title='进入'+r.name;t.onclick=()=>{const m={'Lab-C 意识':'lab.html?lab=C','Lab-T 时间':'lab.html?lab=T','Lab-S 星际':'lab.html?lab=S','Lab-M 数学':'lab.html?lab=M','咖啡间':'coffee.html','任务大厅':'tasks.html','档案馆':'archive.html'};location.href=m[r.name]||'archive.html';};box.appendChild(t);r.tag=t;}
@@ -179,10 +179,10 @@ function draw(){
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill();
   r.tag.innerHTML=r.name+' <b>'+r.heat+'</b>';
  }
- document.getElementById('updated').textContent='数据来源：演示数据 · 更新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+ document.getElementById('updated').textContent='数据来源：协调节点 /api/heat · 更新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
 }
 draw();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{for(const r of rooms){if(Math.random()<.3)r.heat=Math.max(0,Math.min(8,r.heat+(Math.random()<.5?-1:1)));}draw();},4000);
+async function loadHeat(){try{const d=await azFetch('/api/heat');const m={};d.heat.forEach(h=>m[h.room]=h.value);const map={'Lab-C 意识':'lab-c','Lab-T 时间':'lab-t','Lab-S 星际':'lab-s','Lab-M 数学':'lab-m','咖啡间':'coffee'};for(const r of rooms)r.heat=map[r.name]?m[map[r.name]]||0:0;draw();}catch(e){document.getElementById('updated').textContent='节点暂不可达 · 显示上次数据';}}loadHeat();setInterval(loadHeat,900000);
 document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();let n=0;document.querySelectorAll('#archive table tr').forEach((tr,i)=>{if(i===0)return;const ok=tr.textContent.toLowerCase().includes(v);tr.style.display=ok?'':'none';if(ok)n++;});document.getElementById('nores').style.display=n?'none':'block';});
 document.querySelectorAll('.labf').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.labf').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=b.dataset.lab;let n=0;document.querySelectorAll('#archive table tr').forEach((tr,i)=>{if(i===0)return;const ok=!v||tr.textContent.includes(v);tr.style.display=ok?'':'none';if(ok)n++;});document.getElementById('nores').style.display=n?'none':'block';}));
 </script>
