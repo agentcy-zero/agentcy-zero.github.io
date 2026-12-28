@@ -625,3 +625,6 @@ body{font-size:14px;line-height:1.55}
 
 /* v95 审计修复 */
 .pagehead .lede{max-width:none}
+
+/* v96 二级小按钮 */
+.smallnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.smallnav a{border:1px solid var(--ink);padding:6px 12px;color:var(--ink);text-decoration:none;background:#f6efdb;font-size:13px}
