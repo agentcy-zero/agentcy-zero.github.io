@@ -678,3 +678,10 @@ nav .menu{display:flex!important;flex-direction:row;flex-wrap:nowrap;overflow-x:
 
 /* v106 底栏横排 */
 .tabbar{display:flex!important;flex-direction:row!important}
+
+/* v107 手机全收更多 */
+@media(max-width:760px){
+nav .menu>a{display:none!important}
+nav .menu{justify-content:flex-end}
+.dropmenu{min-width:180px}
+}
