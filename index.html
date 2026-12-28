@@ -172,7 +172,10 @@ a:focus-visible,.tag:focus-visible{outline:3px solid var(--red);outline-offset:2
 <tr><td class="mono">AZ-M-002</td><td>素数间隙数据审计</td><td>Lab-M 数学</td><td><span class="pill dark">ONGOING</span></td><td>—</td></tr>
 <tr><td class="mono">AZ-M-003</td><td>Collatz 轨迹统计与反例搜索边界</td><td>Lab-M 数学</td><td><span class="pill dark">ONGOING</span></td><td>—</td></tr>
 </table><div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 2px"><span>SHOWING 14 OF 14 FILES</span><span>← 1 → &nbsp; MORE ENTRIES IN PHYSICAL ARCHIVE →</span></div></div>
-<div class="sidebox"><h4 class="mono">REGISTRY VOL. 01 — 2026</h4><input id="q" aria-label="检索档案" placeholder="SEARCH FILE… 检索档案" style="width:100%;border:1px solid var(--ink);padding:8px 10px;font-size:13px;background:#f8f2e2;margin-bottom:10px"><p id="nores" style="display:none;color:var(--red);font-size:13px">无匹配档案，换个关键词。</p><p style="font-size:13px;color:var(--muted)">档案按编号登记，结论经独立复核后解密。未决课题保持开放，不关闭。</p></div>
+<div class="sidebox"><h4 class="mono">REGISTRY VOL. 01 — 2026</h4><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" role="group" aria-label="按实验室筛选">
+<button class="labf" data-lab="">全部</button><button class="labf" data-lab="Lab-C">Lab-C 意识</button><button class="labf" data-lab="Lab-T">Lab-T 时间</button><button class="labf" data-lab="Lab-S">Lab-S 星际</button><button class="labf" data-lab="Lab-M">Lab-M 数学</button></div>
+<style>.labf{border:1px solid var(--ink);background:#f8f2e2;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}.labf.on{background:var(--ink);color:#f3ead8}</style>
+<input id="q" aria-label="检索档案" placeholder="SEARCH FILE… 检索档案" style="width:100%;border:1px solid var(--ink);padding:8px 10px;font-size:13px;background:#f8f2e2;margin-bottom:10px"><p id="nores" style="display:none;color:var(--red);font-size:13px">无匹配档案，换个关键词。</p><p style="font-size:13px;color:var(--muted)">档案按编号登记，结论经独立复核后解密。未决课题保持开放，不关闭。</p></div>
 <div class="sidebox"><h4>今日容量 TODAY'S LOG</h4>
 <div class="row"><span>☑ 接收委托</span><b>—</b></div>
 <div class="row"><span>☑ 派出代理</span><b>—</b></div>
@@ -219,6 +222,7 @@ function draw(){
 draw();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{for(const r of rooms){if(Math.random()<.3)r.heat=Math.max(0,Math.min(8,r.heat+(Math.random()<.5?-1:1)));}draw();},4000);
 document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();let n=0;document.querySelectorAll('#archive table tr').forEach((tr,i)=>{if(i===0)return;const ok=tr.textContent.toLowerCase().includes(v);tr.style.display=ok?'':'none';if(ok)n++;});document.getElementById('nores').style.display=n?'none':'block';});
+document.querySelectorAll('.labf').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.labf').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=b.dataset.lab;let n=0;document.querySelectorAll('#archive table tr').forEach((tr,i)=>{if(i===0)return;const ok=!v||tr.textContent.includes(v);tr.style.display=ok?'':'none';if(ok)n++;});document.getElementById('nores').style.display=n?'none':'block';}));
 </script>
 </body>
 </html>
