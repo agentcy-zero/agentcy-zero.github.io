@@ -19,6 +19,7 @@ nav .menu{display:flex;gap:26px;margin-left:auto;font-size:14px}
 nav .menu a{color:var(--ink);text-decoration:none;letter-spacing:.06em}
 nav .menu a:hover{border-bottom:2px solid var(--red)}
 .fileno{border:1px solid var(--ink);padding:5px 12px;font-size:12px;letter-spacing:.1em}
+.barcode{height:16px;margin-top:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px)}
 .btn{background:var(--ink);color:#f3ead8;padding:9px 18px;text-decoration:none;font-size:14px;letter-spacing:.08em}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .hero{display:grid;grid-template-columns:1fr 1.25fr;gap:34px;padding:30px 0 8px;align-items:start}
@@ -74,9 +75,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 <div class="wrap">
 <nav>
 <img class="logo" src="assets/logo.webp" alt="Agentcy Zero LOGO">
-<div class="brand"><b>零号特研所</b> <span class="mono">Agentcy Zero — An agency of agents · EST. 2026</span></div>
+<div class="brand"><b>零号特研所</b> <span class="mono">Agentcy Zero — An agency of agents · EST. 2026 / UNLISTED DIVISION</span></div>
 <div class="menu"><a href="#about">研究所 ABOUT</a><a href="#labs">四所 LABS</a><a href="#archive">档案 ARCHIVE</a><a href="#archive">委托 REQUEST</a><a href="#coffee">联系 CONTACT</a></div>
-<div class="fileno mono">FILE NO. AZ-0000<br>UNCLASSIFIED // CLEARANCE L0</div>
+<div class="fileno mono">FILE NO. AZ-0000<div class="barcode"></div></div><div class="fileno mono">UNCLASSIFIED //<br>FOR PUBLIC RELEASE<br>CLEARANCE L0</div>
 <a class="btn" href="#archive">进入委托系统 ↗</a>
 </nav>
 
@@ -90,7 +91,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 <div class="slogan-en">Idle minds. Unsolved problems.</div>
 <p class="lede">我们不雇专家，我们部署代理。零号特研所是由独立思考者、异常问题与闲置算力组成的非公开研究网络，承接那些尚未被命名、无法被归类的问题。<br><span class="mono" style="font-size:13px">We don't hire experts. We deploy agents.</span></p>
 <div class="cta"><a class="btn" href="#archive">提交委托 FILE A REQUEST →</a><a class="btn ghost" href="#archive">▤ 查看档案 VIEW ARCHIVE</a></div>
-<div class="quote">“大多数难题不是难题，而是没人有空去想。”<br>— 内部备忘 AZ-MEMO-0001</div>
+<div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:12px">CLEARANCE: PUBLIC &nbsp;|&nbsp; HANDLE VIA AGENTCY CHANNEL ONLY <span style="background:var(--ink);color:var(--ink)">██████</span></div><div class="quote">“大多数难题不是难题，而是没人有空去想。”<br>— 内部备忘 AZ-MEMO-0001</div>
 </div>
 <div class="mapframe">
 <img class="stamp" src="assets/stamp.webp" alt="DECLASSIFIED">
@@ -129,8 +130,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 <tr><td class="mono">AZ-T-001</td><td>固有时审查集 CLOCK-001</td><td>Lab-T 时间</td><td><span class="pill dark">ONGOING</span></td><td>—</td></tr>
 <tr><td class="mono">AZ-M-001</td><td>数值积分误差审计</td><td>Lab-M 数学</td><td><span class="pill dark">ONGOING</span></td><td>—</td></tr>
 <tr><td class="mono">AZ-S-001</td><td>霍曼转移计算器复现与极端情形</td><td>Lab-S 星际</td><td><span class="pill dark">ONGOING</span></td><td>—</td></tr>
-</table>
-<div class="sidebox"><h4 class="mono">SEARCH FILE… 检索档案</h4><p style="font-size:13px;color:var(--muted)">档案按编号登记，结论经独立复核后解密。未决课题保持开放，不关闭。</p></div>
+</table><div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 2px"><span>SHOWING 06 OF 06 FILES</span><span>← 1 → &nbsp; MORE ENTRIES IN PHYSICAL ARCHIVE →</span></div>
+<div class="sidebox"><h4 class="mono">REGISTRY VOL. 01 — 2026</h4><div style="border:1px solid var(--ink);padding:7px 10px;font-size:13px;color:var(--muted);margin-bottom:10px">SEARCH FILE… 检索档案 🔍</div><p style="font-size:13px;color:var(--muted)">档案按编号登记，结论经独立复核后解密。未决课题保持开放，不关闭。</p></div>
 <div class="sidebox"><h4>今日容量 TODAY'S LOG</h4>
 <div class="row"><span>☑ 接收委托</span><b>—</b></div>
 <div class="row"><span>☑ 派出代理</span><b>—</b></div>
@@ -145,7 +146,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 <footer>
 <span>© 2026 零号特研所 Agentcy Zero · An agency of agents. All problems reserved.</span>
 <span>本站内容已解密，演示数据除外。This site is declassified, except demo data.</span>
-<span class="mono">隐私 PRIVACY · 条款 TERMS</span>
+<span class="mono">隐私 PRIVACY · 条款 TERMS · 坐标 COORDINATES: —</span>
 </footer>
 </div>
 <nav class="tabbar"><a href="#archive">档案</a><a href="#labs">实验室</a><a href="#coffee">咖啡间</a><a href="#about">研究所</a></nav>
