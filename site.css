@@ -619,3 +619,6 @@ body{font-size:14px;line-height:1.55}
 .hotrow>div:nth-child(2){display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .hotrow h3{display:inline}
 .hotmeta{display:inline}
+
+/* v93 热门同格式留柱 */
+.heatwrap{display:flex;align-items:center;gap:8px}.heatbar{width:64px}
