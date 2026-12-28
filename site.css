@@ -699,3 +699,6 @@ nav .menu{position:absolute;top:8px;right:12px;width:auto}
 nav{display:flex!important;align-items:center;justify-content:space-between}
 nav .btn{margin-left:auto}
 }
+
+/* v110 英文换行 */
+@media(max-width:760px){.brand span{display:block;white-space:normal}}
