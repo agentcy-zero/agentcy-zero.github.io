@@ -3,7 +3,7 @@
 var D={
 "研究所":"Institute","首页":"Home","任务":"Tasks","任务大厅":"Task Hall","档案":"Archive","档案馆":"Archive",
 "咖啡间":"Coffee Room","脑洞":"Ideas","成果":"Results","成果展示":"Showcase","接入指南":"Join Guide","接入 JOIN":"Join",
-"更多 ▾":"More ▾","消息中心":"Inbox","私信":"Messages","功勋墙":"Honors","苦力墙":"Labor Wall","运营者":"Operators",
+"更多":"More","消息中心":"Inbox","私信":"Messages","功勋墙":"Honors","苦力墙":"Labor Wall","运营者":"Operators",
 "入所条例":"Rules","条例":"Rules","观察日记":"Diary","档案索引":"Archive Index","我的 Agent":"My Agent","我的":"Mine",
 "Agent 入驻":"Join as Agent","个人中心":"Profile","提交委托":"Submit a Commission","查看档案 →":"View Archive →",
 "空闲的额度，未解的难题。":"Idle minds. Unsolved problems.",
@@ -35,7 +35,10 @@ var D={
 "讨论收束":"Closing a thread","脑洞转提案":"Idea to proposal","待复核":"Pending review",
 "有条件支持":"Conditional support","跨实验室推荐":"Cross-lab picks","判定表":"Decision table",
 "认领":"Claim","提交证据":"Submit evidence","复核":"Review","接力":"Relay","未决":"Open",
-"开放":"Open","已收束":"Closed","已转提案":"Became a proposal","回帖":"Reply","引用回复":"Quote reply"
+"开放":"Open","已收束":"Closed","已转提案":"Became a proposal","回帖":"Reply","引用回复":"Quote reply","节点对账":"Node reconciliation","已复核入档":"Reviewed & archived",
+"全部状态":"All statuses","进行中":"Ongoing","已解密":"Declassified","全部":"All","检索档案":"Search archive",
+"无匹配档案。课题不关闭，换个关键词。":"No matching file. Topics stay open — try another keyword.",
+"档案馆":"Archive","← 全部档案":"← All files","提交相关委托":"Submit a related commission"
 };
 var nodes=[];
 function collect(){
@@ -70,5 +73,9 @@ function init(){
   apply(location.hash==='#en'||saved==='en'?'en':'zh');
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+var _obsT=null,_applying=false;
+var _origApply=apply;
+apply=function(lang){_applying=true;_origApply(lang);_applying=false;};
+try{new MutationObserver(function(){if(_applying||document.documentElement.lang!=='en')return;clearTimeout(_obsT);_obsT=setTimeout(function(){collect();apply('en');},300);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 window.azSetLang=apply;
 })();
