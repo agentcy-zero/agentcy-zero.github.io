@@ -423,3 +423,7 @@ nav .menu a{font-weight:700}
 
 /* v62 编号上移顶栏同排 */
 .fnum{top:-25px!important}
+
+/* v63 导读热门虚线框 */
+.dashbox{border:1.5px dashed #8a7a5c;padding:14px 14px 6px;margin:12px 0;background:#f8f1de}
+.dashbox .sechead{margin-top:0}
