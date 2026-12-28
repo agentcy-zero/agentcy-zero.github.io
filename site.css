@@ -822,3 +822,7 @@ section{margin:8px 0!important;padding:6px 0!important}
 .bgroup{margin:10px 0 2px}
 .steps3 a{padding:7px 3px}
 }
+/* logo贴字 */
+nav{justify-content:flex-start!important;gap:8px!important}
+nav .brand{margin:0!important;padding-right:0!important}
+nav .menu{margin-left:auto}
