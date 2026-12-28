@@ -325,3 +325,16 @@ p{line-height:1.55}
 .hotops{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
 .hotops #operators .labsrow{grid-template-columns:1fr 1fr!important}
 @media(max-width:900px){.hotops{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr}.statrow div{border-bottom:1px solid var(--line)}}
+
+/* v47 学缪斯岛治乱:分组/精简导航/层级 */
+.stepsbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border:1px solid var(--line);background:#f3ead2;padding:10px 14px;font-size:13px;margin:14px 0}
+.stepsbar a{color:var(--red);text-decoration:none;font-weight:700}
+.stepsbar span{color:var(--muted)}
+.bgroup{margin:22px 0 6px}
+.bgrouphead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:5px;margin-bottom:12px;font-size:13px;letter-spacing:.14em}
+.bgrouphead b{color:var(--red)}
+.bgrouphead span{color:var(--muted);font-size:11px;letter-spacing:.06em}
+.fcard{border-radius:3px;box-shadow:0 1px 3px #221d1618}
+.fcard .fen2,.fcard .ffoot{color:var(--muted)}
+nav .menu a{font-weight:700}
+@media(max-width:640px){.bgrouphead{flex-wrap:wrap;gap:2px 10px}.stepsbar{gap:6px 12px;font-size:12.5px}}
