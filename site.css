@@ -826,3 +826,11 @@ section{margin:8px 0!important;padding:6px 0!important}
 nav{justify-content:flex-start!important;gap:8px!important}
 nav .brand{margin:0!important;padding-right:0!important}
 nav .menu{margin-left:auto}
+
+/* v1.5 全页排版自查: 窄栏居中/右栏拉伸/防溢出 */
+@media(min-width:761px){
+form.card,#reg,.msg{margin-left:auto!important;margin-right:auto!important}
+.memo{margin-left:auto;margin-right:auto}
+}
+.statusbar{overflow:hidden}
+#clock{white-space:nowrap}
