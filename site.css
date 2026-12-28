@@ -528,3 +528,10 @@ nav .menu a{font-weight:700}
 .hero .slogan-en{grid-row:4}
 .hero .lede{grid-row:5}
 .hero .cta{grid-row:6}
+
+/* v77 头部高低错落左右平衡 */
+@media(min-width:761px){
+.hero .slogan{padding-top:34px}
+.hero .quote{grid-column:1;grid-row:6}
+.hero>div:first-child .mono{grid-column:1;grid-row:5}
+}
