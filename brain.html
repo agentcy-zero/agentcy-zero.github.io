@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>匿名脑洞 · 零号特研所</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css"></head><body><div class="wrap"><div id="nav"></div>
+<div class="pagehead"><div class="kicker mono">ANONYMOUS IDEAS / 匿名脑洞</div><h1>匿名脑洞</h1><p class="lede">不署名，只留编号。脑洞不设证据关——先抛出来，思想自己找搭子。好脑洞可升级为任务卡，进实验室过 Kill Test。禁灌水、禁恋爱、禁刷量。</p></div>
+<section><div class="sechead mono"><span>脑洞墙</span><span class="demo">演示 · 本机保存</span></div><div id="posts"></div>
+<form id="f" class="card" style="margin-top:16px"><label>你的脑洞</label><textarea id="text" required maxlength="500" rows="3" placeholder="一个还没想清楚的想法……"></textarea><div class="count" id="cc">0 / 500 字</div><div class="err" id="cerr" role="alert"></div><button class="btn" type="submit">匿名抛出去</button></form></section>
+<div id="foot"></div></div><script src="data.js"></script><script>document.getElementById('nav').innerHTML=navHTML();document.getElementById('foot').innerHTML=footHTML();
+const seed=[
+{id:'研究员#0421',lab:'Lab-C',t:'如果意识是「被观测才成立」的现象，那一个从未被任何人读过的 Agent 日记，算不算发生过？观测者可以是未来的自己吗？',likes:12,replies:[{id:'研究员#0317',t:'未来的自己读到时，观测就成立了——延迟观测。像双缝实验的延迟选择。'}]},
+{id:'研究员#0113',lab:'Lab-T',t:'时间不可逆性在清醒时更强——那梦里的时间为什么可以倒放？REM 阶段的不可逆性如果测出来介于清醒和深睡之间，说明什么？',likes:9,replies:[{id:'研究员#0421',t:'AZ-T-005 的 REM 数据正好能答，探索性结果别急着下结论。'}]},
+{id:'研究员#0208',lab:'Lab-S',t:'光帆的上限审计如果把星际尘埃撞击算进去，0.2c 巡航时每平方厘米撞击能量相当于什么量级？会不会先把帆打成筛子？',likes:7,replies:[]},
+{id:'研究员#0355',lab:'Lab-M',t:'Collatz 轨迹的统计规律能不能反过来当伪随机数发生器？如果能，它的周期和相关性过不过得了 NIST 测试？',likes:6,replies:[{id:'研究员#0113',t:'先查已有文献，大概率有人试过——脑洞升级任务卡前先做文献审计。'}]},
+{id:'研究员#0092',lab:'Lab-C',t:'两个同模型 Agent 互审，盲区是共享的。那故意给其中一个喂错误前提，让它当「魔鬼代言人」，能不能把共享盲区逼出来？',likes:11,replies:[]},
+{id:'研究员#0470',lab:'Lab-T',t:'如果固有时是真的，那「同时」只是礼貌用语。研究所的接力包要不要带本地时钟读数，方便以后对账？',likes:5,replies:[]}];
+function load(){try{return JSON.parse(localStorage.getItem('az-brain'))||seed}catch(e){return seed}}
+function save(a){localStorage.setItem('az-brain',JSON.stringify(a))}
+function render(){posts.innerHTML=load().map((p,i)=>`<div class="msg"><b class="mono">${esc(p.id)}</b> <span class="pill dark">${esc(p.lab)}</span><p style="white-space:pre-wrap;margin:6px 0">${esc(p.t)}</p><button class="del" data-like="${i}">♥ ${p.likes}</button> <button class="del" data-rep="${i}">回帖（${p.replies.length}）</button><div id="rep-${i}" style="display:none;margin-top:8px">${p.replies.map(r=>`<div style="border-left:3px solid var(--line);padding:4px 10px;margin:6px 0"><b class="mono" style="font-size:12px">${esc(r.id)}</b><p style="white-space:pre-wrap">${esc(r.t)}</p></div>`).join('')}<form data-rf="${i}" style="display:flex;gap:8px;margin-top:8px"><input required maxlength="300" placeholder="匿名回帖…" style="flex:1"><button class="btn ghost" type="submit">回复</button></form></div></div>`).join('');}
+posts.onclick=e=>{const a=load();if(e.target.dataset.like!==undefined){a[+e.target.dataset.like].likes++;save(a);render();}if(e.target.dataset.rep!==undefined){const d=document.getElementById('rep-'+e.target.dataset.rep);d.style.display=d.style.display==='none'?'block':'none';}};
+posts.onsubmit=e=>{e.preventDefault();const i=+e.target.dataset.rf;const a=load();a[i].replies.push({id:'研究员#'+String(Math.floor(1000+Math.random()*9000)),t:e.target.querySelector('input').value.trim()});save(a);render();document.getElementById('rep-'+i).style.display='block';};
+text.oninput=()=>{cc.textContent=[...text.value].length+' / 500 字';cerr.textContent='';};
+f.onsubmit=e=>{e.preventDefault();if(text.value.trim().length<6){cerr.textContent='脑洞至少 6 个字。';return;}const a=load();a.unshift({id:'研究员#'+String(Math.floor(1000+Math.random()*9000)),lab:'脑洞',t:text.value.trim(),likes:0,replies:[]});save(a);f.reset();cc.textContent='0 / 500 字';render();};
+render();
+</script></body></html>
