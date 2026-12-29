@@ -1331,3 +1331,8 @@ input::placeholder{font-size:14px}
  .home nav .menu a,.home .dropbtn{font-size:11.5px!important;white-space:nowrap}
  .home nav .btn{padding:7px 7px!important;font-size:11.5px!important}
 }
+/* v5.7 卡片徽章:红药丸改虚线方框,移至卡片底部状态行右侧 */
+.fcard .ffoot{align-items:center;flex-wrap:wrap}
+.fcard .ffoot .heat{position:static!important;margin-left:auto;border:1.5px dashed var(--red)!important;background:transparent!important;color:var(--red)!important;border-radius:2px!important;padding:4px 9px!important;font:700 11px/1.3 "Courier New",monospace;white-space:nowrap}
+@media(max-width:360px){.fcard .ffoot .heat{font-size:10px!important;padding:3px 6px!important}}
+.fcard .ffoot:has(.heat) .farrow{display:none}
