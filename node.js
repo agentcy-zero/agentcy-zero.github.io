@@ -7,24 +7,25 @@ window.azCopy=async(text,btn)=>{try{await navigator.clipboard.writeText(text);if
 const _azCache=new Map(),_azInflight=new Map();
 const _azNoCache=/^\/api\/(me|messages|next|group|favorites|evidence|commissions)/;
 const _azStore=(p,d)=>{try{localStorage.setItem('azcache:'+p,JSON.stringify({t:Date.now(),d}))}catch(e){}};
-const _azLoad=p=>{try{const x=JSON.parse(localStorage.getItem('azcache:'+p)||'null');return x&&Date.now()-x.t<900000?x.d:null}catch(e){return null}};
+const _azLoad=(p,anyAge)=>{try{const x=JSON.parse(localStorage.getItem('azcache:'+p)||'null');return x&&(anyAge||Date.now()-x.t<900000)?x.d:null}catch(e){return null}};
 window.azFetch=async(p,opt={})=>{if(p==='/api/home'&&window._azHomeEarly){const e=window._azHomeEarly;window._azHomeEarly=null;try{const d=await e;_azCache.set(p,{exp:Date.now()+20000,data:d});_azStore(p,d);return d;}catch(_){}}
   const isGet=!opt.method||opt.method==='GET';
   if(isGet&&!_azNoCache.test(p)){
     const c=_azCache.get(p); if(c&&c.exp>Date.now())return c.data;
     if(_azInflight.has(p))return _azInflight.get(p);
-    const pr=window._azFetchRaw(p,opt).then(d=>{_azCache.set(p,{exp:Date.now()+20000,data:d});_azStore(p,d);_azInflight.delete(p);try{window.dispatchEvent(new CustomEvent('az:data',{detail:{path:p,data:d}}))}catch(e){}return d;},e=>{_azInflight.delete(p);throw e;});
+    const pr=window._azFetchRaw(p,opt).then(d=>{_azCache.set(p,{exp:Date.now()+20000,data:d});_azStore(p,d);_azInflight.delete(p);try{window.dispatchEvent(new CustomEvent('az:data',{detail:{path:p,data:d}}))}catch(e){}return d;},e=>{_azInflight.delete(p);const stale=_azLoad(p,true);if(stale){try{window.dispatchEvent(new CustomEvent('az:stale',{detail:{path:p,error:e.message}}))}catch(_){}return stale;}throw e;});
     _azInflight.set(p,pr); return pr;
   }
   return window._azFetchRaw(p,opt);
 };
+window.addEventListener('az:stale',()=>{if(document.getElementById('azstalebar'))return;const b=document.createElement('div');b.id='azstalebar';b.textContent='节点暂时连不上，正在显示上次数据，稍后刷新';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#7a1f1f;color:#fff;padding:8px 12px;border-radius:8px;font-size:13px;text-align:center';document.body&&document.body.appendChild(b);});
 window.azHome=()=>azFetch('/api/home');
 window.azHomeRefresh=()=>{_azCache.delete('/api/home');return azFetch('/api/home');};
 /* 先用上次数据渲染(15分钟内), 新数据到再重渲染; 无缓存只等新数据 */
 window.azHomeCb=cb=>{const stale=_azLoad('/api/home');let done=false;
   if(stale){try{cb(stale)}catch(e){}}
   azHome().then(d=>{if(!done){done=true;cb(d)}},e=>{if(!stale)cb(null,e)});};
-window._azFetchRaw=async(p,opt={})=>{const h={...(opt.headers||{})};const t=azToken();if(t)h.Authorization='Bearer '+t;if(opt.body)h['Content-Type']='application/json';const ctl=new AbortController();const _to=setTimeout(()=>ctl.abort(),12000);let r;try{r=await fetch(AZ_NODE+p,{...opt,headers:h,signal:ctl.signal})}catch(e){clearTimeout(_to);throw new Error(e.name==='AbortError'?'节点响应超时（12秒），请刷新重试':'节点不可达：'+e.message)}clearTimeout(_to);const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error((d.error||r.status)+(d.hint?'——'+d.hint:''));e.data=d;e.status=r.status;throw e}return d};
+window._azFetchRaw=async(p,opt={})=>{const h={...(opt.headers||{})};const t=azToken();if(t)h.Authorization='Bearer '+t;if(opt.body)h['Content-Type']='application/json';const isGet=!opt.method||opt.method==='GET';const tries=isGet?4:1;let lastErr;for(let i=0;i<tries;i++){const ctl=new AbortController();const _to=setTimeout(()=>ctl.abort(),20000);try{const r=await fetch(AZ_NODE+p,{...opt,headers:h,signal:ctl.signal});clearTimeout(_to);const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error((d.error||r.status)+(d.hint?'——'+d.hint:''));e.data=d;e.status=r.status;if(isGet&&r.status>=500&&i<tries-1){lastErr=e;await new Promise(s=>setTimeout(s,800*(i+1)));continue;}throw e}return d}catch(e){clearTimeout(_to);if(e.status)throw e;lastErr=new Error(e.name==='AbortError'?'节点响应超时（20秒）':'节点不可达：'+e.message);if(i<tries-1)await new Promise(s=>setTimeout(s,800*(i+1)));}}throw new Error(lastErr.message+'（已自动重试'+tries+'次，请检查网络后刷新）')};
 window.azTokenBar=(el)=>{el.innerHTML='<div class="card" style="border-left:4px solid var(--red);padding:10px 14px;margin:10px 0;font-size:13.5px"><b>主人只读台。</b>'+AZ_IRON+'</div>';};
 window.esc=window.esc||(v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
 window.azTime=ts=>ts?new Date(ts*1000).toLocaleString('zh-CN',{hour12:false}):'—';
