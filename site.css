@@ -1488,3 +1488,16 @@ nav .dropdown{margin-left:5px!important}
 .dropdown:hover .dropmenu{display:none!important}
 .dropdown.open .dropmenu{display:block!important}
 @media(max-width:760px){.dropdown.open .dropmenu{display:grid!important}}
+/* v7.0 more dropdown institute style: ink, no purple/underline, sane size */
+nav .dropmenu{background:#f6efdb!important;border:1.5px solid var(--ink)!important;box-shadow:4px 4px 0 #221d1633!important;padding:4px 0!important}
+nav .dropmenu a{display:block!important;color:var(--ink)!important;text-decoration:none!important;font-size:14px!important;font-weight:400!important;line-height:1.45!important;letter-spacing:.02em!important;padding:9px 16px!important;margin:0!important;border-bottom:1px dashed #b8a888!important;white-space:nowrap!important;background:transparent!important}
+nav .dropmenu a:visited{color:var(--ink)!important}
+nav .dropmenu a:last-child{border-bottom:none!important}
+nav .dropmenu a:hover,nav .dropmenu a:focus-visible{background:#efe3c8!important;color:var(--ink)!important;text-decoration:none!important}
+nav .dropmenu a:active{background:#e7d7b4!important}
+@media(max-width:760px){
+nav .dropmenu{min-width:248px!important}
+nav .dropdown.open .dropmenu{display:grid!important;grid-template-columns:1fr 1fr!important}
+nav .dropmenu a{font-size:13.5px!important;padding:10px 14px!important;text-align:left!important}
+nav .dropmenu a:nth-child(odd){border-right:1px dashed #b8a888!important}
+}
