@@ -1707,3 +1707,119 @@ section{margin:44px 0}
 @keyframes azfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 main>section,.pagehead{animation:azfade var(--motion-slow) var(--ease-out) both}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== 十轮打磨 R1 v9.5 字阶排版：层级拉开/数字等宽/中文标点呼吸 ===== */
+body{font-size:15.5px;line-height:1.72}
+.slogan{font-size:clamp(28px,3.6vw,44px);line-height:1.22;letter-spacing:.015em}
+.slogan-en{font-size:17px;letter-spacing:.04em;color:#7a6a50}
+.lede{font-size:15px;line-height:1.95;color:#55483a}
+.kicker{font-size:11px;letter-spacing:.34em}
+.sechead{font-size:12px;letter-spacing:.3em}
+h2{font-size:clamp(21px,2.4vw,27px);line-height:1.35;letter-spacing:.02em}
+h3{line-height:1.4}
+.mono,.statrow b,.hotnum,.heatnum,td,th,.fileno{font-variant-numeric:tabular-nums}
+small,.meta,.hotmeta{line-height:1.65}
+p{margin:.55em 0}
+@media(max-width:760px){.slogan{font-size:27px}.lede{font-size:14.5px;line-height:1.9}}
+
+/* ===== R2 v9.6 间距节奏：桌面舒展/手机紧凑有呼吸 ===== */
+section{margin:52px 0}
+.hero{padding:38px 0 14px;gap:44px}
+.sechead{margin-bottom:26px;padding-bottom:14px}
+.boards{gap:20px}
+@media(max-width:760px){
+ section{margin:34px 0}
+ .hero{padding:24px 0 8px;gap:24px}
+ .sechead{margin-bottom:18px}
+ .wrap{padding-left:18px;padding-right:18px}
+ nav{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
+}
+
+/* ===== R3 v9.7 统计条/信号条：去粗格/数字主角/信号行精修 ===== */
+.statrow{border:1px solid var(--line-soft);border-radius:16px;background:linear-gradient(155deg,#fffdf6,#faf3e0);
+ box-shadow:var(--shadow-sm);overflow:hidden;margin-top:16px}
+.statrow div{padding:16px 18px;border-right:1px solid var(--line-soft)}
+.statrow b{font-size:30px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+.statrow span{font-size:11.5px;letter-spacing:.1em;color:#8a785c}
+.signal{border-bottom:none;padding:12px 4px 2px;font-size:12.5px;letter-spacing:.06em;color:#6d5c44}
+.signal b{letter-spacing:.14em}
+.statusbar{border-bottom:1px solid var(--line-soft);color:#8a785c;padding:8px 2px}
+@media(max-width:900px){.statrow div{border-bottom:1px solid var(--line-soft)}.statrow b{font-size:24px}}
+@media(max-width:760px){.statrow div{padding:13px 15px}}
+
+/* ===== R4 v9.8 红色横幅/新人三格降重（GPT:横幅掺奶油降压/三格发丝边） ===== */
+.stepswrap{border:1px solid var(--line-soft)!important;border-radius:18px;overflow:hidden;
+ background:linear-gradient(155deg,#fffdf6,#faf3e0);box-shadow:var(--shadow-sm)}
+.stepslabel{background:linear-gradient(90deg,#9c2f23,#b0402f)!important;color:#fdf3df!important;
+ padding:11px 18px!important;font-size:12.5px;letter-spacing:.16em;font-weight:600}
+.steps3{border:none;background:transparent;gap:0}
+.steps3 a{padding:16px 8px;border-right:1px solid var(--line-soft);transition:background .22s var(--ease)}
+.steps3 a:last-child{border-right:none}
+.steps3 a:hover{background:rgba(168,50,38,.045)}
+.steps3 b{font-family:var(--serif);font-size:16.5px;letter-spacing:.04em}
+.steps3 span{font-size:12px;color:#8a785c;margin-top:3px}
+/* 三页签：去大红块，改分段控件 */
+.ghtabs{border:1px solid var(--line-soft)!important;border-radius:99px;padding:4px;gap:4px;
+ background:rgba(253,250,241,.8);box-shadow:var(--shadow-sm)}
+.ghtabs button{border-radius:99px!important;padding:9px 6px;font-size:14px;font-weight:600;color:#6d5c44;
+ background:transparent;transition:all .22s var(--ease)}
+.ghtabs button.on{background:linear-gradient(160deg,#352a20,#211a13)!important;color:#f7efdb!important;
+ box-shadow:0 6px 16px -8px rgba(41,33,26,.6)}
+
+/* ===== R5 v9.9 卡片家族内层级（GPT:图框16/10内直角/元信息虚线贴底） ===== */
+.folder .imgbox,.fimg{aspect-ratio:16/10;height:auto;padding:6px;border-radius:10px;
+ background:#efe5cd;border:1px solid rgba(41,33,26,.14)}
+.folder .line,.fbody p{font-size:13.5px;line-height:1.75;color:#5b4d3a}
+.folder h3{font-size:21px;letter-spacing:.03em}
+.folder .letter{font-size:44px;color:#3a2f22}
+.folder .meta,.ffoot{border-top:1px dashed rgba(41,33,26,.22);padding-top:10px;
+ font-size:11px;color:#8a785c;letter-spacing:.06em}
+.fhead .fzh{font-family:var(--serif);letter-spacing:.03em}
+.hotrow{padding:15px 18px}
+.hotrank{font-family:Georgia,serif;font-size:19px}
+.board{padding:20px}
+
+/* ===== R6 v10.0 顶栏/底栏精修（GPT:激活态底衬/菜单44px） ===== */
+nav .menu a{min-height:40px;display:inline-flex;align-items:center}
+nav .menu a[aria-current="page"]{color:var(--red-deep);background:rgba(168,50,38,.08)}
+.tabbar a{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabbar a.on,.tabbar a[aria-current="page"]{color:var(--red-deep);font-weight:700}
+.tabbar a.on .ic,.tabbar a[aria-current="page"] .ic{background:rgba(168,50,38,.1);border-radius:14px;padding:2px 12px}
+
+/* ===== R7 v10.1 按钮/徽章/表单（GPT:44px触控/印戳徽章/16px防缩放） ===== */
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.pill,.heat{border-radius:6px;letter-spacing:.08em}
+input,select,textarea{min-height:44px;font-size:16px}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 4px rgba(168,50,38,.1)}
+label{font-size:13px;letter-spacing:.06em}
+.cappreset{min-height:38px;padding:7px 15px}
+.docno{border-radius:6px}
+
+/* ===== R8 v10.2 平面图框（GPT:内图直角保像素硬边/图注虚线分隔） ===== */
+.mapframe{border:1px solid rgba(41,33,26,.22);border-radius:18px;padding:0}
+.mapbox{margin:0 10px;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(41,33,26,.18)}
+.mapbox img.plan{border-radius:0}
+.maphead{padding:13px 16px 10px;border-bottom:none;color:#7a6a50}
+.legend{border-top:1px dashed rgba(41,33,26,.22);margin:10px 10px 0;padding:11px 6px 13px;font-size:11.5px}
+.tag{border-radius:3px;font-family:ui-monospace,monospace;font-weight:600;padding:2px 6px}
+
+/* ===== R9 v10.3 页脚/表格/消息/复制框（GPT:表头档案条/气泡小角） ===== */
+th{background:#ede3cc;border-bottom:2px solid rgba(168,50,38,.55);color:#57493a}
+.msg{border-radius:16px 16px 16px 5px;max-width:min(72ch,100%)}
+.copybox{border:1px solid #56483c;border-radius:18px}
+.copybox button,.copybox .btn{min-width:44px;min-height:44px}
+footer{color:#8a785c;font-size:12.5px;line-height:1.9;padding-bottom:8px}
+footer a{color:#6d5c44}
+
+/* ===== R10 v10.4 一致性收尾（GPT:320防撑/次要字对比度/残留粗框清扫） ===== */
+:root{--muted:#69574a}
+@media(max-width:360px){
+ .wrap{padding-left:12px;padding-right:12px}
+ nav{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+ .boards,.labsrow{gap:12px}
+ .fileno,.docno{overflow-wrap:anywhere}
+ .slogan{font-size:24px}
+}
+.folder,.board,.fcard,.card,.sidebox,.showcard,.dashbox,.memo{border-width:1px!important}
+img{max-width:100%}
+.azskel{border-radius:10px}
