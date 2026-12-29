@@ -1436,3 +1436,10 @@ input::placeholder{font-size:14px}
 .ghtabs button{flex:1;min-height:44px;padding:11px 4px}
 .dashbox>#hotthreads,.dashbox>section,.dashbox>.hotops{width:100%}
 @media(max-width:380px){.ghtabs button{font-size:13.5px;letter-spacing:0;white-space:nowrap;padding:11px 2px}}
+/* v6.5 EN+join right-aligned; hero right top-aligned with left */
+nav .langbtn{order:90!important;margin-left:auto!important;margin-right:0!important}
+nav .btn{order:91!important;margin-left:8px!important;margin-right:0!important}
+@media(min-width:761px){nav .menu{margin-left:auto}nav .langbtn{margin-left:12px!important}}
+.home .herotop{align-items:start}
+.home .heroright{padding-top:0!important;margin-top:0!important}
+.home .heroright .slogan{margin-top:0!important}
