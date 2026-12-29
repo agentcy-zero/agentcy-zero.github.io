@@ -1660,3 +1660,23 @@ nav .btn{border-radius:99px!important}
 @media(max-width:760px){nav{position:relative}}
 @media(max-width:760px){body{background:linear-gradient(rgba(247,241,225,.95),rgba(244,236,216,.97)),url(assets/paper.webp) center/cover}}
 nav{position:relative!important}
+
+/* ===== v9.2 shadcn 组件纪律吸收（只吸收不换皮）：token 间距/卡片分层/按钮尺寸/徽章/焦点环；保留奶油墨黑暗红+80年代研究所+像素风 ===== */
+:root{--radius:12px;--radius-sm:8px;--radius-lg:16px;--ring:rgba(168,50,38,.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px}
+/* 平面图等比锁定：原图1600x900，任何宽度只等比缩放，永不拉伸；像素风锐利 */
+.mapbox{aspect-ratio:16/9;background:#e9dcbf}
+.mapbox img.plan{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center;display:block;image-rendering:pixelated}
+.mapbox canvas{width:100%;height:100%}
+@media(max-width:760px){.mapbox{aspect-ratio:16/9}.maphead{flex-wrap:wrap;white-space:normal}.tag{font-size:9px;padding:1px 5px}}
+/* 按钮：shadcn 尺寸纪律 h-9/h-10、gap、disabled、focus ring */
+.btn{min-height:40px;gap:8px;border-radius:var(--radius-sm)!important}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--ring)}
+button:disabled,.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+/* 徽章统一：pill/heat/demo/tag 同一规格 */
+.pill,.heat,.demo,.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;line-height:1;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.tag{position:absolute}
+/* 卡片分层：header/content/footer 间距统一 */
+.folder,.board,.fcard,.card,.sidebox,.showcard,.dashbox{border-radius:var(--radius-lg)!important}
+.sechead{margin-bottom:var(--space-6)}
+input,select,textarea{border-radius:var(--radius-sm);min-height:40px}
+input::placeholder,textarea::placeholder{color:#a08d6b}
