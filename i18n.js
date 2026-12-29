@@ -70,6 +70,7 @@ function init(){
     b.onclick=function(){apply(document.documentElement.lang==='en'?'zh':'en');};
     nav.appendChild(b);
   }
+  if(nav){var dd=nav.querySelector('.dropdown');if(dd)nav.appendChild(dd);}
   collect();
   var saved='zh'; try{saved=localStorage.getItem('az-lang')||'zh';}catch(e){}
   apply(location.hash==='#en'||saved==='en'?'en':'zh');

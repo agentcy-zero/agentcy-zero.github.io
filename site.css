@@ -1470,3 +1470,17 @@ nav .btn{padding:7px 8px!important;font-size:11.5px!important}
 nav .langbtn{padding:4px 7px!important;font-size:11.5px!important}
 nav .dropbtn{font-size:12px!important;white-space:nowrap}
 }
+/* v6.8 all pages top order EN, join, more rightmost */
+nav .dropdown{order:92!important;margin-left:8px!important;margin-right:0!important;flex:none}
+nav .dropbtn{white-space:nowrap}
+@media(max-width:760px){
+body:not(.home) nav .btn{display:inline-flex!important}
+nav .menu{display:none!important}
+nav .dropdown{margin-left:6px!important}
+}
+@media(max-width:380px){
+nav img.titlelogo{max-width:33vw!important}
+nav .btn svg{display:none!important}
+nav .btn{padding:7px 7px!important;font-size:11px!important}
+nav .dropdown{margin-left:5px!important}
+}
