@@ -1880,3 +1880,22 @@ table th,table td{padding:6px 8px!important}
 /* v10.6b 审计修：页脚链接触控区、横向溢出兜底 */
 footer a{display:inline-block;padding:6px 4px}
 html,body{overflow-x:hidden}
+
+/* ===== v10.7 UI审计修复：顶栏更多裁切/建卡表单泄漏/触控/rules底栏/平面图标签 ===== */
+@media(max-width:760px){
+ nav{padding-right:10px!important;box-sizing:border-box}
+ nav .dropdown{margin-left:4px!important}
+ nav img.titlelogo{max-width:42vw!important}
+ .tag{display:none!important}
+}
+details.th-create:not([open])>*:not(summary){display:none!important}
+.enbtn,.langbtn,button[onclick*="lang"],.ghfilter button,.chip{min-height:44px!important}
+.archivegrid a,.labcards a{padding-top:4px;padding-bottom:4px}
+.showcard a,.joinlinks a{display:inline-block;padding:8px 4px}
+@media(max-width:760px){body{padding-bottom:72px}}
+@media(max-width:760px){
+ nav{gap:6px!important}
+ nav img.titlelogo{max-width:32vw!important;height:38px!important}
+ nav .btn{padding:8px 10px!important;font-size:12.5px!important}
+ nav .dropbtn{font-size:12.5px!important;padding:6px 2px!important}
+}
