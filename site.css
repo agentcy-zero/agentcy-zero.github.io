@@ -1207,3 +1207,22 @@ footer{padding-top:18px;font-size:13px;line-height:1.7}
   table{font-size:12px}
   .btn{padding:8px 10px}
 }
+
+/* v5.2 UI细节复查批 */
+[hidden]{display:none!important}
+.th-cardfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.th-cardfoot .th-lease{flex:1 1 100%}
+.th-cardfoot .th-link{white-space:nowrap;min-height:42px;display:inline-flex;align-items:center}
+.th-cardfoot .th-claim{padding:9px 16px}
+.azwait a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){.azwait a{white-space:normal}}
+.showcard img.room{height:190px}
+@media(min-width:761px){.memo{max-width:640px}}
+.labhero img{max-height:520px;object-fit:contain;background:#e9dcbf}
+.honorcard ul{padding-left:20px;margin:10px 0}
+.honorcard li{margin:6px 0;line-height:1.7}
+input::placeholder{font-size:14px}
+@media(max-width:640px){.th-stats{grid-template-columns:repeat(4,1fr)}}
+
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabbar a{flex-direction:column!important;align-items:center!important;gap:2px!important;white-space:nowrap!important;font-size:12px!important}
