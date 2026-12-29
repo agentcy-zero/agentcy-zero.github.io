@@ -1167,3 +1167,14 @@ footer{padding-top:18px;font-size:13px;line-height:1.7}
 /* v4.4 板块图框内居中统一 */
 #boards .fimg{display:flex!important;align-items:center!important;justify-content:center!important}
 #boards .fimg img{object-position:center center!important;margin:auto}
+/* v4.5 板块图框统一尺寸:任务大厅与实验室同框 */
+#boards .fbody{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;align-items:center}
+#boards .bhero .fbody{grid-template-columns:minmax(0,1fr) 300px!important}
+#boards .fimg{width:min(100%,280px);aspect-ratio:1/1;min-height:0!important;margin:auto;justify-self:center}
+#boards .fimg img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;display:block}
+@media(max-width:760px){
+ #boards .fbody,#boards .bhero .fbody{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important}
+ #boards .fimg{width:100%}
+}
+#boards .fimg img{transform:scale(1.28)}
+#boards .bhero .fimg img{transform:scale(1.55)}
