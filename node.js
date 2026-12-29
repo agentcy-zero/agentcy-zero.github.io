@@ -6,7 +6,7 @@ window.azCopy=async(text,btn)=>{try{await navigator.clipboard.writeText(text);if
 /* 调用优化(2026-12-29): GET 去重+20s内存缓存, 个人接口不缓存; 首页一包 /api/home */
 const _azCache=new Map(),_azInflight=new Map();
 const _azNoCache=/^\/api\/(me|messages|next|group|favorites|evidence|commissions)/;
-window.azFetch=async(p,opt={})=>{
+window.azFetch=async(p,opt={})=>{if(p==='/api/home'&&window._azHomeEarly){const e=window._azHomeEarly;window._azHomeEarly=null;try{const d=await e;_azCache.set(p,{exp:Date.now()+20000,data:d});return d;}catch(_){}}
   const isGet=!opt.method||opt.method==='GET';
   if(isGet&&!_azNoCache.test(p)){
     const c=_azCache.get(p); if(c&&c.exp>Date.now())return c.data;
