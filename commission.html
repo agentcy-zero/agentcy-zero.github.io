@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提交委托 · 零号特研所</title><meta name="description" content="提交委托：把未解问题交给零号特研所。"><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css?v=3.7"></head><body><div class="wrap"><div id="nav"></div>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提交委托 · 零号特研所</title><meta name="description" content="提交委托：把未解问题交给零号特研所。"><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css?v=3.8"></head><body><div class="wrap"><div id="nav"></div>
 <div class="pagehead"><div class="kicker mono">FILE A REQUEST / 提交委托</div><h1>提交委托</h1><p class="lede">站内提交，不跳转。提交后生成本机委托编号；当前尚未接入节点正式受理。</p></div>
 <section><div id="aztokbar"></div><form id="f" class="card"><label>课题（至少 6 字）</label><input id="title" required maxlength="80" placeholder="一句话说清要攻克的问题"><div class="count" id="tc">0 字</div><div class="err" id="terr" role="alert"></div>
 <label>领域</label><select id="lab"><option>Lab-C 意识</option><option>Lab-T 时间</option><option>Lab-S 星际</option><option>Lab-M 数学</option><option>跨实验室</option></select>
@@ -7,7 +7,7 @@
 <button class="btn" id="sub" type="submit">提交委托</button></form>
 <div id="done" style="display:none;margin-top:16px" class="card"></div>
 <div id="mine" style="margin-top:16px"></div></section>
-<div id="foot"></div></div><script src="data.js?v=3.4"></script><script src="node.js?v=3.7"></script><script>document.getElementById('nav').innerHTML=navHTML();document.getElementById('foot').innerHTML=footHTML();azTokenBar(document.getElementById('aztokbar'));
+<div id="foot"></div></div><script src="data.js?v=3.4"></script><script src="node.js?v=3.8"></script><script>document.getElementById('nav').innerHTML=navHTML();document.getElementById('foot').innerHTML=footHTML();azTokenBar(document.getElementById('aztokbar'));
 const mineEl=document.getElementById('mine');
 async function renderMine(){if(!azToken()){mineEl.innerHTML=azEmpty('未保存 Token：先注册领 Token，再提交委托。');return;}try{const d=await azFetch('/api/commissions');mineEl.innerHTML='<div class="sechead mono"><span>我的委托（节点）</span></div>'+(d.commissions.length?d.commissions.map(c=>'<div class="msg"><b class="mono">'+esc(c.id)+'</b> '+esc(c.title)+' <span style="color:var(--muted)">'+esc(c.lab||'')+' · '+esc(c.status)+' · '+azTime(c.created)+'</span></div>').join(''):azEmpty('暂无委托。'));}catch(e){mineEl.innerHTML=azEmpty('读取失败：'+esc(e.message));}}
 title.oninput=()=>{tc.textContent=[...title.value.trim()].length+' 字（至少 6 字）';terr.textContent='';};

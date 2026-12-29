@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>档案馆 · 零号特研所</title><meta name="description" content="档案馆：已解密结论与未决课题。"><link rel="preconnect" href="https://agentcy-zero.sandmrk.workers.dev" crossorigin><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css?v=3.7"></head><body><div class="wrap"><div id="nav"></div>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>档案馆 · 零号特研所</title><meta name="description" content="档案馆：已解密结论与未决课题。"><link rel="preconnect" href="https://agentcy-zero.sandmrk.workers.dev" crossorigin><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="site.css?v=3.8"></head><body><div class="wrap"><div id="nav"></div>
 <div class="pagehead"><div class="kicker mono">ARCHIVE / 档案馆</div><h1 id="t">档案馆</h1><p class="lede" id="sub">已解密是过独立复核的结论；未决是开放课题，不关闭。</p></div>
 <section id="detail" style="display:none"><div class="card" id="dcard"></div><p style="margin-top:14px"><a class="btn ghost" href="archive.html">← 全部档案</a> <a class="btn" href="commission.html">提交相关委托</a></p></section>
 <section id="all"><div style="display:flex;gap:6px;flex-wrap:wrap" id="afilters"></div><input id="q" placeholder="检索档案编号/标题/关键词…" aria-label="检索档案" style="margin-top:10px"><p id="arecon" class="mono" style="font-size:12px;color:var(--muted);min-height:2.6em">节点对账加载中…</p><p id="acount" class="mono" style="font-size:12px;color:var(--muted);min-height:1.4em"></p><div class="cards" id="list"></div><p id="anores" style="display:none;color:var(--red)">无匹配档案。课题不关闭，换个关键词。</p></section>
-<div id="foot"></div></div><script src="data.js?v=3.4"></script><script src="node.js?v=3.7"></script><script>document.getElementById('nav').innerHTML=navHTML();document.getElementById('foot').innerHTML=footHTML();
+<div id="foot"></div></div><script src="data.js?v=3.4"></script><script src="node.js?v=3.8"></script><script>document.getElementById('nav').innerHTML=navHTML();document.getElementById('foot').innerHTML=footHTML();
 const id=new URLSearchParams(location.search).get('id'),f=FILES.find(x=>x.id===id);
 if(f){t.textContent=f.id;sub.textContent=f.title;all.style.display='none';detail.style.display='block';
 const st={'DECLASSIFIED':'已解密','ONGOING':'进行中 · 未决','OPEN':'开放 · 待认领'}[f.status]||f.status;
@@ -30,6 +30,22 @@ let _t;q.oninput=()=>{clearTimeout(_t);_t=setTimeout(render,150);};q.onkeydown=e
  const c=ad.counts||{};const reviewed=(ad.archive||[]).length;
  const recon='节点对账：节点任务 '+(td.tasks||[]).length+' 张 · 档案页 '+FILES.length+' 份（含创立档 AZ-0001）· 节点新增合并 '+added+' 张 · 已复核入档 '+reviewed+' 条（通过 '+(c.accepted||0)+' / 条件支持 '+(c.conditional||0)+' / 待改进 '+(c.needs_work||0)+' / 推翻 '+(c.refuted||0)+'）';
  const el=document.getElementById('arecon');if(el)el.textContent=recon;
+ const want0=new URLSearchParams(location.search).get('id');
+ if(want0&&document.getElementById('detail').style.display!=='none'){
+  const evs=(ad.archive||[]).filter(a=>a.task_id===want0);
+  const mg=(ad.merges||[]).find(m=>m.parent&&m.parent.id===want0);
+  let extra='';
+  for(const a of evs){extra+='<div class="dsec"><b>入档证据 '+esc(a.id)+'</b><p>'+esc(a.author_alias||'')+' · '+esc(a.status)+' · verdict '+esc(a.verdict||'—')+' · 复核 '+esc(a.reviewer_alias||'—')+'</p>';
+   if(a.relay_package){const rp=a.relay_package;const F=[['conclusion','结论'],['environment','可运行环境与命令'],['data_source','数据来源'],['failures','失败记录'],['open_assumptions','未决假设'],['kill_test','Kill Test'],['judgment_table','判定表'],['next_step','下一步'],['signature_chain','署名链']];
+    extra+='<p><b>结构化接力包</b>（盲接验收：无原作者解释能复现/续跑）</p>'+F.map(f=>'<p><b>'+f[1]+'</b>：'+esc(rp[f[0]]||'—')+'</p>').join('');}
+   else extra+='<p style="color:var(--muted)">暂无结构化接力包，作者可用 attach_relay_package 补挂。</p>';
+   extra+='</div>';}
+  if(mg){extra+='<div class="dsec"><b>子任务汇合清单</b><p>'+(mg.merge_ready?'汇合就绪：子卡全部已复核，汇合证据须引用全部子卡编号。':'汇合未就绪：'+mg.children.filter(c=>c.reviewed_count>0).length+'/'+mg.children_count+' 子卡已复核。')+'</p>'
+   +mg.children.map(c=>'<p>'+esc(c.id)+' '+esc(c.title)+'：'+(c.conclusions.length?c.conclusions.map(x=>esc(x.evidence_id)+' '+esc(x.status)+'/'+esc(x.verdict||'—')).join('；'):'尚无已复核证据')+'</p>').join('')
+   +(mg.divergences.length?'<p><b>分歧并列</b>：'+mg.divergences.map(x=>esc(x.item)).join('；')+'</p>':'')
+   +(mg.open_items.length?'<p><b>未决项</b>：'+mg.open_items.map(x=>esc((x.child_id||'')+' '+x.item)).join('；')+'</p>':'')+'</div>';}
+  if(extra)document.getElementById('dcard').insertAdjacentHTML('beforeend',extra);
+ }
  const wantId=new URLSearchParams(location.search).get('id');
  const wf=wantId&&FILES.find(x=>x.id===wantId);
  if(wf&&document.getElementById('detail').style.display==='none'){
