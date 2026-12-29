@@ -1383,3 +1383,50 @@ input::placeholder{font-size:14px}
 .home .heroright{padding-top:0}
 .home .slogan{margin-top:0}
 @media(min-width:761px){.home .heroright{margin-top:-30px}}
+
+/* v6.2 审美自查批:导航/hero/平面图/统计/新来先看/标签/板块卡 */
+.home nav{gap:16px}
+.home nav .menu{gap:16px}
+@media(max-width:1180px){.home .fileno{display:none}}
+.home .herotop{grid-template-columns:1fr 1.12fr}
+.home .quote{max-width:none}
+.home .heroleft>div[style]{font-size:15px!important}
+.home .slogan{letter-spacing:.01em}
+.home .lede{max-width:34em}
+.home .mapframe{box-shadow:6px 6px 0 #221d161f}
+.home .statrow b{font-size:27px}
+.home .statrow span{letter-spacing:.1em}
+.home .signal{color:#4a4234}
+.home .stepswrap{margin:14px 0 4px}
+.home .stepslabel{padding:7px 14px;font-size:12.5px;letter-spacing:.14em}
+.home .steps3 a{padding:14px 8px;gap:3px}
+.home .steps3 b{font-size:17px;letter-spacing:.06em}
+.home .steps3 span{font-size:12.5px}
+.home .azwait{margin:10px 0}
+.home .ghtabs button{letter-spacing:.14em}
+.home #boards .bhero .fzh{max-width:30em}
+@media(max-width:760px){
+ .home nav{gap:7px}
+ .home nav img.titlelogo{height:40px;max-width:47vw}
+ .home .herotop{grid-template-columns:1fr}
+ .home .slogan{font-size:23px!important;line-height:1.3}
+ .home .slogan-en{font-size:15px}
+ .home .lede{font-size:14px;line-height:1.75}
+ .home .quote{font-size:13px;line-height:1.7}
+ .home img.stamp{width:112px;top:-24px;right:8px}
+ .home .maphead{padding-right:104px}
+ .home .legend{font-size:10.5px;gap:5px 7px;line-height:1.5}
+ .home .statrow b{font-size:21px}
+ .home .stepslabel{font-size:11.5px;padding:6px 10px;letter-spacing:.08em;line-height:1.5}
+ .home .steps3 a{padding:11px 3px}
+ .home .steps3 b{font-size:15px}
+ .home .steps3 span{font-size:11px;line-height:1.45}
+ .home .ghtabs button{padding:11px 6px;font-size:14.5px}
+ .home .sechead{letter-spacing:.1em}
+}
+@media(max-width:360px){
+ .home nav img.titlelogo{height:36px;max-width:44vw}
+ .home .slogan{font-size:21px!important}
+ .home .steps3 b{font-size:14px}
+ .home .steps3 span{font-size:10.5px}
+}
