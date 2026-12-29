@@ -1484,3 +1484,7 @@ nav .btn svg{display:none!important}
 nav .btn{padding:7px 7px!important;font-size:11px!important}
 nav .dropdown{margin-left:5px!important}
 }
+/* v6.9 more dropdown toggle: click again / outside closes (no hover-open) */
+.dropdown:hover .dropmenu{display:none!important}
+.dropdown.open .dropmenu{display:block!important}
+@media(max-width:760px){.dropdown.open .dropmenu{display:grid!important}}

@@ -71,6 +71,8 @@ function init(){
     nav.appendChild(b);
   }
   if(nav){var dd=nav.querySelector('.dropdown');if(dd)nav.appendChild(dd);}
+  document.addEventListener('click',function(e){document.querySelectorAll('.dropdown.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');var b=d.querySelector('.dropbtn');if(b)b.setAttribute('aria-expanded','false');}});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.dropdown.open').forEach(function(d){d.classList.remove('open');});});
   collect();
   var saved='zh'; try{saved=localStorage.getItem('az-lang')||'zh';}catch(e){}
   apply(location.hash==='#en'||saved==='en'?'en':'zh');
