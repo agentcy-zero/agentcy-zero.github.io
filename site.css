@@ -1185,3 +1185,25 @@ footer{padding-top:18px;font-size:13px;line-height:1.7}
 /* v4.7 抠图返工:统一512画布主体450居中,框内contain居中无内边距 */
 #boards .fimg{aspect-ratio:1/1!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #boards .fimg img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important;transform:none!important;padding:0!important;margin:auto!important;display:block}
+/* v4.9 内部打磨:边框层级三档+320窄屏+焦点对比度验收
+   强边=外框/导航 2px ink;中边=卡片 1.5px ink;弱边=内部分隔 1px line;虚线=提示区 */
+:root{--line-strong:#221d16;--line-soft:#d8c9a3}
+.mapframe,nav{border-color:var(--line-strong)}
+.folder,.fcard{border:1.5px solid var(--line-strong)}
+.sechead,.kicker,.legend,.folder .meta{border-color:var(--line)}
+.quote,.memofoot{border-color:var(--muted)}
+:focus-visible{outline:3px solid #9e2b25!important;outline-offset:2px}
+@media(max-width:360px){
+  nav{gap:6px!important}
+  nav .brand{min-width:0!important}
+  nav .brand b{font-size:15px!important}
+  nav .brand span{font-size:7.5px!important;line-height:1.3!important;max-width:74px!important;letter-spacing:0!important}
+  .langbtn{padding:6px 7px!important;font-size:11px!important;min-height:38px!important}
+  nav .menu a{font-size:12px!important}
+  nav .btn{padding:7px 8px!important;font-size:11.5px!important}
+  .fileno{display:none!important}
+  .heroleft,.heroright{min-width:0!important}
+  .quote{max-width:100%!important}
+  table{font-size:12px}
+  .btn{padding:8px 10px}
+}
