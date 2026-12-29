@@ -1336,3 +1336,39 @@ input::placeholder{font-size:14px}
 .fcard .ffoot .heat{position:static!important;margin-left:auto;border:1.5px dashed var(--red)!important;background:transparent!important;color:var(--red)!important;border-radius:2px!important;padding:4px 9px!important;font:700 11px/1.3 "Courier New",monospace;white-space:nowrap}
 @media(max-width:360px){.fcard .ffoot .heat{font-size:10px!important;padding:3px 6px!important}}
 .fcard .ffoot:has(.heat) .farrow{display:none}
+
+/* v5.8 首页整体上移:压缩状态条/导航/hero留白,首屏多看 */
+.home .statusbar{padding:3px 2px}
+.home nav{padding:6px 0}
+.home nav img.titlelogo{height:44px}
+.home .hero{padding:10px 0 0;gap:14px}
+.home .herotop{gap:28px}
+.home .kicker{padding-bottom:5px}
+.home .heroleft>div[style]{margin:8px 0 7px!important}
+.home .quote{padding:9px 13px}
+.home .slogan{margin:2px 0 0}
+.home .lede{margin:8px 0 0}
+.home .cta{margin:11px 0 0!important}
+.home .cta .btn{padding:9px 24px!important}
+.home .mapframe{margin:12px auto 0}
+.home .maphead{padding:6px 12px}
+.home .legend{padding:6px 12px}
+.home .statrow{margin-top:9px}
+.home .statrow div{padding:8px 14px}
+.home .signal{padding:5px 2px}
+.home section{margin:20px 0}
+.home .dailybar{margin:9px 0;padding:8px 12px}
+@media(max-width:760px){
+ .home nav img.titlelogo{height:36px}
+ .home nav{padding:5px 0}
+ .home .hero{padding:8px 0 0;gap:10px}
+ .home .herotop{gap:10px}
+ .home .heroleft>div[style]{margin:7px 0 6px!important;line-height:1.6!important}
+ .home .quote{padding:8px 11px}
+ .home .lede{margin:6px 0 0}
+ .home .cta{margin:9px 0 0!important}
+ .home .cta .btn{padding:9px 8px!important}
+ .home .mapframe{margin:10px auto 0}
+ .home .statrow div{padding:7px 10px}
+ .home section{margin:16px 0}
+}
