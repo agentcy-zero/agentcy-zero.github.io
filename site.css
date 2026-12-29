@@ -1182,3 +1182,6 @@ footer{padding-top:18px;font-size:13px;line-height:1.7}
 #boards .fimg{background:#f6efdb!important}
 #boards .fimg img{object-fit:contain!important;transform:none!important;padding:6px;box-sizing:border-box}
 #boards .bhero .fimg img{height:100%!important;max-height:none!important;width:100%!important}
+/* v4.7 抠图返工:统一512画布主体450居中,框内contain居中无内边距 */
+#boards .fimg{aspect-ratio:1/1!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#boards .fimg img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important;transform:none!important;padding:0!important;margin:auto!important;display:block}
