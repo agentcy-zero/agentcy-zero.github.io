@@ -1823,3 +1823,60 @@ footer a{color:#6d5c44}
 .folder,.board,.fcard,.card,.sidebox,.showcard,.dashbox,.memo{border-width:1px!important}
 img{max-width:100%}
 .azskel{border-radius:10px}
+
+/* ===== v10.5 DECLASSIFIED 印记变形修复（根因：HTML height=153 属性在 CSS 只改 width 时仍锁定高度，104x153 纵向拉伸约3倍） ===== */
+img.stamp{height:auto!important;aspect-ratio:310/153;object-fit:contain;transform:rotate(-3deg);top:-30px!important;right:16px!important;width:min(150px,24%)!important;opacity:.94}
+@media(max-width:640px){img.stamp{width:96px!important;top:-20px!important;right:10px!important}}
+.mapframe{overflow:visible}
+/* v10.5b 印记尺寸/落位：骑图框右上角、可读、不压平面图标签与 SCALE */
+.mapframe{margin-top:48px}
+img.stamp{width:168px!important;top:-44px!important;right:18px!important}
+.maphead{padding-right:196px}
+@media(max-width:640px){.mapframe{margin-top:42px}img.stamp{width:122px!important;top:-36px!important;right:12px!important}.maphead{padding-right:12px}}
+/* v10.5c 印记上移避开图注文字（内联样式 padding 简写覆盖问题用 !important） */
+.mapframe{margin-top:64px}
+img.stamp{top:-60px!important}
+.maphead{padding-right:200px!important}
+@media(max-width:640px){.mapframe{margin-top:58px}img.stamp{top:-54px!important}.maphead{padding-right:12px!important}}
+@media(max-width:640px){.cta+div{padding-right:124px;line-height:1.6}}
+
+/* ===== v10.6 全站紧凑（用户令：热门一行一条虚线分隔；布局太松散框太大，全面缩短页面） ===== */
+/* 热门/导读/热门串：一行一条，虚线分隔，无框 */
+.hotlist{display:block;border:none!important;background:transparent}
+.hotrow{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:0!important;padding:7px 4px!important;background:transparent!important;border:none!important;border-bottom:1px dashed rgba(138,122,92,.55)!important;box-shadow:none!important;border-radius:0!important}
+.hotrow:last-child{border-bottom:none!important}
+.hotrow:hover{transform:none;background:rgba(168,50,38,.04)!important}
+.hotrank{font-size:17px!important;line-height:1}
+.hotrow>div:nth-child(2){display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap;overflow:hidden}
+.hotrow>div:nth-child(2)>span{flex:none}
+.hotrow h3{font-size:14px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hotmeta,.hotnums{display:none!important}
+.heatwrap{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.heatbar{width:44px}
+.heatnum{font-size:11.5px;white-space:nowrap}
+@media(max-width:640px){.hotrow{grid-template-columns:22px minmax(0,1fr) auto;padding:7px 2px!important}.hotrow>div:nth-child(2)>span{display:none}.heatbar{display:none}}
+/* 全站紧凑：段距/卡片内距/标题距收紧，按钮触控44不变 */
+section{margin:16px 0!important}
+.sechead{margin-bottom:10px!important;padding-bottom:4px}
+.wrap{padding-bottom:76px}
+.hero{padding:12px 0 2px!important;gap:18px!important}
+.folder,.board,.fcard,.card,.sidebox,.showcard,.dashbox,.memo,.rule{padding:12px 14px!important}
+.boards,.labsrow,.archivegrid{gap:10px!important}
+.folder .imgbox{height:120px!important}
+.statrow div{padding:8px 12px!important}
+.dashbox{padding:10px 12px!important}
+.ghtabs{margin-bottom:6px}
+footer{margin-top:18px!important;padding-top:10px!important;line-height:1.7!important}
+h1{margin:6px 0 8px!important}
+.lede{margin:8px 0!important}
+.cta{margin:10px 0!important}
+.quote{padding:10px 14px!important}
+table th,table td{padding:6px 8px!important}
+.msg{padding:8px 12px!important}
+.copybox{padding:10px 12px!important}
+@media(max-width:760px){section{margin:14px 0!important}.folder .imgbox{height:104px!important}.folder,.board,.fcard,.card,.sidebox,.showcard,.dashbox,.memo,.rule{padding:10px 12px!important}}
+.hotrow h3{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.hotrow>div:nth-child(2){flex-wrap:nowrap!important}
+/* v10.6b 审计修：页脚链接触控区、横向溢出兜底 */
+footer a{display:inline-block;padding:6px 4px}
+html,body{overflow-x:hidden}
