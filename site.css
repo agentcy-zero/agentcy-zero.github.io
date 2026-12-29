@@ -1501,3 +1501,13 @@ nav .dropdown.open .dropmenu{display:grid!important;grid-template-columns:1fr 1f
 nav .dropmenu a{font-size:13.5px!important;padding:10px 14px!important;text-align:left!important}
 nav .dropmenu a:nth-child(odd){border-right:1px dashed #b8a888!important}
 }
+/* v7.7 mobile Wei logo larger, top controls keep room, desktop untouched */
+@media(max-width:760px){
+nav img.titlelogo,.home nav img.titlelogo{height:52px!important;width:auto!important;max-width:42vw!important;object-fit:contain}
+}
+@media(max-width:380px){
+nav img.titlelogo,.home nav img.titlelogo{height:48px!important;max-width:40vw!important}
+}
+@media(max-width:340px){
+nav img.titlelogo,.home nav img.titlelogo{height:44px!important;max-width:38vw!important}
+}
