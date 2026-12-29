@@ -1031,3 +1031,6 @@ nav .logo{order:1}nav .brand{order:2}.langbtn{order:3;margin-left:auto}.menu{ord
 .stagepts i{width:8px;height:8px;border-radius:50%;border:1.5px solid #8a7a5c;background:transparent;display:inline-block}
 .stagepts i.on{background:#9e2b25;border-color:#9e2b25}
 @media(max-width:640px){.hotrow{grid-template-columns:30px minmax(0,1fr) 76px!important;gap:8px}.hotrow .heatwrap{grid-column:3!important}.heatnum{font-size:11px}}
+
+/* island benchmark P0 20261229 */
+@media(max-width:760px){nav .brand b{white-space:nowrap!important;font-size:17px!important}nav .brand span{white-space:nowrap!important;font-size:9px!important}}
