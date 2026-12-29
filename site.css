@@ -1430,3 +1430,9 @@ input::placeholder{font-size:14px}
  .home .steps3 b{font-size:14px}
  .home .steps3 span{font-size:10.5px}
 }
+/* v6.4 three-tab merge */
+.ghrow{grid-template-columns:1fr!important}
+.ghtabs{display:flex!important;max-width:none;width:100%}
+.ghtabs button{flex:1;min-height:44px;padding:11px 4px}
+.dashbox>#hotthreads,.dashbox>section,.dashbox>.hotops{width:100%}
+@media(max-width:380px){.ghtabs button{font-size:13.5px;letter-spacing:0;white-space:nowrap;padding:11px 2px}}
