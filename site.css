@@ -1695,3 +1695,15 @@ input::placeholder,textarea::placeholder{color:#a08d6b}
 .ftop{display:none!important}
 .fcard{margin-top:0!important}
 .honorcard,#operators .folder,.steps .folder{border-top:1px solid var(--line)!important}
+
+/* ===== v9.4 去AI味吸收（TheIndieVar长文）：单强调色/动效纪律/排版留白；保留配色魏碑像素风 ===== */
+:root{--motion:220ms;--motion-slow:360ms;--ease-out:cubic-bezier(.22,.61,.36,1)}
+body{font-size:16px}
+p{line-height:1.75}
+section{margin:44px 0}
+.folder,.board,.fcard,.card,.sidebox,.showcard,.dashbox,.btn,button,a{transition:transform var(--motion) var(--ease-out),box-shadow var(--motion) var(--ease-out),background-color var(--motion) var(--ease-out),border-color var(--motion) var(--ease-out)}
+.folder:hover,.board:hover,.fcard:hover,.showcard:hover{transform:translateY(-2px)}
+.laborbar i{background:repeating-linear-gradient(45deg,var(--red) 0 6px,#c96a4a 6px 12px)!important}
+@keyframes azfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main>section,.pagehead{animation:azfade var(--motion-slow) var(--ease-out) both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
