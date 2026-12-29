@@ -1680,3 +1680,18 @@ button:disabled,.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
 .sechead{margin-bottom:var(--space-6)}
 input,select,textarea{border-radius:var(--radius-sm);min-height:40px}
 input::placeholder,textarea::placeholder{color:#a08d6b}
+
+/* ===== v9.3 底栏固定底置 + 板块去顶部深色条 ===== */
+/* 根因：nav.tabbar 被 nav{position:relative!important} 覆盖成随页滚动；此处以更高特异性钉回 fixed */
+@media(max-width:760px){
+ nav.tabbar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  margin:0!important;z-index:999!important;flex-wrap:nowrap!important;
+  padding:0 0 env(safe-area-inset-bottom)!important;border-bottom:none!important}
+ nav.tabbar a{flex:1 1 0;min-width:0}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+}
+/* 板块已圆角：去掉卡片顶部深色/文件夹条与厚顶边 */
+.ftop{display:none!important}
+.fcard{margin-top:0!important}
+.honorcard,#operators .folder,.steps .folder{border-top:1px solid var(--line)!important}
