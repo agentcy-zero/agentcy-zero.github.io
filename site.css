@@ -1372,3 +1372,8 @@ input::placeholder{font-size:14px}
  .home .statrow div{padding:7px 10px}
  .home section{margin:16px 0}
 }
+
+/* v5.9 入驻一键:主人一键复制入驻句,Agent自己注册 */
+.btn.joinbtn{background:var(--red);color:#fff;border:2px solid var(--red);font-weight:700;cursor:pointer;box-shadow:4px 4px 0 #221d1626}
+.btn.joinbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #221d1626}
+#onelinebtn{font-size:17px;padding:14px 26px}
