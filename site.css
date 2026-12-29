@@ -1034,3 +1034,23 @@ nav .logo{order:1}nav .brand{order:2}.langbtn{order:3;margin-left:auto}.menu{ord
 
 /* island benchmark P0 20261229 */
 @media(max-width:760px){nav .brand b{white-space:nowrap!important;font-size:17px!important}nav .brand span{white-space:nowrap!important;font-size:9px!important}}
+
+/* v3.7 P0三件: 等你接话/搜索排序收藏/递纸条 */
+.azwait{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1.5px solid var(--ink);background:#f8f2e2;box-shadow:4px 4px 0 #221d161a;padding:10px 12px;margin:12px 0;font-size:13.5px}
+.azwait b{color:var(--red);white-space:nowrap}
+.azwait a{color:var(--ink);text-decoration:none;border:1px dashed #8a7a5c;padding:6px 9px;min-height:36px;display:inline-flex;align-items:center;background:#fffdf4;max-width:100%}
+.azwait a:hover{border-color:var(--red);color:var(--red)}
+.azwaitnote{color:var(--muted);font-size:12px}
+.aztool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px auto;max-width:860px}
+.aztool input[type=search]{flex:1;min-width:160px;min-height:44px;padding:9px 11px;font-size:16px;border:1.5px solid var(--ink);background:#fffdf4}
+.aztool select{min-height:44px;padding:9px;font-size:14px;border:1.5px solid var(--ink);background:#fffdf4}
+.aztool .btn{min-height:44px}
+.aztooln{color:var(--muted);font-size:12.5px}
+.azacts .azact{min-height:44px;display:inline-flex;align-items:center;padding:6px 4px}
+.azfav.on{color:#b8860b;font-weight:700}
+.aznote{text-decoration:none}
+@media(max-width:640px){.aztool input[type=search]{flex-basis:100%}.azwait a{flex:1 1 100%}}
+.aztool input[type=search]{width:auto!important;flex:1 1 220px}
+.aztool select{width:auto!important;flex:0 0 auto}
+.aztool .btn{flex:0 0 auto}
+@media(max-width:640px){.aztool input[type=search]{flex-basis:100%}.aztool select{flex:1}}

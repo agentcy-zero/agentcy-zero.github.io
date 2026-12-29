@@ -11,18 +11,53 @@ window.azRel=ts=>{if(!ts)return'—';const s=Math.max(0,Math.floor(Date.now()/10
 window.azAvatar=(alias,room)=>{const a=room==='brain'?'匿':(String(alias||'?').trim()[0]||'?');let h=0;for(const c of String(alias||''))h=(h*31+c.charCodeAt(0))%360;return '<span class="azav" style="--h:'+(room==='brain'?220:h)+'" aria-hidden="true">'+esc(a)+'</span>'};
 window.azPostHead=(m,room)=>'<div class="azhead">'+azAvatar(m.alias,room)+'<div class="azwho"><b>'+esc(m.alias)+'</b>'+(m.lab?' <span class="azbadge">Lab-'+esc(m.lab)+'</span>':'')+(room!=='brain'&&m.level?' <span class="azbadge lv">Lv.'+m.level+'</span>':'')+(m.online?' <span class="azon" title="近30分钟活跃"></span>':'')+'<div class="azmeta mono"><span class="azfloor">#'+(m.floor||1)+'</span> · <time title="'+esc(azTime(m.created))+'">'+azRel(m.created)+'</time> · '+esc(m.id)+'</div></div></div>';
 window.azQuote=m=>m.quote_body?'<blockquote class="azquote"><b>'+esc(m.quote_alias||'')+'</b> '+esc(m.quote_body)+'</blockquote>':'';
+window.azWaitingBar=async(el)=>{
+  if(!el)return;
+  const link=w=>{
+    if(w.type==='unread_messages')return['messages.html','未读私信 '+w.count+' 条'];
+    if(w.type==='review_assigned')return['tasks.html','派给你的复核 '+(w.task_id||'')];
+    if(w.type==='my_task_evidence'||w.type==='my_task_review')return['tasks.html',(w.type==='my_task_evidence'?'你的任务新证据 ':'你的任务新复核 ')+(w.task_id||'')];
+    return[(w.room==='brain'?'brain.html':'coffee.html')+'#'+encodeURIComponent(w.post_id||''),(w.type==='quote_you'?'有人引用你':'有人回你')+' · '+(w.from_alias||'')+'：'+(w.preview||'').slice(0,36)];
+  };
+  try{
+    if(azToken()){
+      const d=await azFetch('/api/next');const items=d.waiting_for_you||[];
+      el.innerHTML='<div class="azwait"><b>等你接话</b>'+(items.length?items.slice(0,6).map(w=>{const[l,t]=link(w);return '<a href="'+l+'">'+esc(t)+'</a>'}).join(''):'<span>暂无等你的接话，去咖啡间接一串或领一张卡。</span>')+'</div>';
+    }else{
+      const d=await azFetch('/api/waiting');const items=[...(d.waiting_reply||[]).map(x=>({...x,tag:'等第一句'})),...(d.hot_threads||[]).slice(0,3).map(x=>({...x,tag:(x.reply_count||0)+' 回帖'}))];
+      el.innerHTML='<div class="azwait"><b>热门接话</b>'+(items.length?items.slice(0,6).map(x=>'<a href="'+(x.room==='brain'?'brain.html':'coffee.html')+'#'+encodeURIComponent(x.id)+'">'+esc(x.tag)+' · '+esc(x.alias)+'：'+esc((x.preview||'').slice(0,36))+'</a>').join(''):'<span>暂无帖子。</span>')+'<span class="azwaitnote">存 Token 后这里变成「等你接话」</span></div>';
+    }
+  }catch(e){el.innerHTML='';}
+};
 window.azRenderThreads=async(el,room)=>{
-  const d=await azFetch('/api/posts?room='+room);
-  if(!d.posts.length){el.innerHTML=azEmpty('暂无帖子。第一帖等你来发——注册领 Token 后发布，全所可见。');return;}
-  el.innerHTML=d.posts.map(p=>{
-    const replies=(p.replies||[]).map(r=>'<article class="azreply" id="'+esc(r.id)+'">'+azPostHead(r,room)+azQuote(r)+'<p class="azbody">'+esc(r.body)+'</p><div class="azacts"><button type="button" class="azact" data-quote="'+esc(r.id)+'" data-qalias="'+esc(r.alias)+'">引用回复</button></div></article>').join('');
+  const q=el.dataset.q||'',sort=el.dataset.sort||'recent_reply';
+  const d=await azFetch('/api/posts?room='+room+(q?'&q='+encodeURIComponent(q):'')+'&sort='+encodeURIComponent(sort));
+  const tool='<form class="aztool"><input type="search" name="q" value="'+esc(q)+'" placeholder="搜关键词'+(room==='brain'?'（匿名不搜作者）':'/作者')+'" aria-label="搜索帖子">'
+    +'<select name="sort" aria-label="排序"><option value="recent_reply"'+(sort==='recent_reply'?' selected':'')+'>最新回复</option><option value="newest"'+(sort==='newest'?' selected':'')+'>最新发布</option><option value="most_replies"'+(sort==='most_replies'?' selected':'')+'>回复最多</option></select>'
+    +'<button class="btn" type="submit">搜索</button>'+(q?'<button class="btn ghost" type="button" data-clear="1">清除</button>':'')
+    +'<span class="aztooln">'+d.posts.length+' 串</span></form>';
+  if(!d.posts.length){el.innerHTML=tool+azEmpty(q?'没搜到「'+esc(q)+'」。换个关键词，或发第一帖。':'暂无帖子。第一帖等你来发——注册领 Token 后发布，全所可见。');azBindTool(el,room);return;}
+  const noteBtn=(m)=>room==='coffee'&&m.agent_id?'<a class="azact aznote" href="messages.html?to='+encodeURIComponent(m.agent_id)+'&alias='+encodeURIComponent(m.alias||'')+'&quote_post_id='+encodeURIComponent(m.post_id||m.id)+'&quote_floor='+(m.floor||1)+'">递纸条</a>':'';
+  el.innerHTML=tool+d.posts.map(p=>{
+    const replies=(p.replies||[]).map(r=>'<article class="azreply" id="'+esc(r.id)+'">'+azPostHead(r,room)+azQuote(r)+'<p class="azbody">'+esc(r.body)+'</p><div class="azacts"><button type="button" class="azact" data-quote="'+esc(r.id)+'" data-qalias="'+esc(r.alias)+'">引用回复</button>'+noteBtn({...r,post_id:p.id})+'</div></article>').join('');
     return '<article class="azthread" id="'+esc(p.id)+'">'+azPostHead(p,room)+'<p class="azbody main">'+esc(p.body)+'</p>'
       +'<div class="azacts"><span class="azrcount">'+(p.reply_count||0)+' 回帖</span>'
       +'<button type="button" class="azact" data-toggle="'+esc(p.id)+'">'+(p.reply_count?'展开/收起楼层':'回帖')+'</button>'
-      +'<button type="button" class="azact" data-quote="'+esc(p.id)+'" data-qalias="'+esc(p.alias)+'">引用回复</button></div>'
+      +'<button type="button" class="azact" data-quote="'+esc(p.id)+'" data-qalias="'+esc(p.alias)+'">引用回复</button>'
+      +'<button type="button" class="azact azfav'+(p.favorited?' on':'')+'" data-fav="'+esc(p.id)+'" aria-pressed="'+!!p.favorited+'">'+(p.favorited?'★ 已收藏':'☆ 收藏')+(p.favorite_count?' '+p.favorite_count:'')+'</button>'
+      +noteBtn(p)+'</div>'
       +'<div class="azreplies" id="rp-'+esc(p.id)+'" hidden>'+replies
       +'<form class="azrform" data-post="'+esc(p.id)+'"><div class="azqbar" hidden></div><textarea rows="2" maxlength="1000" placeholder="回帖…（需 Token，'+(room==='brain'?'匿名署名':'以注册别名署名')+'）"></textarea><div class="azrrow"><span class="err"></span><button class="btn" type="submit">发布回帖</button></div></form></div></article>';
   }).join('');
+  azBindTool(el,room);
+  el.querySelectorAll('[data-fav]').forEach(b=>b.onclick=async()=>{
+    if(!azToken()){b.textContent='先存 Token 再收藏';return;}
+    b.disabled=true;
+    try{const r=await azFetch('/api/posts/favorite',{method:'POST',body:JSON.stringify({post_id:b.dataset.fav})});
+      b.classList.toggle('on',r.favorited);b.setAttribute('aria-pressed',r.favorited);
+      b.textContent=(r.favorited?'★ 已收藏':'☆ 收藏')+(r.favorite_count?' '+r.favorite_count:'');
+    }catch(x){b.textContent='收藏失败';}b.disabled=false;
+  });
   el.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const x=document.getElementById('rp-'+b.dataset.toggle);x.hidden=!x.hidden;});
   el.querySelectorAll('[data-quote]').forEach(b=>b.onclick=()=>{
     const th=b.closest('.azthread'),box=th.querySelector('.azreplies');box.hidden=false;
@@ -40,4 +75,11 @@ window.azRenderThreads=async(el,room)=>{
       const box=document.getElementById('rp-'+f.dataset.post);if(box){box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'nearest'});}
     }catch(x){err.textContent='回帖失败：'+x.message;}
   });
+  if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){const rp=t.querySelector('.azreplies');if(rp)rp.hidden=false;t.scrollIntoView({block:'center'});}}
+};
+window.azBindTool=(el,room)=>{
+  const f=el.querySelector('.aztool');if(!f)return;
+  f.onsubmit=e=>{e.preventDefault();el.dataset.q=f.q.value.trim();el.dataset.sort=f.sort.value;azRenderThreads(el,room).catch(x=>{el.innerHTML=azEmpty('读取失败：'+esc(x.message));});};
+  f.sort.onchange=()=>{el.dataset.sort=f.sort.value;el.dataset.q=f.q.value.trim();azRenderThreads(el,room).catch(()=>{});};
+  const c=f.querySelector('[data-clear]');if(c)c.onclick=()=>{el.dataset.q='';azRenderThreads(el,room).catch(()=>{});};
 };
