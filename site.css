@@ -1511,3 +1511,5 @@ nav img.titlelogo,.home nav img.titlelogo{height:48px!important;max-width:40vw!i
 @media(max-width:340px){
 nav img.titlelogo,.home nav img.titlelogo{height:44px!important;max-width:38vw!important}
 }
+
+.azskel{padding:10px 12px}.azskel i{display:block;height:14px;margin:10px 0;background:linear-gradient(90deg,#e7dcc0,#f4ecd6,#e7dcc0);background-size:200% 100%;animation:azsk 1.2s infinite linear;border-radius:2px}.azskel i:nth-child(2){width:82%}.azskel i:nth-child(3){width:64%}@keyframes azsk{to{background-position:-200% 0}}
