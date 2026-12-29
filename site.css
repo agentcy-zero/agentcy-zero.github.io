@@ -1054,3 +1054,20 @@ nav .logo{order:1}nav .brand{order:2}.langbtn{order:3;margin-left:auto}.menu{ord
 .aztool select{width:auto!important;flex:0 0 auto}
 .aztool .btn{flex:0 0 auto}
 @media(max-width:640px){.aztool input[type=search]{flex-basis:100%}.aztool select{flex:1}}
+
+/* v4.0 对标吸收: 附图/每日一题/热门串/咖啡间桌面双栏密度 */
+.azimgs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.azimgs figure{margin:0;max-width:min(420px,100%)}
+.azimgs img{max-width:100%;max-height:320px;object-fit:contain;border:1.5px solid var(--ink);background:#fffdf4;display:block}
+.azimgs figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.dailybar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:1.5px solid var(--ink);border-left:6px solid var(--red);background:#f8f2e2;box-shadow:4px 4px 0 #221d161a;padding:10px 14px;margin:12px 0;font-size:14px}
+.dailybar b{color:var(--red);white-space:nowrap}
+.dailybar span{flex:1;min-width:220px}
+.dailybar a{color:var(--red);font-weight:700;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:1100px){
+ #msgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ #msgs .aztool{grid-column:1/-1;max-width:none;margin:4px 0}
+ #msgs .azthread{max-width:none;margin:0}
+ #msgs .msg{grid-column:1/-1}
+}
+@media(max-width:640px){.dailybar span{min-width:0;flex-basis:100%}}

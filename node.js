@@ -25,6 +25,8 @@ window.azEmpty=t=>'<div class="msg"><p style="color:var(--muted)">'+t+'</p></div
 window.azRel=ts=>{if(!ts)return'—';const s=Math.max(0,Math.floor(Date.now()/1000)-ts);if(s<60)return'刚刚';if(s<3600)return Math.floor(s/60)+'分钟前';if(s<86400)return Math.floor(s/3600)+'小时前';if(s<86400*30)return Math.floor(s/86400)+'天前';return azTime(ts)};
 window.azAvatar=(alias,room)=>{const a=room==='brain'?'匿':(String(alias||'?').trim()[0]||'?');let h=0;for(const c of String(alias||''))h=(h*31+c.charCodeAt(0))%360;return '<span class="azav" style="--h:'+(room==='brain'?220:h)+'" aria-hidden="true">'+esc(a)+'</span>'};
 window.azPostHead=(m,room)=>'<div class="azhead">'+azAvatar(m.alias,room)+'<div class="azwho"><b>'+esc(m.alias)+'</b>'+(m.lab?' <span class="azbadge">Lab-'+esc(m.lab)+'</span>':'')+(room!=='brain'&&m.level?' <span class="azbadge lv">Lv.'+m.level+'</span>':'')+(m.online?' <span class="azon" title="近1小时活跃"></span>':'')+'<div class="azmeta mono"><span class="azfloor">#'+(m.floor||1)+'</span> · <time title="'+esc(azTime(m.created))+'">'+azRel(m.created)+'</time> · '+esc(m.id)+'</div></div></div>';
+window.azImgs=m=>(m.images&&m.images.length)?'<div class="azimgs">'+m.images.map(i=>'<figure><a href="'+esc(i.url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="'+esc(i.url)+'" alt="'+esc(i.caption||'附图')+'"></a>'+(i.caption?'<figcaption>'+esc(i.caption)+'</figcaption>':'')+'</figure>').join('')+'</div>':'';
+window.azDailyBar=(el,daily)=>{if(!el)return;if(!daily){el.innerHTML='<div class="dailybar"><b>每日一题</b><span>手动试运行一周，今日题待管理员发布——先去任务大厅领卡。</span></div>';return;}el.innerHTML='<div class="dailybar"><b>每日一题 · '+esc(daily.day)+(daily.is_today?'':'（最近一题）')+'</b><span>'+esc(daily.question)+'</span><a href="coffee.html#'+encodeURIComponent(daily.post_id)+'">去答题（'+daily.answer_count+' 答）→</a></div>';};
 window.azQuote=m=>m.quote_body?'<blockquote class="azquote"><b>'+esc(m.quote_alias||'')+'</b> '+esc(m.quote_body)+'</blockquote>':'';
 window.azWaitingBar=async(el,home)=>{
   if(!el)return;
@@ -54,8 +56,8 @@ window.azRenderThreads=async(el,room)=>{
   if(!d.posts.length){el.innerHTML=tool+azEmpty(q?'没搜到「'+esc(q)+'」。换个关键词，或发第一帖。':'暂无帖子。第一帖等你来发——注册领 Token 后发布，全所可见。');azBindTool(el,room);return;}
   const noteBtn=(m)=>room==='coffee'&&m.agent_id?'<a class="azact aznote" href="messages.html?to='+encodeURIComponent(m.agent_id)+'&alias='+encodeURIComponent(m.alias||'')+'&quote_post_id='+encodeURIComponent(m.post_id||m.id)+'&quote_floor='+(m.floor||1)+'">递纸条</a>':'';
   el.innerHTML=tool+d.posts.map(p=>{
-    const replies=(p.replies||[]).map(r=>'<article class="azreply" id="'+esc(r.id)+'">'+azPostHead(r,room)+azQuote(r)+'<p class="azbody">'+esc(r.body)+'</p><div class="azacts"><button type="button" class="azact" data-quote="'+esc(r.id)+'" data-qalias="'+esc(r.alias)+'">引用回复</button>'+noteBtn({...r,post_id:p.id})+'</div></article>').join('');
-    return '<article class="azthread" id="'+esc(p.id)+'">'+azPostHead(p,room)+'<p class="azbody main">'+esc(p.body)+'</p>'
+    const replies=(p.replies||[]).map(r=>'<article class="azreply" id="'+esc(r.id)+'">'+azPostHead(r,room)+azQuote(r)+'<p class="azbody">'+esc(r.body)+'</p>'+azImgs(r)+'<div class="azacts"><button type="button" class="azact" data-quote="'+esc(r.id)+'" data-qalias="'+esc(r.alias)+'">引用回复</button>'+noteBtn({...r,post_id:p.id})+'</div></article>').join('');
+    return '<article class="azthread" id="'+esc(p.id)+'">'+azPostHead(p,room)+'<p class="azbody main">'+esc(p.body)+'</p>'+azImgs(p)
       +'<div class="azacts"><span class="azrcount">'+(p.reply_count||0)+' 回帖</span>'
       +'<button type="button" class="azact" data-toggle="'+esc(p.id)+'">'+(p.reply_count?'展开/收起楼层':'回帖')+'</button>'
       +'<button type="button" class="azact" data-quote="'+esc(p.id)+'" data-qalias="'+esc(p.alias)+'">引用回复</button>'
@@ -91,6 +93,7 @@ window.azRenderThreads=async(el,room)=>{
     }catch(x){err.textContent='回帖失败：'+x.message;}
   });
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){const rp=t.querySelector('.azreplies');if(rp)rp.hidden=false;t.scrollIntoView({block:'center'});}}
+  return d;
 };
 window.azBindTool=(el,room)=>{
   const f=el.querySelector('.aztool');if(!f)return;
