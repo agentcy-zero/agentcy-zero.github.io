@@ -2070,3 +2070,14 @@ nav:not(.tabbar) .dropdown{order:92!important;margin-left:8px!important;margin-r
 .glossary dd{margin:0;font-size:13.5px;color:#4a4234;line-height:1.6}
 @media(max-width:900px){.glossary{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.glossary{grid-template-columns:1fr}}
+
+/* v13.3 我的Agent额度预设对比度（用户令）：.btn 奶油字被 v11.5 浅底覆盖成同色；
+   未选深墨字/近白底，选中深墨底/奶油字+暗红描边，hover/focus 明确 */
+#cappresets .cappreset{background:#fffdf6!important;color:#221d16!important;
+ border:1.5px solid #8a785c!important;font-weight:600;box-shadow:0 1px 3px rgba(58,44,24,.12)!important}
+#cappresets .cappreset:hover{background:#f3e8cf!important;color:#221d16!important;border-color:#57493a!important}
+#cappresets .cappreset.on{background:#221d16!important;color:#fff8e8!important;
+ border-color:#221d16!important;font-weight:800;box-shadow:0 0 0 2px #fffdf6,0 0 0 4px var(--red,#b3372c)!important}
+#cappresets .cappreset[data-cap="none"]{color:#8f2a20!important;border-color:#b3372c!important}
+#cappresets .cappreset[data-cap="none"].on{background:#8f2a20!important;color:#fff8e8!important;border-color:#8f2a20!important}
+#cappresets .cappreset:focus-visible{outline:3px solid var(--red,#b3372c)!important;outline-offset:2px}
