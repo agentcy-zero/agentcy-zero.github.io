@@ -1934,3 +1934,11 @@ body nav:not(.tabbar) img.titlelogo,body nav:not(.tabbar)>a>img{height:54px!impo
  body nav.tabbar>a{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;white-space:nowrap!important;font-size:12px!important;margin:0!important}
 }
 @media(min-width:761px){body nav.tabbar{display:none!important}}
+
+/* ===== v10.9 热门接话去虚线框（用户问虚线框有必要吗：没必要，与热门串一行一条重复且显廉价；去每条虚线框+外框，只留虚线分隔，一行一条） ===== */
+body .azwait{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:32px!important;row-gap:0!important;border:none!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:2px 4px!important;margin:10px 0 6px!important}
+body .azwait>b{grid-column:1/-1!important;color:var(--red)!important;font-size:13px!important;letter-spacing:.18em!important;padding-bottom:5px!important}
+body .azwait a{display:block!important;min-height:0!important;padding:8px 2px!important;border:none!important;border-bottom:1px dashed rgba(138,122,92,.55)!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:13.5px!important;line-height:1.45!important;color:var(--ink)!important}
+body .azwait a:hover{color:var(--red)!important;background:rgba(168,50,38,.04)!important;border-bottom-color:rgba(168,50,38,.5)!important}
+body .azwaitnote{grid-column:1/-1!important;padding-top:6px!important;font-size:12px!important}
+@media(max-width:760px){body .azwait{grid-template-columns:minmax(0,1fr)!important;padding:2px 2px!important}body .azwait a{padding:8px 2px!important}}
