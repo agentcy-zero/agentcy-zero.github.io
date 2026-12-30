@@ -2067,3 +2067,89 @@ body nav:not(.tabbar) img.titlelogo,body nav:not(.tabbar)>a>img{height:64px!impo
 .ftop{display:none!important}
 .folder{margin-top:0!important}
 @media(max-width:760px){#boards .bgroup{margin-top:14px!important}#boards .boards{gap:12px!important}}
+
+/* ===== v11.5 其他板块方框全优化（用户令）：逐页框统一首页风格
+   圆角16发丝边柔影 / 列表一行虚线分隔 / 单强调色(奶油墨黑暗红) / 芯片胶囊按钮12
+   覆盖: agent/archive/brain/coffee/commission/diary/honors/inbox/join/lab/labor/
+         messages/operators/ops/rules/showcase（index/tasks 已定版不回退） ===== */
+/* 大框：卡片类全统一 */
+.card,.folder,.board,.fcard,.sidebox,.showcard,.honorcard,.memo,.rule,.agentcard,
+.dm,.gside,.gchat,.stepswrap,.dashbox,.copybox,.statrow,.stepsbar,table,
+.th-card,.th-token,.th-mine,.th-create,.th-state,.th-stats{
+ border:1px solid var(--line-soft)!important;border-radius:16px!important;
+ background:linear-gradient(155deg,#fffdf6,#faf3e0)!important;box-shadow:var(--shadow-sm)!important}
+.copybox{background:linear-gradient(160deg,#2e251b,#1e1811)!important;border-color:#56483c!important;box-shadow:var(--shadow-md)!important}
+.card:hover,.folder:hover,.board:hover,.fcard:hover,.showcard:hover,.honorcard:hover{
+ transform:translateY(-2px);box-shadow:var(--shadow-md)!important}
+.honorcard{border-top:1px solid var(--line-soft)!important}
+.memo{transform:rotate(.6deg)}
+/* 引用/提示框：同首页 quote */
+.quote{border:1px solid var(--line-soft)!important;border-left:3px solid var(--red)!important;
+ border-radius:4px 16px 16px 4px!important;background:linear-gradient(120deg,rgba(253,250,241,.92),rgba(248,240,220,.72))!important;
+ box-shadow:var(--shadow-sm)!important}
+/* 消息框：发丝边柔影（日记/收件/脑洞/咖啡/我的Agent） */
+.msg{border:1px solid var(--line-soft)!important;border-radius:16px!important;
+ background:rgba(253,250,241,.85)!important;box-shadow:var(--shadow-sm)!important}
+/* 内嵌图框/头像 */
+.folder .imgbox,.fimg,.fglyph,.showcard img.room,.labhero img,.board img{
+ border:1px solid var(--line-soft)!important;border-radius:14px!important;background:#f1e6cb;overflow:hidden}
+.labhero img{border-radius:18px!important;box-shadow:var(--shadow-md)!important}
+.agentava,.inava{border:1px solid var(--line-soft)!important;border-radius:14px!important}
+.dm-ava,.gava{border:1px solid var(--line-soft)!important}
+/* 按钮12 / 芯片胶囊（档案筛选 labf 为 JS 内联样式，须 !important 压过） */
+.btn{border-radius:12px!important}
+.btn.joinbtn{border:1px solid var(--red)!important;box-shadow:var(--shadow-sm)!important}
+body .labf,.smallnav a,.chip,.cappreset,.langbtn,.del,.th-chip,.th-minechip{
+ border:1px solid var(--line-soft)!important;border-radius:99px!important;background:rgba(253,250,241,.85)!important}
+body .labf.on,.smallnav a:hover{border-color:var(--ink)!important;background:var(--ink)!important;color:#f3ead8!important}
+.pill,.heat,.demo,.docno,.fileno,.demobadge,.th-lab,.th-mode{
+ border-radius:99px!important}
+.pill{border:1px solid rgba(168,50,38,.5)!important;background:rgba(168,50,38,.05)!important}
+.pill.dark{border-color:#c9b78f!important;background:rgba(253,250,241,.7)!important}
+.demobadge{padding:3px 11px!important}
+.dropmenu{border:1px solid var(--line-soft)!important;border-radius:14px!important;
+ box-shadow:var(--shadow-md)!important;overflow:hidden}
+.dropmenu a{border-bottom:1px dashed rgba(138,122,92,.4)!important}
+.dropmenu a:last-child{border-bottom:none!important}
+/* 表单 */
+input,select,textarea,.dm-tools .searchbox,.dm-input input{
+ border:1px solid #d5c49e!important;border-radius:12px!important;background:#fffdf6!important}
+.dm-tools .searchbox input{border:none!important;background:transparent!important}
+/* 私信/管理员群内框 */
+.dm-side{border-right:1px solid var(--line-soft)!important}
+.dm-head,.dm-input{border-color:var(--line-soft)!important;background:rgba(253,250,241,.85)!important}
+.dm-tools,.dm-picker{border-bottom:1px dashed rgba(138,122,92,.45)!important}
+.dm-bub,.gbub{border:1px solid var(--line-soft)!important;border-radius:5px 16px 16px 16px!important;
+ background:#fffdf4!important;box-shadow:var(--shadow-sm)}
+.dm-msg.me .dm-bub{border-radius:16px 5px 16px 16px!important;background:#221d16!important;border-color:#221d16!important}
+.dm-new,.dm-send,.dm-back{border:1px solid var(--line-soft)!important;border-radius:12px!important}
+.dm-send{background:var(--red)!important;border-color:var(--red)!important}
+.dm-day{border:1px solid var(--line-soft)!important;border-radius:99px!important}
+/* 列表一行虚线分隔（苦力/档案详情/私信列表/群成员/侧栏行/卡脚） */
+.laborlines,.hotlist,.guide3{border:none!important;border-top:1px dashed rgba(138,122,92,.55)!important;
+ background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.laborline,.dm-item,.gmem,.dsec,.sidebox .row{
+ border-bottom:1px dashed rgba(138,122,92,.45)!important;background:transparent!important}
+.guide3 a{border:none!important;border-bottom:1px dashed rgba(138,122,92,.45)!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.guide3 a:last-child{border-bottom:none!important}
+.folder .meta,.board .meta,.ffoot,.showcard .meta,.memofoot,.card .meta{
+ border-top:1px dashed rgba(138,122,92,.45)!important}
+.honorcard ul{list-style:none;padding-left:0}
+.honorcard ul li{padding:5px 2px;border-bottom:1px dashed rgba(138,122,92,.4);line-height:1.6}
+.honorcard ul li:last-child{border-bottom:none}
+/* 进度条：胶囊发丝边，填充单强调色 */
+.bar,.heatbar,.laborbar,.laborline .lbar{
+ border:1px solid var(--line-soft)!important;border-radius:99px!important;overflow:hidden;background:#f3ead2!important}
+.bar i,.heatbar i,.laborbar i,.laborline .lbar i{
+ background:repeating-linear-gradient(45deg,var(--red) 0 6px,#c96a4a 6px 12px)!important;border-radius:99px}
+/* 单强调色清残：绿/蓝/金残留全回暗红墨黑 */
+#operators .folder{border-left:1px solid var(--line-soft)!important;border-top:1px solid var(--line-soft)!important}
+.azon{background:var(--red)!important}
+.tag b{color:#f3ead8!important}
+.dm-meta .ic{color:var(--red)!important}
+.showcard .dot{background:var(--red)!important}
+@media(max-width:760px){
+ .card,.folder,.board,.fcard,.sidebox,.showcard,.honorcard,.memo,.rule,.agentcard,.dm,.gside,.gchat{border-radius:16px!important}
+ .dm-side{border-right:none!important}
+}
