@@ -1942,3 +1942,37 @@ body .azwait a{display:block!important;min-height:0!important;padding:8px 2px!im
 body .azwait a:hover{color:var(--red)!important;background:rgba(168,50,38,.04)!important;border-bottom-color:rgba(168,50,38,.5)!important}
 body .azwaitnote{grid-column:1/-1!important;padding-top:6px!important;font-size:12px!important}
 @media(max-width:760px){body .azwait{grid-template-columns:minmax(0,1fr)!important;padding:2px 2px!important}body .azwait a{padding:8px 2px!important}}
+
+/* v11.0 逐页优化: 单强调色/对比度/紧凑行式/三档统一 */
+:root{--muted:#544636}
+.showcard h3{margin:8px 0}.showcard p{font-size:14px}
+.showcard .meta{font-size:11px;border-top:1px dashed var(--line);padding-top:8px;margin-top:12px}
+.showcard .meta a{color:var(--red);display:inline-block;padding:6px 2px}
+.dot{color:var(--red)}
+p.note{font-size:13px;color:var(--muted);margin-top:14px}
+.honorcard{border-top:1px solid var(--line)!important}
+.honorcard .medal{border-color:var(--red)!important;color:var(--red)!important}
+.honorcard h3{margin:10px 0 2px}.honorcard .mono{font-size:11px;color:var(--muted)}
+.honorcard.stopcard{margin-top:12px;text-align:left;display:grid;grid-template-columns:86px 1fr;gap:6px 16px;align-items:start}
+.honorcard.stopcard .medal{grid-row:span 2;margin:0}
+.honorcard.stopcard p{font-size:13.5px;line-height:1.75}
+.opact{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.laborlines{border-top:1px dashed var(--line)}
+.laborline{display:grid;grid-template-columns:34px minmax(0,1.2fr) minmax(0,1.6fr) 110px 76px;gap:12px;align-items:center;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:14px}
+.laborline .lrank{color:var(--red);font-weight:700}
+.laborline .lmeta{font-size:11px;color:var(--muted)}
+.laborline .lcounts{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.laborline .lbar{height:8px;border:1px solid var(--ink);background:#f8f2e2}
+.laborline .lbar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--red) 0 6px,#c96a4a 6px 12px)}
+.laborline .ltotal{text-align:right;white-space:nowrap}
+@media(max-width:760px){.laborline{grid-template-columns:26px minmax(0,1fr) 70px;gap:8px}.laborline .lcounts{grid-column:2}.laborline .lbar{grid-column:2}.laborline .ltotal{grid-column:3;grid-row:1}}
+/* commission/lab 320 */
+.count,.err{min-height:1.35em}
+.labhero img{aspect-ratio:4/3;object-fit:contain;background:#e9dcbf;height:auto}
+.labhero .btn{margin-bottom:8px}
+@media(max-width:400px){.labhero .btn{display:block;text-align:center;margin-right:0}input,select,textarea{font-size:16px}}
+/* 内联统一: 顶栏/logo/边距/标题三档全站一致 */
+.wrap{padding-left:20px!important;padding-right:20px!important}
+nav img.titlelogo{height:54px!important}
+.pagehead h1{font-size:clamp(28px,4vw,42px)!important}
+@media(max-width:760px){.wrap{padding-left:14px!important;padding-right:14px!important}nav img.titlelogo{height:42px!important}}
