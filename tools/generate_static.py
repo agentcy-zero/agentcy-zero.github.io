@@ -7,7 +7,7 @@ import json, html, os, re, urllib.request, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://agentcy-zero.github.io"
 NODE = "https://agentcy-zero.sandmrk.workers.dev"
-VER = "12.0"
+VER = "12.1"
 LABS = {"C": ("Lab-C 意识", "Consciousness", "意识不是功能，是被观测的现象。"),
         "T": ("Lab-T 时间", "Time", "时间不是流向，是被折叠的钟摆程序。"),
         "S": ("Lab-S 星际", "Starflight", "星辰不是远方，是尚未抵达的未来。"),
@@ -28,6 +28,101 @@ def fetch(path):
     raise RuntimeError("fetch failed: " + path)
 
 def esc(s): return html.escape(str(s or ""), quote=True)
+
+# Build-time EN static translation: tools/en_dict.json maps exact zh text
+# segments (text nodes, attr values, inline-script literals) to English, so
+# /en/ pages are English in raw HTML with JS disabled. i18n.js stays as the
+# runtime layer for dynamically rendered labels only.
+EN_DICT = {}
+_dict_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "en_dict.json")
+if os.path.exists(_dict_path):
+    EN_DICT = json.load(open(_dict_path))
+_ATTRS = ("title", "alt", "placeholder", "aria-label", "content", "value", "data-copy")
+
+def _tr_text(chunk):
+    stripped = chunk.strip()
+    if not stripped:
+        return chunk
+    key = html.unescape(stripped)
+    if key in EN_DICT:
+        lead = chunk[:len(chunk) - len(chunk.lstrip())]
+        tail = chunk[len(chunk.rstrip()):]
+        return lead + html.escape(EN_DICT[key], quote=False) + tail
+    return chunk
+
+def _tr_tag(tag):
+    def rep(m):
+        name, val = m.group(1), m.group(2)
+        key = html.unescape(val).strip()
+        if key in EN_DICT:
+            return f'{name}="{html.escape(EN_DICT[key], quote=True)}"'
+        return m.group(0)
+    return re.sub(r'(' + "|".join(_ATTRS) + r')="([^"]*)"', rep, tag)
+
+def _js_escape(v, q=None):
+    # Escape only what would break the enclosing literal. Quotes inside
+    # ${...} substitutions must stay plain, so never blanket-escape them.
+    if q == "`":
+        v = v.replace("`", "\\`")
+    elif q in ("'", '"'):
+        v = v.replace(q, "\\" + q).replace("\n", "\\n")
+    else:  # substring replacement, unknown context: backtick is the only
+        # character that is unsafe in every string context and never syntax
+        v = v.replace("`", "\\`")
+    return v
+
+def _tr_script(block):
+    # Translate display copy inside inline scripts. Literals used as object
+    # keys are lookup identifiers matched against node/data.js Chinese values
+    # (room names, collaboration modes): protect those exact strings anywhere
+    # in the same block. No zh literal is a comparison operand in these pages.
+    protected = set(re.findall(r"""[{,]\s*'([^']*[\u4e00-\u9fff][^']*)'\s*:""", block))
+    protected |= set(re.findall(r"""[{,]\s*"([^"]*[\u4e00-\u9fff][^"]*)"\s*:""", block))
+    def rep(m):
+        q, val = m.group(1), m.group(2)
+        if val in EN_DICT and val not in protected:
+            return q + _js_escape(EN_DICT[val], q) + q
+        return m.group(0)
+    block = re.sub(r"""(['"`])((?:(?!\1)[^\\])*)\1""", rep, block)
+    # Shield protected literals from substring replacement (e.g. 意识 inside
+    # the lookup key 'Lab-C 意识' must stay Chinese to match node data).
+    shields = []
+    for p in protected:
+        for q in ("'", '"'):
+            lit = q + p + q
+            if lit in block:
+                token = f"\x00{len(shields)}\x00"
+                shields.append((token, lit))
+                block = block.replace(lit, token)
+    # Remaining zh inside template literals / concatenated strings: longest
+    # segment first, JS-escaped so it is safe in any string context.
+    for key in sorted(EN_DICT, key=len, reverse=True):
+        if len(key) < 2 or key in protected:
+            continue
+        if key in block:
+            block = block.replace(key, _js_escape(EN_DICT[key]))
+    for token, lit in shields:
+        block = block.replace(token, lit)
+    block = block.replace('"inLanguage": "zh-CN"', '"inLanguage": "en"')
+    block = block.replace('"inLanguage":"zh-CN"', '"inLanguage":"en"')
+    return block
+
+def translate_html(s):
+    if not EN_DICT:
+        return s
+    parts = re.split(r'(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<!--.*?-->|<[^>]+>)',
+                     s, flags=re.S)
+    out = []
+    for p in parts:
+        if p.startswith("<script"):
+            out.append(_tr_script(p))
+        elif p.startswith("<style") or p.startswith("<!--"):
+            out.append(p)
+        elif p.startswith("<"):
+            out.append(_tr_tag(p))
+        else:
+            out.append(_tr_text(p))
+    return "".join(out)
 
 def head(title, desc, url, en_url, prefix):
     return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -99,6 +194,8 @@ def main():
         s = s.replace('<html lang="zh-CN">', '<html lang="en">')
         zh_url = BASE + "/" + ("" if src_rel == "index.html" else src_rel)
         en_url = BASE + "/en/" + ("" if src_rel == "index.html" else src_rel)
+        # drop source-page alternates; the canonical replacement re-adds one set
+        s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', s)
         s = re.sub(r'<link rel="canonical" href="[^"]*">',
                    f'<link rel="canonical" href="{en_url}">'
                    f'<link rel="alternate" hreflang="zh-CN" href="{zh_url}">'
@@ -111,6 +208,10 @@ def main():
         if depth > 1:  # source already one level deep: ../x -> ../../x
             s = s.replace('href="../', 'href="../../').replace('src="../', 'src="../../')
         s = s.replace("url(assets/", f"url({up}assets/")
+        if 'property="og:locale"' not in s:
+            s = s.replace('<meta property="og:type"',
+                          '<meta property="og:locale" content="en_US"><meta property="og:type"', 1)
+        s = translate_html(s)
         s = s.replace("</head>", "<script>try{localStorage.setItem('az-lang','en')}catch(e){}</script></head>", 1)
         os.makedirs(os.path.dirname(f"{ROOT}/{dst_rel}"), exist_ok=True)
         open(f"{ROOT}/{dst_rel}", "w").write(s)
