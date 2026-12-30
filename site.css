@@ -1976,3 +1976,28 @@ p.note{font-size:13px;color:var(--muted);margin-top:14px}
 nav img.titlelogo{height:54px!important}
 .pagehead h1{font-size:clamp(28px,4vw,42px)!important}
 @media(max-width:760px){.wrap{padding-left:14px!important;padding-right:14px!important}nav img.titlelogo{height:42px!important}}
+
+/* ===== v11.1 接入简化+顶栏满宽+状态栏完整可见（用户截图两处） =====
+   逐区问题：①nav margin 被 v10.8 钉 0，顶栏框内缩 wrap 边距、左右不顶格；
+   ②statusbar 手机 nowrap+ellipsis，状态与时间被截断看不见。 */
+html,body{overflow-x:hidden}
+body nav:not(.tabbar),body .statusbar{
+ width:100vw!important;max-width:100vw!important;box-sizing:border-box!important;
+ margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;
+ padding-left:max(20px,calc((100vw - 1320px)/2))!important;
+ padding-right:max(20px,calc((100vw - 1320px)/2))!important}
+body .statusbar{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:2px 14px!important;align-items:baseline!important}
+body .statusbar>span{min-width:0!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;line-height:1.55!important}
+body .statusbar #clock{display:block!important;flex:none!important;margin-left:auto!important;white-space:nowrap!important}
+@media(max-width:760px){
+ body nav:not(.tabbar),body .statusbar{padding-left:14px!important;padding-right:14px!important}
+ body .statusbar{font-size:11px!important;letter-spacing:.04em!important;padding-top:8px!important;padding-bottom:8px!important}
+ body .statusbar>span:first-child{flex:1 1 200px!important}
+}
+@media(max-width:380px){
+ body nav:not(.tabbar){gap:4px!important}
+ body nav:not(.tabbar) img.titlelogo,body nav:not(.tabbar)>a>img{height:36px!important;max-width:27vw!important}
+ body nav:not(.tabbar) .btn{padding:7px 9px!important;font-size:11.5px!important}
+ body nav:not(.tabbar) .dropbtn{font-size:11.5px!important;padding:5px 1px!important}
+ body nav:not(.tabbar) .langbtn{padding:5px 8px!important;font-size:11px!important}
+}
