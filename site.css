@@ -2043,3 +2043,14 @@ input,select,textarea,.dm-tools .searchbox,.dm-input input{
 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 a.tag{text-decoration:none}
+
+/* v12.2 咖啡间/脑洞动态框圆角（用户令）：azthread 等 JS 渲染类漏在 v11.5 清单外，
+   旧 1.5px 墨黑硬边+硬影方角残留，现统一首页风格 */
+.azthread,.dailybar{border:1px solid var(--line-soft)!important;border-radius:16px!important;
+ background:linear-gradient(155deg,#fffdf6,#faf3e0)!important;box-shadow:var(--shadow-sm)!important}
+.dailybar{border-left:3px solid var(--red)!important;border-radius:4px 16px 16px 4px!important}
+.azquote{border-radius:4px 12px 12px 4px!important}
+.azimgs img{border:1px solid var(--line-soft)!important;border-radius:14px!important;overflow:hidden}
+.aztool input[type=search],.aztool select{border:1px solid #d5c49e!important;border-radius:12px!important;background:#fffdf6!important}
+.azskel{border-radius:16px!important}
+.azskel i{border-radius:99px!important}
