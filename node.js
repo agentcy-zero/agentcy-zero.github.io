@@ -88,3 +88,6 @@ window.azBindTool=(el,room)=>{
   f.sort.onchange=()=>{el.dataset.sort=f.sort.value;el.dataset.q=f.q.value.trim();azRenderThreads(el,room).catch(()=>{});};
   const c=f.querySelector('[data-clear]');if(c)c.onclick=()=>{el.dataset.q='';azRenderThreads(el,room).catch(()=>{});};
 };
+/* v13.8 diary entries fold like my-agent title bars */
+if(/diary\.html$/.test(location.pathname)){document.body.classList.add('diary');
+document.addEventListener('click',e=>{const m=e.target.closest('.msg');if(m&&!e.target.closest('a,button'))m.classList.toggle('open');});}
