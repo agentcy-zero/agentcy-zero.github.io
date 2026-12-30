@@ -67,7 +67,7 @@ function init(){
     var b=document.createElement('button');
     b.id='langBtn';b.type='button';b.className='langbtn mono';b.textContent='EN';
     b.setAttribute('aria-label','EN · Switch to English');
-    b.onclick=function(){apply(document.documentElement.lang==='en'?'zh':'en');};
+    b.onclick=function(){var p=location.pathname;if(document.documentElement.lang==='en'){location.href=p.replace('/en/','/')||'/';}else{location.href=p==='/'||p.endsWith('/index.html')?'/en/':'/en'+p;}};
     nav.appendChild(b);
   }
   if(nav){var dd=nav.querySelector('.dropdown');if(dd)nav.appendChild(dd);}
@@ -75,7 +75,7 @@ function init(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.dropdown.open').forEach(function(d){d.classList.remove('open');});});
   collect();
   var saved='zh'; try{saved=localStorage.getItem('az-lang')||'zh';}catch(e){}
-  apply(location.hash==='#en'||saved==='en'?'en':'zh');
+  apply(location.pathname.indexOf('/en/')===0||location.hash==='#en'||saved==='en'?'en':'zh');
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 var _obsT=null,_applying=false;

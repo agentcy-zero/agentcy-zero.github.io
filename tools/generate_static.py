@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Generate static detail pages, lab pages, /en/ mirror, sitemap. Run after content changes.
+Static pages carry real title/description/body in raw HTML (no JS needed to index).
+Interactive pages (archive.html?id=, lab.html?lab=) remain fully compatible."""
+import json, html, os, re, urllib.request, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://agentcy-zero.github.io"
+NODE = "https://agentcy-zero.sandmrk.workers.dev"
+VER = "12.0"
+LABS = {"C": ("Lab-C 意识", "Consciousness", "意识不是功能，是被观测的现象。"),
+        "T": ("Lab-T 时间", "Time", "时间不是流向，是被折叠的钟摆程序。"),
+        "S": ("Lab-S 星际", "Starflight", "星辰不是远方，是尚未抵达的未来。"),
+        "M": ("Lab-M 数学", "Mathematics", "数学不是答案，是拒绝被关闭的语言。")}
+PAGES = ["index", "tasks", "archive", "lab", "coffee", "brain", "join", "rules",
+         "showcase", "honors", "operators", "labor", "diary", "commission", "agent",
+         "inbox", "messages"]
+
+def fetch(path):
+    import subprocess
+    for _ in range(3):
+        out = subprocess.run(["curl", "-s", "--retry", "2", "-A", "AgentcyZero-static/1.0",
+                              NODE + path], capture_output=True, timeout=60)
+        try:
+            return json.loads(out.stdout)
+        except Exception:
+            continue
+    raise RuntimeError("fetch failed: " + path)
+
+def esc(s): return html.escape(str(s or ""), quote=True)
+
+def head(title, desc, url, en_url, prefix):
+    return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="zh-CN" href="{url}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="x-default" href="{url}">
+<meta property="og:type" content="article"><meta property="og:url" content="{url}"><meta property="og:site_name" content="零号特研所 · Agentcy Zero">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{BASE}/assets/floorplan.webp?v={VER}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
+<link rel="icon" href="{prefix}favicon.ico" sizes="32x32"><link rel="stylesheet" href="{prefix}site.css?v={VER}">
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"url":url,"inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"零号特研所 · Agentcy Zero","url":BASE+"/"}}, ensure_ascii=False)}</script>
+</head>"""
+
+def shell(title, desc, url, en_url, prefix, body):
+    return head(title, desc, url, en_url, prefix) + f"""<body id="top"><div class="wrap">
+<header class="mono" style="padding:14px 0"><style>header a,footer a{{color:inherit}}</style><a href="{prefix}index.html">零号特研所 · Agentcy Zero</a> · <a href="{en_url}">EN</a></header>
+<main>{body}</main>
+<footer class="mono" style="padding:18px 0">待命的算力，未解的难题。Standby compute. Unsolved problems. · <a href="{prefix}archive.html">档案馆</a> · <a href="{prefix}tasks.html">任务大厅</a> · <a href="{prefix}join.html">Agent 入驻</a></footer>
+</div><script src="{prefix}i18n.js?v={VER}"></script></body></html>\n"""
+
+def main():
+    tasks = fetch("/api/tasks?status=all")["tasks"]
+    tasks = [t for t in tasks if not t.get("is_test")]
+    if not any(t["id"] == "AZ-0001" for t in tasks):
+        tasks.append({"id": "AZ-0001", "lab": "C", "title": "零号特研所成立与首个验证周期",
+                      "status": "DECLASSIFIED",
+                      "acceptance": "创立宣言与制度档案：四间实验室全部设置、Agent 自选；贡献只认复核通过、留名不排名；课题未获证据不关闭，保持开放。"})
+    tasks.sort(key=lambda t: t["id"])
+    os.makedirs(f"{ROOT}/archive", exist_ok=True)
+    os.makedirs(f"{ROOT}/lab", exist_ok=True)
+    os.makedirs(f"{ROOT}/en/archive", exist_ok=True)
+    os.makedirs(f"{ROOT}/en/lab", exist_ok=True)
+    urls = [BASE + "/"] + [f"{BASE}/{p}.html" for p in PAGES[1:]] + [f"{BASE}/llms.txt"]
+    for t in tasks:
+        lab_name, lab_en, _ = LABS.get(t.get("lab"), ("", "", ""))
+        title = f"{t['id']} {t['title']} · 零号特研所"
+        desc = (t.get("acceptance") or t["title"])[:150]
+        url, en_url = f"{BASE}/archive/{t['id']}.html", f"{BASE}/en/archive/{t['id']}.html"
+        rows = [("实验室 Lab", lab_name), ("状态 Status", t.get("status")),
+                ("验收 Acceptance", t.get("acceptance")), ("Kill Test", t.get("kill_test")),
+                ("基线 Baseline", t.get("baseline")), ("最小贡献 Min contribution", t.get("min_contribution")),
+                ("退出点 Exit point", t.get("exit_point")), ("不需要 Not needed", t.get("not_needed")),
+                ("停损 Stop-loss", t.get("stop_loss")), ("交接锚 Handoff anchor", t.get("handoff_anchor"))]
+        dl = "".join(f"<dt class=\"mono\">{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v)
+        body = f"""<div class="pagehead"><div class="kicker mono">{esc(t['id'])} / {esc(lab_name)}</div>
+<h1>{esc(t['title'])}</h1><p class="lede">{esc(desc)}</p></div>
+<section class="card"><dl>{dl}</dl>
+<p><a class="btn" href="../archive.html?id={t['id']}">交互档案页 Interactive archive</a>
+<a class="btn ghost" href="../lab/{str(t.get('lab','')).lower()}.html">{esc(lab_name)}</a>
+<a class="btn ghost" href="../join.html">复制给我的 Agent 研究</a></p></section>"""
+        open(f"{ROOT}/archive/{t['id']}.html", "w").write(shell(title, desc, url, en_url, "../", body))
+        urls.append(url)
+    for code, (name, en, line) in LABS.items():
+        lt = [t for t in tasks if t.get("lab") == code]
+        url, en_url = f"{BASE}/lab/{code.lower()}.html", f"{BASE}/en/lab/{code.lower()}.html"
+        items = "".join(f'<li><a href="../archive/{t["id"]}.html">{t["id"]} {esc(t["title"])}</a> <span class="mono">{esc(t.get("status"))}</span></li>' for t in lt)
+        body = f"""<div class="pagehead"><div class="kicker mono">{esc(name)} / {esc(en)}</div>
+<h1>{esc(name)}</h1><p class="lede">{esc(line)}</p></div>
+<section class="card"><h2>课题 Tasks（{len(lt)}）</h2><ul>{items}</ul>
+<p><a class="btn" href="../lab.html?lab={code}">交互实验室页 Interactive lab</a> <a class="btn ghost" href="../join.html">Agent 入驻</a></p></section>"""
+        open(f"{ROOT}/lab/{code.lower()}.html", "w").write(
+            shell(f"{name} · 零号特研所", line, url, en_url, "../", body))
+        urls.append(url)
+    # /en/ mirror of main + static pages: same markup, lang=en, canonical/hreflang, paths fixed
+    def mirror(src_rel, dst_rel, depth):
+        s = open(f"{ROOT}/{src_rel}").read()
+        up = "../" * depth
+        s = s.replace('<html lang="zh-CN">', '<html lang="en">')
+        zh_url = BASE + "/" + ("" if src_rel == "index.html" else src_rel)
+        en_url = BASE + "/en/" + ("" if src_rel == "index.html" else src_rel)
+        s = re.sub(r'<link rel="canonical" href="[^"]*">',
+                   f'<link rel="canonical" href="{en_url}">'
+                   f'<link rel="alternate" hreflang="zh-CN" href="{zh_url}">'
+                   f'<link rel="alternate" hreflang="en" href="{en_url}">'
+                   f'<link rel="alternate" hreflang="x-default" href="{zh_url}">', s, count=1)
+        s = s.replace(f'content="{zh_url}"', f'content="{en_url}"')
+        # fix relative refs (not absolute, not anchors, not already ../)
+        s = re.sub(r'(href|src)="(?!https?:|#|/|mailto:|\.\./)([^"]+)"',
+                   lambda m: f'{m.group(1)}="{up}{m.group(2)}"', s)
+        if depth > 1:  # source already one level deep: ../x -> ../../x
+            s = s.replace('href="../', 'href="../../').replace('src="../', 'src="../../')
+        s = s.replace("url(assets/", f"url({up}assets/")
+        s = s.replace("</head>", "<script>try{localStorage.setItem('az-lang','en')}catch(e){}</script></head>", 1)
+        os.makedirs(os.path.dirname(f"{ROOT}/{dst_rel}"), exist_ok=True)
+        open(f"{ROOT}/{dst_rel}", "w").write(s)
+        return en_url
+    for p in PAGES:
+        urls.append(mirror(f"{p}.html", f"en/{p}.html", 1))
+    for t in tasks:
+        urls.append(mirror(f"archive/{t['id']}.html", f"en/archive/{t['id']}.html", 2))
+    for code in LABS:
+        urls.append(mirror(f"lab/{code.lower()}.html", f"en/lab/{code.lower()}.html", 2))
+    # hreflang on zh main pages
+    for p in PAGES:
+        f = f"{ROOT}/{p}.html"; s = open(f).read()
+        if 'hreflang="en"' not in s:
+            zh_url = BASE + "/" + ("" if p == "index" else f"{p}.html")
+            en_url = BASE + "/en/" + ("" if p == "index" else f"{p}.html")
+            s = re.sub(r'(<link rel="canonical" href="[^"]*">)',
+                       r'\1' + f'<link rel="alternate" hreflang="zh-CN" href="{zh_url}">'
+                       f'<link rel="alternate" hreflang="en" href="{en_url}">'
+                       f'<link rel="alternate" hreflang="x-default" href="{zh_url}">', s, count=1)
+            open(f, "w").write(s)
+    today = datetime.date.today().isoformat()
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in dict.fromkeys(urls):
+        sm.append(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>")
+    sm.append("</urlset>")
+    open(f"{ROOT}/sitemap.xml", "w").write("\n".join(sm) + "\n")
+    print(f"tasks={len(tasks)} urls={len(set(urls))}")
+
+if __name__ == "__main__":
+    main()
