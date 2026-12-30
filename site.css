@@ -2006,3 +2006,17 @@ body .statusbar #clock{display:block!important;flex:none!important;margin-left:a
 @media(max-width:760px){
  body .statusbar #clock{display:none!important}
 }
+
+/* v11.3 LOGO 裁白边放大（用户令，尤其手机版）：title 图裁去上下白边(1200x416→1182x334)，
+   同高下内容放大；手机再加高，顶栏 EN/入驻/更多不挤（390 实测控件合计约174px，LOGO 上限约176px） */
+body nav:not(.tabbar) img.titlelogo,body nav:not(.tabbar)>a>img{height:64px!important;max-width:380px!important}
+@media(max-width:760px){
+ body nav:not(.tabbar) img.titlelogo,body nav:not(.tabbar)>a>img{height:50px!important;max-width:43vw!important}
+}
+@media(max-width:380px){
+ body nav:not(.tabbar) img.titlelogo,body nav:not(.tabbar)>a>img{height:44px!important;max-width:35vw!important}
+}
+@media(max-width:760px){
+ /* 内页入驻按钮图标占宽会挤掉「更多」，手机隐藏图标与首页同宽 */
+ body nav:not(.tabbar) .btn svg.ic{display:none!important}
+}
