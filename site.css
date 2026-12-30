@@ -1899,3 +1899,38 @@ details.th-create:not([open])>*:not(summary){display:none!important}
  nav .btn{padding:8px 10px!important;font-size:12.5px!important}
  nav .dropbtn{font-size:12.5px!important;padding:6px 2px!important}
 }
+
+/* ===== v10.8 手机/桌面一致性修复（根因：.home .hotrow 高特异性旧规则压过 v10.6 一行一条，桌面两行63px/手机一行37px；index 内联样式与 rules 无 site.css 造成顶栏/logo/边距/底栏各页不一致；320 长按钮溢出） ===== */
+/* 热门一行一条：全宽度统一，高特异性压旧 .home 规则 */
+body .hotlist{display:block!important;border:none!important;background:transparent!important}
+body a.hotrow,body.home a.hotrow{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto!important;gap:10px!important;align-items:center!important;min-height:0!important;padding:7px 4px!important;background:transparent!important;border:none!important;border-bottom:1px dashed rgba(138,122,92,.55)!important;box-shadow:none!important;border-radius:0!important}
+body a.hotrow:last-child{border-bottom:none!important}
+body .hotrow>div:nth-child(2),body.home .hotrow>div:nth-child(2){display:flex!important;align-items:baseline!important;gap:8px!important;min-width:0!important;flex-wrap:nowrap!important;white-space:nowrap!important;overflow:hidden!important}
+body .hotrow>div:nth-child(2)>span{flex:none!important}
+body .hotrow h3,body.home .hotrow h3{display:block!important;font-size:14px!important;margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
+body .hotmeta,body .hotnums{display:none!important}
+body .hotrank{font-size:17px!important;line-height:1!important}
+@media(max-width:640px){body a.hotrow,body.home a.hotrow{grid-template-columns:22px minmax(0,1fr) auto!important;padding:7px 2px!important}body .hotrow>div:nth-child(2)>span{display:none!important}body .heatbar{display:none!important}}
+/* 顶栏/logo/边距全站统一（index/rules 与其余页一致） */
+body .wrap{padding-left:20px!important;padding-right:20px!important;box-sizing:border-box!important}
+body nav:not(.tabbar){box-sizing:border-box!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-top:12px!important;padding-bottom:12px!important}
+body nav:not(.tabbar) img.titlelogo,body nav:not(.tabbar)>a>img{height:54px!important;width:auto!important;max-width:340px!important;object-fit:contain!important;display:block!important}
+@media(max-width:760px){
+ body .wrap{padding-left:14px!important;padding-right:14px!important}
+ body nav:not(.tabbar){gap:6px!important;padding-top:10px!important;padding-bottom:10px!important;padding-left:0!important;padding-right:0!important;flex-wrap:nowrap!important}
+ body nav:not(.tabbar) img.titlelogo,body nav:not(.tabbar)>a>img{height:42px!important;max-width:34vw!important}
+ body nav:not(.tabbar) .btn{padding:8px 10px!important;font-size:12.5px!important;white-space:nowrap!important}
+ body nav:not(.tabbar) .dropbtn{font-size:12.5px!important;padding:6px 2px!important;white-space:nowrap!important}
+ /* 320 长按钮不溢出 */
+ body .btn,body button.btn{max-width:100%!important;white-space:normal!important;box-sizing:border-box!important}
+ body nav:not(.tabbar) .btn{white-space:nowrap!important}
+ /* 状态栏单行省略，不撑宽 */
+ body .statusbar{flex-wrap:nowrap!important;overflow:hidden!important}
+ body .statusbar>span{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+}
+/* 底栏全站统一六项等宽固定 */
+@media(max-width:760px){
+ body nav.tabbar{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;gap:0!important;margin:0!important;padding:0!important;z-index:99!important}
+ body nav.tabbar>a{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;white-space:nowrap!important;font-size:12px!important;margin:0!important}
+}
+@media(min-width:761px){body nav.tabbar{display:none!important}}
