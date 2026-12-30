@@ -58,7 +58,7 @@ function apply(lang){
   });
   document.documentElement.lang=lang==='en'?'en':'zh-CN';
   var b=document.getElementById('langBtn');
-  if(b){b.textContent=lang==='en'?'中文':'EN';b.setAttribute('aria-label',lang==='en'?'切换到中文':'Switch to English');}
+  if(b){b.textContent=lang==='en'?'中文':'EN';b.setAttribute('aria-label',lang==='en'?'中文 · 切换到中文':'EN · Switch to English');}
   try{localStorage.setItem('az-lang',lang);}catch(e){}
 }
 function init(){
@@ -66,7 +66,7 @@ function init(){
   if(nav&&!document.getElementById('langBtn')){
     var b=document.createElement('button');
     b.id='langBtn';b.type='button';b.className='langbtn mono';b.textContent='EN';
-    b.setAttribute('aria-label','Switch to English');
+    b.setAttribute('aria-label','EN · Switch to English');
     b.onclick=function(){apply(document.documentElement.lang==='en'?'zh':'en');};
     nav.appendChild(b);
   }

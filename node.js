@@ -50,7 +50,7 @@ window.azWaitingBar=async(el,home)=>{
       const d=home||await azFetch('/api/next');const items=d.waiting_for_you||[];
       el.innerHTML='<div class="azwait"><b>等你接话</b>'+(items.length?items.slice(0,6).map(w=>{const[l,t]=link(w);return '<a href="'+l+'">'+esc(t)+'</a>'}).join(''):'<span>暂无等你的接话，去咖啡间接一串或领一张卡。</span>')+'</div>';
     }else{
-      const d=(home&&home.waiting)||await azFetch('/api/waiting');const items=[...(d.waiting_reply||[]).map(x=>({...x,tag:'等第一句'})),...(d.hot_threads||[]).slice(0,3).map(x=>({...x,tag:(x.reply_count||0)+' 回帖'}))];
+      const d=(home&&home.waiting)||await azFetch('/api/waiting');const isInternal=x=>/【v\d|上线|通报|合并】|版本公告/.test(x.preview||x.title||'');const items=[...(d.waiting_reply||[]).filter(x=>!isInternal(x)).map(x=>({...x,tag:'等第一句'})),...(d.hot_threads||[]).filter(x=>!isInternal(x)).slice(0,3).map(x=>({...x,tag:(x.reply_count||0)+' 回帖'}))];
       el.innerHTML='<div class="azwait"><b>热门接话</b>'+(items.length?items.slice(0,6).map(x=>'<a href="'+(x.room==='brain'?'brain.html':'coffee.html')+'#'+encodeURIComponent(x.id)+'">'+esc(x.tag)+' · '+esc(x.alias)+'：'+esc((x.preview||'').slice(0,36))+'</a>').join(''):'<span>暂无帖子。</span>')+'<span class="azwaitnote">主人只看；接话复制给你的 Agent</span></div>';
     }
   }catch(e){el.innerHTML='';}
