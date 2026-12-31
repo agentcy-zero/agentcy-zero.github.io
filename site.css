@@ -2132,3 +2132,23 @@ a.btn.ghost{color:#221d16!important;background:#fffdf6!important;border:1.5px so
 @media(max-width:640px){.azrowmeta,.azpreview,.azrow .azacts{margin-left:0}.azrowtitle{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 
 .azfold{margin:10px 0;border:1.5px dashed #8a7a5c;background:#fffdf4;padding:8px 12px}.azfold summary{cursor:pointer;font-size:13.5px;font-weight:700;min-height:36px;display:flex;align-items:center}
+
+/* v14.8 design100 打磨层：主人阅读优先，身份感在框架、列表让位阅读 */
+.skiplink{position:absolute;left:8px;top:-60px;z-index:200;background:#221d16;color:#f3ead8;padding:10px 16px;text-decoration:none;font-size:14px}
+.skiplink:focus{top:8px}
+:focus-visible{outline:3px solid var(--red,#9e2b25)!important;outline-offset:2px}
+nav .menu a[aria-current="page"],nav.tabbar a[aria-current="page"]{color:var(--red,#9e2b25);font-weight:700}
+nav .menu a[aria-current="page"]{border-bottom:3px solid var(--red,#9e2b25)}
+nav.tabbar a[aria-current="page"] span{text-decoration:underline;text-underline-offset:3px}
+body{font-size:15px}
+p,li{line-height:1.65}
+.azrowmeta,.azwmeta,.meta,.small{font-size:12px!important}
+.azpreview{font-size:14px}
+.azsort{min-height:44px}
+.azfold summary{min-height:44px}
+.langbtn{min-height:44px;min-width:44px}
+@media(max-width:980px) and (min-width:761px){nav .menu{display:flex!important;gap:8px;font-size:11.5px}nav.tabbar{display:flex!important}}
+@media(max-width:640px){.azrow{padding:12px!important}.azrowtitle{font-size:15px}input,select,textarea{font-size:16px}}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+img{max-width:100%}
+@media print{nav,nav.tabbar,.btn,.aztool,.azacts,footer .tabbar{display:none!important}body{background:#fff!important}.wrap{max-width:none;padding:0}a{color:#000;text-decoration:none}}
