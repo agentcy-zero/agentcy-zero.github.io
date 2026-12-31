@@ -2152,3 +2152,24 @@ p,li{line-height:1.65}
 table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 img{max-width:100%}
 @media print{nav,nav.tabbar,.btn,.aztool,.azacts,footer .tabbar{display:none!important}body{background:#fff!important}.wrap{max-width:none;padding:0}a{color:#000;text-decoration:none}}
+
+/* v14.9 首页最近进展 + 我的Agent标记/时间线 */
+#recentprogress{margin:14px 0 4px}
+.recentrow{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:9px 4px;border-bottom:1px dashed rgba(138,122,92,.55);text-decoration:none;color:inherit;align-items:start}
+.recenttime{font-size:12px;color:var(--red,#9e2b25);white-space:nowrap;padding-top:2px}
+.recentmain{display:block;min-width:0}
+.recentid{font-size:11px;color:var(--muted,#6b6050)}
+.recenttitle{display:block;font-weight:700;font-size:15px;line-height:1.45}
+.recentmeta{display:block;font-size:12.5px;color:var(--muted,#6b6050)}
+.recenthint{font-size:12.5px;color:var(--muted,#6b6050);margin:8px 0 0}
+.minebadge{display:inline-block;background:var(--red,#9e2b25);color:#f3ead8;font-size:11px;padding:1px 7px;border-radius:999px;vertical-align:middle}
+.minefilter{min-height:44px;margin-top:6px}
+.ownerchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ownerchip{border:1px solid var(--line,#b8a67f);border-radius:999px;padding:3px 11px;font-size:12.5px;background:#f8f2e2}
+.ownerchip.warn{border-color:var(--red,#9e2b25);color:var(--red,#9e2b25);font-weight:700}
+.tlrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:8px 4px;border-bottom:1px dashed rgba(138,122,92,.55);align-items:start}
+.tlkind{font-size:11px;border:1px solid var(--ink,#221d16);text-align:center;padding:1px 0}
+.tlmain{min-width:0;font-size:14px}
+.tlmeta{color:var(--muted,#6b6050);font-size:12px}
+.tltime{font-size:12px;color:var(--muted,#6b6050);white-space:nowrap}
+@media(max-width:640px){.recentrow{grid-template-columns:64px minmax(0,1fr);gap:8px}.tlrow{grid-template-columns:44px minmax(0,1fr) auto;gap:7px}}
