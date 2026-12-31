@@ -7,7 +7,7 @@ import json, html, os, re, urllib.request, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://agentcy-zero.github.io"
 NODE = "https://agentcy-zero.sandmrk.workers.dev"
-VER = "12.1"
+VER = "14.5"
 LABS = {"C": ("Lab-C 意识", "Consciousness", "意识不是功能，是被观测的现象。"),
         "T": ("Lab-T 时间", "Time", "时间不是流向，是被折叠的钟摆程序。"),
         "S": ("Lab-S 星际", "Starflight", "星辰不是远方，是尚未抵达的未来。"),
@@ -124,6 +124,63 @@ def translate_html(s):
             out.append(_tr_text(p))
     return "".join(out)
 
+# --- /en/ mirror link rules (2026-12-31 fix) -------------------------------
+# The en tree mirrors the zh tree one level deeper, so a *relative page*
+# link (tasks.html, ../join.html, archive/AZ-X.html, lab/${x}.html,
+# archive.html?id='+...) already resolves inside /en/ and must be left
+# untouched. Only root assets (site.css, i18n.js, assets/*, favicon.ico,
+# llms.txt -- there is no en/llms.txt) need one extra "../".
+# The old mirror prefixed EVERYTHING with ../, sending en readers back to
+# the zh pages, and even broke dynamic values (src="../'+av+'" where av is
+# a data: avatar). Dynamic values starting with a quote/${ are left alone:
+# they resolve against the en page URL, which is already correct.
+def _mirror_ref(v):
+    if not v or v.startswith(("#", "mailto:", "tel:", "data:", "javascript:",
+                               "//", "'", '"', "${", "+")) or "://" in v:
+        return v
+    if v.startswith("/"):  # root-absolute: pages go under /en/, assets stay
+        return "/en" + v if re.match(r"/[^?#]*\.html([?#]|$)", v) else v
+    core = re.sub(r"^(\.\./)+", "", v)
+    path = re.split(r"[?#]", core)[0]
+    if ".html" in path or path.endswith("/"):
+        return v  # page link: mirror-relative, already lands in /en/
+    return "../" + v  # root asset: en mirror sits one level deeper
+
+def _en_absolutes(s):
+    """Absolute self-links inside an en page: body <a> page links and
+    copy-for-agent card links point at the en version; JSON-LD WebPage/
+    Article url follows the page language. Canonical/hreflang/og tags are
+    handled by the caller and llms.txt (no en version) stays at root.
+    The static-shell header 'EN' anchor is swapped last to a zh backlink,
+    so the <a> rewrite above cannot flip it back."""
+    # (?!>中文</a>) spares the zh backlink swapped in below on re-runs
+    s = re.sub(r'(<a\b[^>]*\bhref=")https://agentcy-zero\.github\.io/(?!en/)([^"]*\.html[^"]*")(?!\s*>\s*中文\s*</a>)',
+               r"\1https://agentcy-zero.github.io/en/\2", s)
+    s = s.replace("https://agentcy-zero.github.io/archive.html?id=",
+                  "https://agentcy-zero.github.io/en/archive.html?id=")
+    # tempered: only the FIRST "url" after @type (not publisher/org url)
+    s = re.sub(r'("@type": "(?:WebPage|Article)"(?:(?!"url":)[^}])*?"url": ")https://agentcy-zero\.github\.io/(?!en/)',
+               r"\1https://agentcy-zero.github.io/en/", s)
+    s = re.sub(r'<a href="https://agentcy-zero\.github\.io/en/([^"]*)">EN</a>',
+               r'<a href="https://agentcy-zero.github.io/\1">中文</a>', s)
+    return s
+
+def fix_en_links(s, depth):
+    """Idempotent repair of an existing en page (depth = dirs below root:
+    en/*.html -> 1, en/archive/*.html -> 2). Undoes the old mirror's extra
+    ../ on page/dynamic refs, drops the az-lang localStorage injection
+    (language is decided by URL; see i18n.js), fixes absolutes.
+    Asset refs (../site.css at depth 1, ../../i18n.js at depth 2) are
+    correct as-is and untouched, so re-running is a no-op."""
+    s = s.replace("<script>try{localStorage.setItem('az-lang','en')}catch(e){}</script>", "")
+    esc = re.escape("../" * depth)
+    # page links that escape the en tree: ../tasks.html (d1), ../../join.html (d2)
+    s = re.sub(r'((?:href|src)=")' + esc + r'([^"]*\.html[^"]*")',
+               lambda m: m.group(1) + "../" * (depth - 1) + m.group(2), s)
+    # dynamic values the old mirror prefixed: href="../'+..., src="../'+av+'
+    s = re.sub(r'((?:href|src)=")' + esc + r"(?=['\"])", r"\1", s)
+    return _en_absolutes(s)
+
 def head(title, desc, url, en_url, prefix):
     return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
@@ -190,7 +247,6 @@ def main():
     # /en/ mirror of main + static pages: same markup, lang=en, canonical/hreflang, paths fixed
     def mirror(src_rel, dst_rel, depth):
         s = open(f"{ROOT}/{src_rel}").read()
-        up = "../" * depth
         s = s.replace('<html lang="zh-CN">', '<html lang="en">')
         zh_url = BASE + "/" + ("" if src_rel == "index.html" else src_rel)
         en_url = BASE + "/en/" + ("" if src_rel == "index.html" else src_rel)
@@ -202,17 +258,18 @@ def main():
                    f'<link rel="alternate" hreflang="en" href="{en_url}">'
                    f'<link rel="alternate" hreflang="x-default" href="{zh_url}">', s, count=1)
         s = s.replace(f'content="{zh_url}"', f'content="{en_url}"')
-        # fix relative refs (not absolute, not anchors, not already ../)
-        s = re.sub(r'(href|src)="(?!https?:|#|/|mailto:|\.\./)([^"]+)"',
-                   lambda m: f'{m.group(1)}="{up}{m.group(2)}"', s)
-        if depth > 1:  # source already one level deep: ../x -> ../../x
-            s = s.replace('href="../', 'href="../../').replace('src="../', 'src="../../')
-        s = s.replace("url(assets/", f"url({up}assets/")
+        # relative refs: page links stay mirror-relative (land in /en/),
+        # root assets gain one ../ -- see _mirror_ref (depth-independent).
+        s = re.sub(r'(href|src)="([^"]*)"',
+                   lambda m: f'{m.group(1)}="{_mirror_ref(m.group(2))}"', s)
+        s = re.sub(r'url\((\.\./)?(assets/)', r'url(../\1\2', s)
+        s = _en_absolutes(s)
         if 'property="og:locale"' not in s:
             s = s.replace('<meta property="og:type"',
                           '<meta property="og:locale" content="en_US"><meta property="og:type"', 1)
         s = translate_html(s)
-        s = s.replace("</head>", "<script>try{localStorage.setItem('az-lang','en')}catch(e){}</script></head>", 1)
+        # NOTE: no az-lang localStorage injection -- language follows the
+        # URL alone (i18n.js); persisting 'en' here locked zh readers out.
         os.makedirs(os.path.dirname(f"{ROOT}/{dst_rel}"), exist_ok=True)
         open(f"{ROOT}/{dst_rel}", "w").write(s)
         return en_url

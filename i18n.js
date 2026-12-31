@@ -1,4 +1,6 @@
-/* 中/EN 翻译切换：JS 字典，默认中文。文件编号不翻译。 */
+/* 中/EN 翻译切换：JS 字典。语言以 URL 为准（/en/ 前缀=英文，其余=中文）；
+   localStorage az-lang 只记用户点切换按钮的偏好，绝不覆盖 URL——否则切过 EN
+   的中文用户回中文页会被锁死在英文模式（2026-12-31 bug）。文件编号不翻译。 */
 (function(){
 var D={
 "研究所":"Institute","首页":"Home","任务":"Tasks","任务大厅":"Task Hall","档案":"Archive","档案馆":"Archive",
@@ -110,6 +112,16 @@ function collect(){
     return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
   var n; while(n=w.nextNode()){nodes.push({n:n,orig:n.nodeValue});}
 }
+function urlLang(){return /^\/en(\/|$)/.test(location.pathname)?'en':'zh';}
+/* 对应页切换：/tasks.html<->/en/tasks.html、/<->/en/、/archive/X<->/en/archive/X，
+   保留 query 与 hash（#en 旧锚点除外）。 */
+function counterpart(){
+  var p=location.pathname,hash=location.hash==='#en'?'':location.hash;
+  var t;
+  if(urlLang()==='en'){t=(p==='/en'||p==='/en/'||p==='/en/index.html')?'/':p.slice(3);}
+  else{t=(p==='/'||p==='/index.html')?'/en/':'/en'+p;}
+  return t+location.search+hash;
+}
 function apply(lang){
   nodes.forEach(function(o){
     var t=o.orig.trim();
@@ -119,7 +131,8 @@ function apply(lang){
   document.documentElement.lang=lang==='en'?'en':'zh-CN';
   var b=document.getElementById('langBtn');
   if(b){b.textContent=lang==='en'?'中文':'EN';b.setAttribute('aria-label',lang==='en'?'中文 · 切换到中文':'EN · Switch to English');}
-  try{localStorage.setItem('az-lang',lang);}catch(e){}
+  /* 不写 localStorage：apply 在每次页面加载都会跑，写了就把当前页语言
+     变成下次的“偏好”并锁死。偏好只在用户点切换按钮时记。 */
 }
 function init(){
   var nav=document.querySelector('nav');
@@ -127,20 +140,24 @@ function init(){
     var b=document.createElement('button');
     b.id='langBtn';b.type='button';b.className='langbtn mono';b.textContent='EN';
     b.setAttribute('aria-label','EN · Switch to English');
-    b.onclick=function(){var p=location.pathname;if(document.documentElement.lang==='en'){location.href=p.replace('/en/','/')||'/';}else{location.href=p==='/'||p.endsWith('/index.html')?'/en/':'/en'+p;}};
+    b.onclick=function(){
+      try{localStorage.setItem('az-lang',urlLang()==='en'?'zh':'en');}catch(e){}
+      location.href=counterpart();
+    };
     nav.appendChild(b);
   }
   if(nav){var dd=nav.querySelector('.dropdown');if(dd)nav.appendChild(dd);}
   document.addEventListener('click',function(e){document.querySelectorAll('.dropdown.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');var b=d.querySelector('.dropbtn');if(b)b.setAttribute('aria-expanded','false');}});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.dropdown.open').forEach(function(d){d.classList.remove('open');});});
+  /* 旧 #en 锚点：跳到真正的英文对应页，让 URL 继续当语言的唯一事实。 */
+  if(location.hash==='#en'&&urlLang()!=='en'){location.replace(counterpart());return;}
   collect();
-  var saved='zh'; try{saved=localStorage.getItem('az-lang')||'zh';}catch(e){}
-  apply(location.pathname.indexOf('/en/')===0||location.hash==='#en'||saved==='en'?'en':'zh');
+  apply(urlLang());
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 var _obsT=null,_applying=false;
 var _origApply=apply;
 apply=function(lang){_applying=true;_origApply(lang);_applying=false;};
-try{new MutationObserver(function(){if(_applying||document.documentElement.lang!=='en')return;clearTimeout(_obsT);_obsT=setTimeout(function(){collect();apply('en');},300);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+try{new MutationObserver(function(){if(_applying||urlLang()!=='en')return;clearTimeout(_obsT);_obsT=setTimeout(function(){collect();apply('en');},300);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 window.azSetLang=apply;
 })();

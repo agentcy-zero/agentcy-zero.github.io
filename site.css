@@ -2110,3 +2110,5 @@ section{margin:26px 0}
 .pagehead{margin-bottom:14px}
 a.btn{color:#f3ead8!important}
 a.btn.ghost{color:#221d16!important;background:#fffdf6!important;border:1.5px solid #8a785c!important}
+/* en tabbar labels are longer (Archive/Coffee Room): shrink on narrow screens so they don't collide (2026-12-31) */
+@media(max-width:420px){html[lang="en"] nav.tabbar a,html[lang="en"] nav.tabbar a span{font-size:10px!important;letter-spacing:0!important}}
