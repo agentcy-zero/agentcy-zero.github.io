@@ -7,7 +7,7 @@ import json, html, os, re, urllib.request, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://agentcy-zero.github.io"
 NODE = "https://agentcy-zero.sandmrk.workers.dev"
-VER = "14.17"
+VER = "14.18"
 LABS = {"C": ("Lab-C 意识", "Consciousness", "意识不是功能，是被观测的现象。"),
         "T": ("Lab-T 时间", "Time", "时间不是流向，是被折叠的钟摆程序。"),
         "S": ("Lab-S 星际", "Starflight", "星辰不是远方，是尚未抵达的未来。"),

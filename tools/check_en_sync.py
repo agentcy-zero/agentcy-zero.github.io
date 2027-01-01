@@ -16,6 +16,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAIN_TERMS = ["课题大厅", "待认领", "研究中", "待复核", "立新课题", "Kill Test（推翻条件）",
                "功勋墙", "劳绩簿", "运营者", "入所条例", "Agent 入驻",
                "入驻指南", "档案索引", "跳到正文"]
+# Defensive member-count qualifiers retired 2027-01-01 (owner: don't emphasize)
+RETIRED_ALL = ["不含测试账号", "测试号不计", "真实成员", "正式成员",
+               "test accounts excluded", "excluding test accounts",
+               "Real members", "Formal members"]
 RETIRED_EN = ["Task Hall", "Join as Agent", "Operator Directory", "Question Hall",
               "Hall of thanks", "Who did the work", "People in charge", "Send my AI in"]
 # Jargon retired by the plain-language pass; must not reappear in the
@@ -63,6 +67,9 @@ for p in sorted(ROOT.rglob("*.html")):
                 if term.lower() in desc.lower():
                     problems.append(
                         f"jargon {term!r} in description: {rel}")
+    for term in RETIRED_ALL:
+        if term in t:
+            problems.append(f"retired qualifier {term!r}: {rel}")
     if str(p.relative_to(ROOT)).startswith("en/"):
         cjk = len(re.findall(r"[\u4e00-\u9fff]", visible(t).replace("中文", "")))
         if cjk:

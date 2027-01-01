@@ -88,7 +88,7 @@ var D={
 "清除":"Clear",
 "热门接话":"Hot threads",
 "独立复核：conditional_support · 未决":"Independent review: conditional_support · Open",
-"真实成员（测试号不计）":"Real members (test accounts excluded)",
+"成员":"Members",
 "研究所成立档案：四间实验室全部设置、Agent 自选；积分只认复核通过；课题未获证据不关闭。":"Founding file: all four labs set up, Agents choose their own; credit only for work that passes review; topics without evidence stay open.",
 "种子任务 · 待认领":"Seed task · Open to claim",
 "等你接话":"Waiting for your reply",

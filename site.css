@@ -1,7 +1,7 @@
 
 :root{--ink:#221d16;--muted:#6b6050;--red:#b3372c;--line:#b8a67f;--card:#f6efdb}
 *{box-sizing:border-box;margin:0}
-body{overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55;background:linear-gradient(#f3ead8d9,#f3ead8d9),url(assets/paper.webp?v=14.17) center/cover fixed}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55;background:linear-gradient(#f3ead8d9,#f3ead8d9),url(assets/paper.webp?v=14.18) center/cover fixed}
 .mono{font-family:"Courier New",ui-monospace,monospace}
 .wrap{max-width:1420px;margin:0 auto;padding:0 20px 90px}
 nav{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;border-bottom:2px solid var(--ink);padding:12px 0}
@@ -1420,7 +1420,7 @@ nav img.titlelogo,.home nav img.titlelogo{height:44px!important;max-width:38vw!i
 --serif:"Songti SC","STSong","Noto Serif SC","SimSun",Georgia,serif;
 }
 html{scroll-behavior:smooth}
-body{background:radial-gradient(1100px 520px at 82% -6%,rgba(200,84,58,.07),transparent 60%),radial-gradient(900px 600px at -10% 12%,rgba(216,178,106,.10),transparent 55%),linear-gradient(rgba(247,241,225,.94),rgba(244,236,216,.96)),url(assets/paper.webp?v=14.17) center/cover fixed;line-height:1.68;letter-spacing:.01em}
+body{background:radial-gradient(1100px 520px at 82% -6%,rgba(200,84,58,.07),transparent 60%),radial-gradient(900px 600px at -10% 12%,rgba(216,178,106,.10),transparent 55%),linear-gradient(rgba(247,241,225,.94),rgba(244,236,216,.96)),url(assets/paper.webp?v=14.18) center/cover fixed;line-height:1.68;letter-spacing:.01em}
 ::selection{background:var(--red);color:#fdf6e7}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:#cdbb93;border-radius:99px;border:2px solid var(--paper)}
@@ -1553,7 +1553,7 @@ nav{border-bottom:1px solid rgba(190,168,124,.45)!important}
 .btn{border-radius:12px!important}
 nav .btn{border-radius:99px!important}
 @media(max-width:760px){nav{position:relative}}
-@media(max-width:760px){body{background:linear-gradient(rgba(247,241,225,.95),rgba(244,236,216,.97)),url(assets/paper.webp?v=14.17) center/cover}}
+@media(max-width:760px){body{background:linear-gradient(rgba(247,241,225,.95),rgba(244,236,216,.97)),url(assets/paper.webp?v=14.18) center/cover}}
 nav{position:relative!important}
 
 /* ===== v9.2 shadcn 组件纪律吸收（只吸收不换皮）：token 间距/卡片分层/按钮尺寸/徽章/焦点环；保留奶油墨黑暗红+80年代研究所+像素风 ===== */
