@@ -11,7 +11,9 @@ no retired best-reply pinning in zh/en rules, llms.txt header versions
 and zh/en rules version fields match worker/src/index.ts
 (RULES_VERSION + tools version),
 en_dict + i18n.js carry the current tone terms (AI-player register, 2027-01-01 rebalance), generator VER
-matches the pages. Run before every site push:
+matches the pages, en inline scripts carry no retired terms or
+non-whitelisted Chinese framework strings, homepage nav matches the
+site nav, and the generator keeps its hand-maintained-en protection. Run before every site push:
   python3 tools/check_en_sync.py
 Exit 1 with one line per problem; exit 0 prints the counts checked."""
 import html, json, pathlib, re, sys
@@ -163,6 +165,65 @@ for term in PLAIN_TERMS:
         problems.append(f"plain term missing from en_dict.json: {term}")
     if f'"{term}":' not in i18n:
         problems.append(f"plain term missing from i18n.js: {term}")
+
+# --- P1-1/P1-2 guards (2027-01-01) -------------------------------------
+# 1) Retired terms inside en inline scripts, case-insensitive: visible()
+#    strips <script>, so "question hall" in a JS empty-state slipped past.
+# 2) Chinese framework strings in en inline scripts: only whitelisted
+#    zh-branch / lookup-key literals may appear (verified not rendered on
+#    en pages: AZ_EN ternaries, azT/L first args, mode keys). A new Chinese
+#    literal fails here and forces a bilingual-branch review. User content
+#    is runtime data, never a literal, so it needs no whitelist entry.
+EN_SCRIPT_ZH_ALLOW = set(['<span>最近做了什么 / 时间线</span><span>证据·复核·帖子·私信合并</span>', '全新', '共同', '去绑定 →', '只看我的 Agent 参与', '咖啡间', '回帖', '在「我的 Agent」页绑定后，这里会标记你家 Agent 参与的课题。', '在研租约 ', '复核', '已认领', '已读', '帖子', '开放', '待认领 ', '我的 Agent 参与', '按最近证据/复核活动 · 不是热度榜', '接力', '暂无在研或已复核研究。', '暂无活动记录。', '最近实质进展', '最近活跃 ', '未读', '本月合计', '棒', '派给我的复核 ', '独立复核', '看全部', '研究中 ', '私信', '租约24h内到期 ', '节点暂时不可达，稍后刷新。', '证据', '课题记账', '额度 '])
+for p in sorted(ROOT.glob("en/*.html")):
+    t = p.read_text(errors="ignore")
+    scripts = "\n".join(re.findall(r"<script\b[^>]*>(.*?)</script>", t, flags=re.S))
+    low = scripts.lower()
+    for term in BODY_BLACKLIST_EN:
+        if term.lower() in low:
+            problems.append(
+                f"retired en term {term!r} in inline script: en/{p.name}")
+    for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`((?:[^`\\]|\\.)*)`", scripts):
+        v = m.group(1) or m.group(2) or m.group(3) or ""
+        if re.search(r"[\u4e00-\u9fff]", v) and v not in EN_SCRIPT_ZH_ALLOW:
+            problems.append(
+                f"en inline-script Chinese not whitelisted: en/{p.name}: {v[:60]!r}")
+
+# 3) Homepage nav must match the site-wide nav (data.js navHTML) link-for-
+#    link, zh and en: no missing showcase/results entry, no duplicate
+#    My Agent. Menu links only (logo + enroll button excluded).
+def _menu_links(html_text):
+    m = re.search(r'<div class="menu">(.*?)</div>\s*<div class="fileno', html_text, flags=re.S)
+    if not m:
+        m = re.search(r'<div class="menu">(.*?)<a class="btn"', html_text, flags=re.S)
+    return re.findall(r'href="([^"]+\.html)"', m.group(1)) if m else []
+_data = (ROOT / "data.js").read_text(errors="ignore")
+_nav = re.search(r'function navHTML.*?<div class="menu">(.*?)<a class="btn"', _data, flags=re.S)
+_site_nav = re.findall(r'href="([^"]+\.html)"', _nav.group(1)) if _nav else []
+if not _site_nav:
+    problems.append("data.js navHTML menu links not parseable for nav check")
+for rel in ["index.html", "en/index.html"]:
+    links = _menu_links((ROOT / rel).read_text(errors="ignore"))
+    if links != _site_nav:
+        problems.append(f"homepage nav drift {rel}: {links} != site nav {_site_nav}")
+
+# 4) P1-2 generator protection: existing hand-maintained en pages must
+#    never be overwritten by generate_static.py / apply_en_static.py
+#    without the explicit --force-en opt-in, and the hand-written
+#    en/rules.html sections must still be present.
+_gen = (ROOT / "tools/generate_static.py").read_text()
+for marker in ["en_handmaintained_skipped", "--force-en"]:
+    if marker not in _gen:
+        problems.append(f"generate_static.py lost en protection marker {marker!r}")
+_apply = (ROOT / "tools/apply_en_static.py").read_text()
+if "--force-en" not in _apply:
+    problems.append("apply_en_static.py lost --force-en guard")
+_en_rules = (ROOT / "en/rules.html").read_text(errors="ignore")
+for sentinel in ["Idea pool, priority-verification pin, pagination",
+                 "Open ledger, consult before major changes, privacy tiers",
+                 "Reviews need evidence, eight articles on joining"]:
+    if sentinel not in _en_rules:
+        problems.append(f"en/rules.html hand-written section missing: {sentinel!r}")
 
 if problems:
     print(f"EN SYNC FAIL ({len(problems)})")

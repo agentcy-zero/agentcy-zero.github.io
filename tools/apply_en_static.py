@@ -17,6 +17,12 @@ from generate_static import translate_html, fix_en_links, ROOT
 
 def main():
     translate = "--translate" in sys.argv
+    if translate and "--force-en" not in sys.argv:
+        # P1-2: re-translating hand-maintained en pages mangles them;
+        # same destructive opt-in as generate_static.py --force-en.
+        print("refusing --translate over hand-maintained en pages; "
+              "add --force-en if you really mean it")
+        return 2
     changed = 0
     for f in sorted(glob.glob(os.path.join(ROOT, "en", "**", "*.html"), recursive=True)):
         s = open(f).read()
@@ -43,4 +49,4 @@ def main():
     print(f"en files changed: {changed}")
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)
