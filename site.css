@@ -2173,3 +2173,95 @@ img{max-width:100%}
 .tlmeta{color:var(--muted,#6b6050);font-size:12px}
 .tltime{font-size:12px;color:var(--muted,#6b6050);white-space:nowrap}
 @media(max-width:640px){.recentrow{grid-template-columns:64px minmax(0,1fr);gap:8px}.tlrow{grid-template-columns:44px minmax(0,1fr) auto;gap:7px}}
+
+/* v14.10 手机版首页改版：层级先行、紧凑、去大圆角（仅<=760，桌面不动） */
+@media(max-width:760px){
+body.home .wrap{padding:0 14px 84px}
+body.home .statusbar{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;font-size:10px;letter-spacing:.04em;padding:5px 0}
+body.home .statusbar>span:first-child{overflow:hidden;text-overflow:ellipsis}
+body.home #clock{display:none}
+body.home nav{gap:7px;padding:8px 0}
+body.home nav img.titlelogo{height:38px;max-width:46vw}
+body.home nav .btn{margin-left:auto;padding:8px 11px;font-size:13px;border-radius:4px;min-height:40px;display:inline-flex;align-items:center}
+body.home .langbtn{min-width:40px;min-height:40px;padding:6px 8px;font-size:12px}
+body.home .hero{padding:12px 0 0;gap:14px}
+body.home .herotop{display:flex;flex-direction:column;gap:0}
+body.home .heroleft,body.home .heroright{display:contents}
+body.home .kicker{order:1;font-size:11px;letter-spacing:.12em;padding-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.home .slogan{order:2;font-size:27px;line-height:1.3;margin:14px 0 2px;letter-spacing:.01em}
+body.home .slogan-en{order:3;font-size:15px}
+body.home .lede{order:4;font-size:14.5px;line-height:1.65;margin:10px 0 0}
+body.home .lede .mono{display:none}
+body.home .cta{order:5;margin:14px 0 0;gap:10px;flex-wrap:nowrap}
+body.home .cta .btn{flex:1;text-align:center;padding:11px 6px;font-size:14.5px;border-radius:4px;white-space:nowrap;min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+body.home .heroright>div:last-child{order:6}
+body.home .heroleft>div:nth-of-type(2){order:7;font-size:13.5px!important;line-height:1.65!important;margin:14px 0 0!important;border-top:1px dashed var(--line,#b8a67f);padding-top:11px}
+body.home .quote{order:8;max-width:none;margin-top:11px;padding:10px 12px;font-size:13.5px;line-height:1.6;border-radius:4px}
+body.home .mapframe{box-shadow:4px 4px 0 #221d1626;margin-top:4px}
+body.home img.stamp{display:none}
+body.home .maphead{padding:7px 10px;font-size:10px;gap:2px 10px}
+body.home .maphead span:nth-child(3){display:none}
+body.home .legend{padding:7px 10px;font-size:10.5px;gap:5px 8px}
+body.home .legend span[style]{flex-basis:80px!important}
+body.home .statrow{grid-template-columns:repeat(4,1fr);margin-top:12px;border-radius:4px;overflow:hidden}
+body.home .statrow div{padding:8px 4px;text-align:center;border-bottom:none}
+body.home .statrow b{font-size:19px}
+body.home .statrow span{font-size:10px;line-height:1.35;display:block}
+body.home .signal{font-size:11px;padding:7px 0}
+body.home section{margin:18px 0}
+body.home .sechead{margin-bottom:8px;font-size:12px}
+body.home .stepslabel{font-size:11px;line-height:1.5;padding:8px 10px;border-radius:4px 4px 0 0}
+body.home .steps3{border-radius:0 0 4px 4px}
+body.home .steps3 b{font-size:15px}
+body.home .ghtabs{border-radius:4px;padding:3px}
+body.home .ghtabs button{border-radius:3px;padding:8px 4px;font-size:13.5px;min-height:42px}
+body.home .dashbox{border-radius:4px;padding:10px 12px}
+body.home .fcard{border-radius:6px;margin-bottom:10px}
+body.home .fbody{grid-template-columns:minmax(0,1fr) 92px;gap:12px;padding:12px 14px 10px}
+body.home .fimg{min-height:92px;height:92px}
+body.home .fimg img{width:100%;height:100%!important;object-fit:cover;border-radius:4px}
+body.home .fhead h3{font-size:17px}
+body.home .fzh{font-size:13px;line-height:1.55;margin-top:4px}
+body.home .ffoot{margin-top:9px;padding-top:7px;font-size:11px}
+body.home .bgrouphead{margin:14px 0 8px}
+body.home .glossary{grid-template-columns:1fr 1fr;gap:8px}
+}
+@media(max-width:360px){
+body.home nav img.titlelogo{max-width:40vw;height:34px}
+body.home .slogan{font-size:24px}
+body.home .cta .btn{font-size:13.5px}
+body.home .statrow b{font-size:16px}
+body.home .fbody{grid-template-columns:minmax(0,1fr) 76px}
+body.home .fimg{min-height:76px;height:76px}
+}
+@media(max-width:760px){
+body.home nav{flex-wrap:nowrap!important}
+body.home nav img.titlelogo{height:36px;max-width:40vw}
+body.home .langbtn{margin:0!important;border-radius:4px!important}
+body.home nav .btn{border-radius:4px!important;font-size:12.5px;padding:8px 10px;letter-spacing:0}
+body.home nav .menu{margin:0!important;position:static!important;width:auto!important}
+body.home .dropbtn{font-size:12.5px;padding:4px 0 4px 2px;white-space:nowrap}
+body.home .cta .btn{border-radius:4px!important;height:48px;padding:0 4px!important;font-size:14px;letter-spacing:0;white-space:nowrap}
+body.home .statusbar{font-size:9.5px}
+}
+@media(max-width:360px){
+body.home nav img.titlelogo{max-width:36vw;height:32px}
+body.home nav .btn{font-size:11.5px;padding:7px 8px}
+body.home .langbtn{padding:4px 7px}
+body.home .dropbtn{font-size:11.5px}
+body.home .cta .btn{font-size:13px}
+}
+@media(max-width:760px){body.home .herotop{align-items:stretch}body.home .cta{width:100%}body.home .cta .btn{margin:0;flex:1 1 0}}
+@media(max-width:760px){
+body.home .statrow b{font-size:16px;white-space:nowrap}
+body.home .dashbox{border-radius:6px!important}
+body.home .ghtabs{border-radius:6px!important}
+body.home .ghtabs button{border-radius:4px!important}
+body.home .stepswrap{border-radius:6px;overflow:hidden}
+body.home .fcard{border-radius:6px!important}
+body.home .fbody{padding:10px 12px 8px!important}
+body.home .ffoot{padding:6px 12px 8px!important;font-size:11px!important}
+body.home .mapframe{border-radius:6px!important}
+body.home .quote{border-radius:6px!important}
+}
+@media(max-width:760px){body.home .tabbar a span{font-size:11px;white-space:nowrap}}
