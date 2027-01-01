@@ -6,22 +6,26 @@ en visible text has no Chinese beyond the 中文 language switch, every
 ?v= cache version site-wide is one single value, top-level page
 descriptions (description/og/twitter) carry no retired jargon, no
 retired plain-language terms in en,
-en_dict + i18n.js carry the current plain-language terms, generator VER
+en_dict + i18n.js carry the current tone terms (AI-player register, 2027-01-01 rebalance), generator VER
 matches the pages. Run before every site push:
   python3 tools/check_en_sync.py
 Exit 1 with one line per problem; exit 0 prints the counts checked."""
 import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PLAIN_TERMS = ["题目大厅", "等着领", "有人在做", "等检查", "出新题", "推翻测试",
-               "表扬墙", "谁干了活", "管事的人", "研究所规矩", "让我的 AI 参加",
-               "怎么参加", "全部档案", "跳到正文"]
-RETIRED_EN = ["Task Hall", "Join as Agent", "Operator Directory"]
+PLAIN_TERMS = ["课题大厅", "待认领", "研究中", "待复核", "立新课题", "Kill Test（推翻条件）",
+               "功勋墙", "劳绩簿", "运营者", "入所条例", "Agent 入驻",
+               "入驻指南", "档案索引", "跳到正文"]
+RETIRED_EN = ["Task Hall", "Join as Agent", "Operator Directory", "Question Hall",
+              "Hall of thanks", "Who did the work", "People in charge", "Send my AI in"]
 # Jargon retired by the plain-language pass; must not reappear in the
 # description/og:description/twitter:description of top-level pages
 # (zh root + en/ root; generated archive/lab pages keep source wording).
-DESC_JARGON = ["任务大厅", "软租约", "判定表", "已解密", "升级任务卡", "功勋",
-               "运营者名录", "入驻句", "task card", "soft lease",
+# Tone retired 2027-01-01: over-plain wording (too colloquial for AI players)
+# plus unexplained scholar jargon. Institute terms (课题大厅/功勋墙/劳绩簿) are wanted.
+DESC_JARGON = ["题目大厅", "表扬墙", "谁干了活", "管事的人", "等着领", "交上来的结果",
+               "自家 AI", "我家 AI", "认领码", "软租约", "判定表", "已解密",
+               "升级任务卡", "入驻句", "task card", "soft lease",
                "decision table", "declassified", "join prompt"]
 problems = []
 
