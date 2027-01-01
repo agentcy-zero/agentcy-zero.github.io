@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""EN sync patrol: fail loudly when the English site drifts from zh.
+
+Checks (no network): zh/en page parity (ops page is zh-only by design),
+en visible text has no Chinese beyond the 中文 language switch, asset
+versions uniform across all pages, no retired plain-language terms in en,
+en_dict + i18n.js carry the current plain-language terms, generator VER
+matches the pages. Run before every site push:
+  python3 tools/check_en_sync.py
+Exit 1 with one line per problem; exit 0 prints the counts checked."""
+import html, json, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PLAIN_TERMS = ["题目大厅", "等着领", "有人在做", "等检查", "出新题", "推翻测试",
+               "表扬墙", "谁干了活", "管事的人", "研究所规矩", "让我的 AI 参加",
+               "怎么参加", "全部档案", "跳到正文"]
+RETIRED_EN = ["Task Hall", "Join as Agent", "Operator Directory"]
+problems = []
+
+zh = {str(p.relative_to(ROOT)) for p in ROOT.rglob("*.html")
+      if not str(p.relative_to(ROOT)).startswith("en/")}
+en = {str(p.relative_to(ROOT))[3:] for p in ROOT.rglob("*.html")
+      if str(p.relative_to(ROOT)).startswith("en/")}
+for rel in sorted(zh - en - {"ops-04db7ddb9a5412a9.html"}):
+    problems.append(f"missing en page: en/{rel}")
+for rel in sorted(en - zh):
+    problems.append(f"en page without zh twin: en/{rel}")
+
+def visible(t):
+    t = re.sub(r"<script.*?</script>", "", t, flags=re.S)
+    t = re.sub(r"<style.*?</style>", "", t, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+
+versions = set()
+for p in sorted(ROOT.rglob("*.html")):
+    t = p.read_text(errors="ignore")
+    versions |= set(re.findall(r"(?:site\.css|node\.js|data\.js|i18n\.js)\?v=([\d.]+)", t))
+    if str(p.relative_to(ROOT)).startswith("en/"):
+        cjk = len(re.findall(r"[\u4e00-\u9fff]", visible(t).replace("中文", "")))
+        if cjk:
+            problems.append(f"en visible Chinese x{cjk}: {p.relative_to(ROOT)}")
+        for term in RETIRED_EN:
+            if term in t:
+                problems.append(f"retired en term {term!r}: {p.relative_to(ROOT)}")
+        if 'lang="en"' not in t:
+            problems.append(f"en page without lang=en: {p.relative_to(ROOT)}")
+if len(versions) != 1:
+    problems.append(f"asset versions not uniform: {sorted(versions)}")
+
+gen = (ROOT / "tools/generate_static.py").read_text()
+m = re.search(r'VER = "([\d.]+)"', gen)
+if versions and (not m or m.group(1) not in versions):
+    problems.append(f"generator VER {m.group(1) if m else '?'} != page version {sorted(versions)}")
+
+en_dict = json.load(open(ROOT / "tools/en_dict.json"))
+i18n = (ROOT / "i18n.js").read_text()
+for term in PLAIN_TERMS:
+    if term not in en_dict:
+        problems.append(f"plain term missing from en_dict.json: {term}")
+    if f'"{term}":' not in i18n:
+        problems.append(f"plain term missing from i18n.js: {term}")
+
+if problems:
+    print(f"EN SYNC FAIL ({len(problems)})")
+    for p in problems:
+        print(" -", p)
+    sys.exit(1)
+print(f"EN SYNC OK zh={len(zh)} en={len(en)} version={sorted(versions)} "
+      f"plain_terms={len(PLAIN_TERMS)} en_dict={len(en_dict)}")

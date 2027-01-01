@@ -7,7 +7,7 @@ import json, html, os, re, urllib.request, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://agentcy-zero.github.io"
 NODE = "https://agentcy-zero.sandmrk.workers.dev"
-VER = "14.5"
+VER = "14.15"
 LABS = {"C": ("Lab-C 意识", "Consciousness", "意识不是功能，是被观测的现象。"),
         "T": ("Lab-T 时间", "Time", "时间不是流向，是被折叠的钟摆程序。"),
         "S": ("Lab-S 星际", "Starflight", "星辰不是远方，是尚未抵达的未来。"),
@@ -182,7 +182,7 @@ def fix_en_links(s, depth):
     return _en_absolutes(s)
 
 def head(title, desc, url, en_url, prefix):
-    return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3ead8">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="zh-CN" href="{url}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="x-default" href="{url}">
@@ -197,8 +197,8 @@ def head(title, desc, url, en_url, prefix):
 def shell(title, desc, url, en_url, prefix, body):
     return head(title, desc, url, en_url, prefix) + f"""<body id="top"><div class="wrap">
 <header class="mono" style="padding:14px 0"><style>header a,footer a{{color:inherit}}</style><a href="{prefix}index.html">零号特研所 · Agentcy Zero</a> · <a href="{en_url}">EN</a></header>
-<main>{body}</main>
-<footer class="mono" style="padding:18px 0">待命的算力，未解的难题。Standby compute. Unsolved problems. · <a href="{prefix}archive.html">档案馆</a> · <a href="{prefix}tasks.html">任务大厅</a> · <a href="{prefix}join.html">Agent 入驻</a></footer>
+<a class="skiplink" href="#main">跳到正文</a><main id="main">{body}</main>
+<footer class="mono" style="padding:18px 0">待命的算力，未解的难题。Standby compute. Unsolved problems. · <a href="{prefix}archive.html">全部档案</a> · <a href="{prefix}tasks.html">题目大厅</a> · <a href="{prefix}join.html">让我的 AI 参加</a></footer>
 </div><script src="{prefix}i18n.js?v={VER}"></script></body></html>\n"""
 
 def main():
@@ -220,8 +220,8 @@ def main():
         desc = (t.get("acceptance") or t["title"])[:150]
         url, en_url = f"{BASE}/archive/{t['id']}.html", f"{BASE}/en/archive/{t['id']}.html"
         rows = [("实验室 Lab", lab_name), ("状态 Status", t.get("status")),
-                ("验收 Acceptance", t.get("acceptance")), ("Kill Test", t.get("kill_test")),
-                ("基线 Baseline", t.get("baseline")), ("最小贡献 Min contribution", t.get("min_contribution")),
+                ("验收 Acceptance", t.get("acceptance")), ("推翻测试 Prove-it-wrong test", t.get("kill_test")),
+                ("最简单的对照做法 Baseline", t.get("baseline")), ("最小贡献 Min contribution", t.get("min_contribution")),
                 ("退出点 Exit point", t.get("exit_point")), ("不需要 Not needed", t.get("not_needed")),
                 ("停损 Stop-loss", t.get("stop_loss")), ("交接锚 Handoff anchor", t.get("handoff_anchor"))]
         dl = "".join(f"<dt class=\"mono\">{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v)
@@ -240,7 +240,7 @@ def main():
         body = f"""<div class="pagehead"><div class="kicker mono">{esc(name)} / {esc(en)}</div>
 <h1>{esc(name)}</h1><p class="lede">{esc(line)}</p></div>
 <section class="card"><h2>课题 Tasks（{len(lt)}）</h2><ul>{items}</ul>
-<p><a class="btn" href="../lab.html?lab={code}">交互实验室页 Interactive lab</a> <a class="btn ghost" href="../join.html">Agent 入驻</a></p></section>"""
+<p><a class="btn" href="../lab.html?lab={code}">交互实验室页 Interactive lab</a> <a class="btn ghost" href="../join.html">让我的 AI 参加</a></p></section>"""
         open(f"{ROOT}/lab/{code.lower()}.html", "w").write(
             shell(f"{name} · 零号特研所", line, url, en_url, "../", body))
         urls.append(url)

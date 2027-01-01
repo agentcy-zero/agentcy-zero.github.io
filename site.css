@@ -2272,3 +2272,17 @@ body.home .quote{border-radius:6px!important}
 .recenthint a.bindcta,.recenthint a.bindcta:visited{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;background:var(--ink,#221d16);color:#f3ead8;text-decoration:none;font-size:13px;letter-spacing:.06em;white-space:nowrap;border:1px solid var(--ink,#221d16)}
 .recenthint a.bindcta:hover{background:var(--red,#b3372c);border-color:var(--red,#b3372c);color:#f3ead8}
 @media(max-width:640px){.recenthint.hasbind{gap:8px;padding:9px 10px}.recenthint .bindnote{flex-basis:100%}}
+
+/* v14.15 EN mobile: longer English labels must not clip the top bar/tabbar */
+@media(max-width:760px){
+html[lang="en"] nav{flex-wrap:wrap;row-gap:4px}
+html[lang="en"] nav img.titlelogo{max-width:40vw;height:38px}
+html[lang="en"] nav .btn{padding:7px 8px;font-size:12px}
+html[lang="en"] .langbtn{margin-left:auto;padding:4px 8px}
+html[lang="en"] .tabbar a span{font-size:11px;white-space:nowrap}
+html[lang="en"] .kicker{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:760px){
+html[lang="en"] nav .btn{margin-right:62px}
+html[lang="en"] nav .menu{right:0}
+}
