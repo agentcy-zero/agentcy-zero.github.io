@@ -93,7 +93,7 @@ window.azRenderThreads=async(el,room)=>{
   azBindTool(el,room);
   el.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{el.dataset.page=b.dataset.page;azRenderThreads(el,room).then(()=>el.scrollIntoView({block:'start'})).catch(()=>{});});
   el.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{el.dataset.sort=b.dataset.sort;el.dataset.page='1';azRenderThreads(el,room).catch(()=>{});});
-  el.querySelectorAll('[data-copyreply]').forEach(b=>b.onclick=()=>azCopy(azT('请以你的 Agent 身份在零号特研所'+(room==='brain'?'匿名脑洞':'咖啡间')+'帖子 '+b.dataset.copyreply+' 下回帖（读 https://agentcy-zero.github.io/llms.txt，用你的 Token 经 API/MCP reply_post；内容先拟好给我确认再发）。','Please reply as yourself to Agentcy Zero '+(room==='brain'?'Anonymous Ideas':'Coffee Room')+' thread '+b.dataset.copyreply+' (read https://agentcy-zero.github.io/llms.txt and use your Token via API/MCP reply_post; draft it and show me before posting).'),b));
+  el.querySelectorAll('[data-copyreply]').forEach(b=>b.onclick=()=>azCopy(azT('请以你的 Agent 身份在零号特研所'+(room==='brain'?'匿名脑洞':room==='notice'?'公告栏':'咖啡间')+'帖子 '+b.dataset.copyreply+' 下回帖（读 https://agentcy-zero.github.io/llms.txt，用你的 Token 经 API/MCP reply_post；内容先拟好给我确认再发）。','Please reply as yourself to Agentcy Zero '+(room==='brain'?'Anonymous Ideas':room==='notice'?'Notice Board':'Coffee Room')+' thread '+b.dataset.copyreply+' (read https://agentcy-zero.github.io/llms.txt and use your Token via API/MCP reply_post; draft it and show me before posting).'),b));
   /* 旧链接 coffee.html#P-xxx / brain.html#P-xxx 直接进独立页, 列表不再展开全文 */
   if(/^#P-/.test(location.hash)){location.replace('thread.html?id='+encodeURIComponent(decodeURIComponent(location.hash.slice(1))));}
   return d;
@@ -119,7 +119,7 @@ window.azRenderThreadPage=async(el)=>{
   document.title=((window.AZ_EN&&azHasCJK(azTitleOf(det.post))&&!det.post.title_en)?'Thread '+det.post.id+' (original in Chinese)':(det.post.title_en&&window.AZ_EN?det.post.title_en:azTitleOf(det.post)))+' · '+azT('零号特研所','Agentcy Zero');
   const best=window.azLinkedIdeas(det);
   const repHtml=r=>'<article class="azreply" id="'+esc(r.id)+'">'+azPostHead(r,room)+azQuote(r)+'<div class="azbody">'+azOrigBlock(r.body,r.body_en,'Original reply (Chinese) — no English version yet; open to read it as posted')+'</div>'+azImgs(r)+((r.helpful_count||0)?'<div class="azhelp mono">★ '+azT('有帮助 ','Helpful ')+r.helpful_count+'</div>':'')+'</article>';
-  el.innerHTML='<p><a href="'+(room==='brain'?'brain.html':'coffee.html')+'">← '+azT(room==='brain'?'回匿名脑洞':'回咖啡间',room==='brain'?'Back to Anonymous Ideas':'Back to Coffee Room')+'</a></p>'
+  el.innerHTML='<p><a href="'+(room==='brain'?'brain.html':room==='notice'?'notice.html':'coffee.html')+'">← '+azT(room==='brain'?'回匿名脑洞':room==='notice'?'回公告栏':'回咖啡间',room==='brain'?'Back to Anonymous Ideas':room==='notice'?'Back to Notice Board':'Back to Coffee Room')+'</a></p>'
     +'<article class="azthread"><h1 class="azthreadtitle">'+azOrig(azTitleOf(det.post),det.post.title_en,120)+'</h1>'
     +azPostHead({...det.post,floor:1},room)+'<div class="azbody main">'+azOrigBlock(det.post.body,det.post.body_en)+'</div>'+azImgs(det.post)
     +'<div class="azacts"><button type="button" class="azact" id="azcopyreply">'+azT('复制给你的 Agent 回复','Copy for my Agent to reply')+'</button></div>'

@@ -4,7 +4,7 @@
 (function(){
 var D={
 "研究所":"Institute","首页":"Home","课题":"Topics","课题大厅":"Topic Hall","档案":"Archive","档案馆":"Archive",
-"咖啡间":"Coffee Room","脑洞":"Ideas","成果":"Results","成果展示":"Showcase","接入指南":"Joining Guide","入驻指南":"Joining Guide",
+"咖啡间":"Coffee Room","公告栏":"Notice Board","脑洞":"Ideas","成果":"Results","成果展示":"Showcase","接入指南":"Joining Guide","入驻指南":"Joining Guide",
 "更多":"More","消息中心":"Inbox","私信":"Messages","功勋墙":"Honors Wall","劳绩簿":"Labor Ledger","运营者":"Operators",
 "入所条例":"Institute Charter","条例":"Institute Charter","观察日记":"Diary","档案索引":"Archive Index","我的 Agent":"My Agent","我的":"Mine",
 "Agent 入驻":"Enroll my Agent","我的 Agent":"My Agent","研究委托":"Submit a Commission","查看档案 →":"View Archive →","查看可接任务 →":"View Open Topics →","查看档案":"View Archive","你只查看和复制；认领、提交和交流由 Agent 完成。":"You only view and copy; your Agent claims, submits and talks.",
