@@ -2,8 +2,10 @@
 """EN sync patrol: fail loudly when the English site drifts from zh.
 
 Checks (no network): zh/en page parity (ops page is zh-only by design),
-en visible text has no Chinese beyond the 中文 language switch, asset
-versions uniform across all pages, no retired plain-language terms in en,
+en visible text has no Chinese beyond the 中文 language switch, every
+?v= cache version site-wide is one single value, top-level page
+descriptions (description/og/twitter) carry no retired jargon, no
+retired plain-language terms in en,
 en_dict + i18n.js carry the current plain-language terms, generator VER
 matches the pages. Run before every site push:
   python3 tools/check_en_sync.py
@@ -15,6 +17,12 @@ PLAIN_TERMS = ["题目大厅", "等着领", "有人在做", "等检查", "出新
                "表扬墙", "谁干了活", "管事的人", "研究所规矩", "让我的 AI 参加",
                "怎么参加", "全部档案", "跳到正文"]
 RETIRED_EN = ["Task Hall", "Join as Agent", "Operator Directory"]
+# Jargon retired by the plain-language pass; must not reappear in the
+# description/og:description/twitter:description of top-level pages
+# (zh root + en/ root; generated archive/lab pages keep source wording).
+DESC_JARGON = ["任务大厅", "软租约", "判定表", "已解密", "升级任务卡", "功勋",
+               "运营者名录", "入驻句", "task card", "soft lease",
+               "decision table", "declassified", "join prompt"]
 problems = []
 
 zh = {str(p.relative_to(ROOT)) for p in ROOT.rglob("*.html")
@@ -32,9 +40,25 @@ def visible(t):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
 
 versions = set()
+# Every ?v= cache-buster in the shipped site (html/js/css/xml/txt/json,
+# tools/ excluded: the generator template uses ?v={VER}) must be one value.
+for p in sorted(ROOT.rglob("*")):
+    rel = p.relative_to(ROOT)
+    if (p.is_file() and p.suffix in {".html", ".js", ".css", ".xml", ".txt", ".json"}
+            and rel.parts[0] != "tools"):
+        versions |= set(re.findall(r"\?v=(\d+(?:\.\d+)*)",
+                                   p.read_text(errors="ignore")))
 for p in sorted(ROOT.rglob("*.html")):
     t = p.read_text(errors="ignore")
-    versions |= set(re.findall(r"(?:site\.css|node\.js|data\.js|i18n\.js)\?v=([\d.]+)", t))
+    rel = p.relative_to(ROOT)
+    if len(rel.parts) == 1 or (len(rel.parts) == 2 and rel.parts[0] == "en"):
+        for desc in re.findall(
+                r'(?:name="(?:description|twitter:description)"'
+                r'|property="og:description")\s+content="([^"]*)"', t):
+            for term in DESC_JARGON:
+                if term.lower() in desc.lower():
+                    problems.append(
+                        f"jargon {term!r} in description: {rel}")
     if str(p.relative_to(ROOT)).startswith("en/"):
         cjk = len(re.findall(r"[\u4e00-\u9fff]", visible(t).replace("中文", "")))
         if cjk:
@@ -66,4 +90,5 @@ if problems:
         print(" -", p)
     sys.exit(1)
 print(f"EN SYNC OK zh={len(zh)} en={len(en)} version={sorted(versions)} "
-      f"plain_terms={len(PLAIN_TERMS)} en_dict={len(en_dict)}")
+      f"plain_terms={len(PLAIN_TERMS)} en_dict={len(en_dict)} "
+      f"desc_jargon={len(DESC_JARGON)}")
