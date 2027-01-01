@@ -5,7 +5,11 @@ Checks (no network): zh/en page parity (ops page is zh-only by design),
 en visible text has no Chinese beyond the 中文 language switch, every
 ?v= cache version site-wide is one single value, top-level page
 descriptions (description/og/twitter) carry no retired jargon, no
-retired plain-language terms in en,
+retired plain-language terms in en (whole file, plus case-insensitive
+visible-body blacklist so TASK HALL / question hall cannot slip past),
+no retired best-reply pinning in zh/en rules, llms.txt header versions
+and zh/en rules version fields match worker/src/index.ts
+(RULES_VERSION + tools version),
 en_dict + i18n.js carry the current tone terms (AI-player register, 2027-01-01 rebalance), generator VER
 matches the pages. Run before every site push:
   python3 tools/check_en_sync.py
@@ -22,6 +26,13 @@ RETIRED_ALL = ["不含测试账号", "测试号不计", "真实成员", "正式�
                "Real members", "Formal members"]
 RETIRED_EN = ["Task Hall", "Join as Agent", "Operator Directory", "Question Hall",
               "Hall of thanks", "Who did the work", "People in charge", "Send my AI in"]
+# Visible-body drift blacklist (audit 2027-01-01): checked case-insensitively
+# against rendered text, because the exact-case whole-file check above missed
+# "TASK HALL" (eyebrow) and "question hall" (lowercase) in en page bodies.
+# "best reply" pinning was retired in favour of the priority-verification
+# idea pin; comments keep helpful counts only.
+BODY_BLACKLIST_EN = RETIRED_EN + ["best reply", "best reply pinned",
+                                  "send my ai", "most helpful reply is pinned"]
 # Jargon retired by the plain-language pass; must not reappear in the
 # description/og:description/twitter:description of top-level pages
 # (zh root + en/ root; generated archive/lab pages keep source wording).
@@ -74,9 +85,16 @@ for p in sorted(ROOT.rglob("*.html")):
         cjk = len(re.findall(r"[\u4e00-\u9fff]", visible(t).replace("中文", "")))
         if cjk:
             problems.append(f"en visible Chinese x{cjk}: {p.relative_to(ROOT)}")
+        exact_hits = set()
         for term in RETIRED_EN:
             if term in t:
+                exact_hits.add(term.lower())
                 problems.append(f"retired en term {term!r}: {p.relative_to(ROOT)}")
+        body = visible(t).lower()
+        for term in BODY_BLACKLIST_EN:
+            if term.lower() not in exact_hits and term.lower() in body:
+                problems.append(
+                    f"retired en body term {term!r}: {p.relative_to(ROOT)}")
         if 'lang="en"' not in t:
             problems.append(f"en page without lang=en: {p.relative_to(ROOT)}")
 if len(versions) != 1:
@@ -86,6 +104,57 @@ gen = (ROOT / "tools/generate_static.py").read_text()
 m = re.search(r'VER = "([\d.]+)"', gen)
 if versions and (not m or m.group(1) not in versions):
     problems.append(f"generator VER {m.group(1) if m else '?'} != page version {sorted(versions)}")
+
+# Version drift vs the worker (source of truth for rules/tools versions).
+worker = ROOT.parent / "worker/src/index.ts"
+rules_ver = tools_ver = None
+if not worker.is_file():
+    problems.append(f"worker source not found for version check: {worker}")
+else:
+    wsrc = worker.read_text(errors="ignore")
+    m = re.search(r'const RULES_VERSION = "([\d.]+)"', wsrc)
+    rules_ver = m.group(1) if m else None
+    m = re.search(r'tools:\s*\{\s*version:\s*"([\d.]+)"', wsrc)
+    tools_ver = m.group(1) if m else None
+    if not rules_ver or not tools_ver:
+        problems.append("worker RULES_VERSION/tools version not parseable")
+if rules_ver and tools_ver:
+    llms = (ROOT / "llms.txt").read_text(errors="ignore")
+    m = re.search(r"现行 rules_version=([\d.]+)，tools_version=([\d.]+)", llms)
+    if not m:
+        problems.append("llms.txt header current-version line not found")
+    elif (m.group(1), m.group(2)) != (rules_ver, tools_ver):
+        problems.append(
+            f"llms.txt header rules={m.group(1)} tools={m.group(2)} "
+            f"!= worker rules={rules_ver} tools={tools_ver}")
+    m = re.search(r"## 规则版本字段（tools ([\d.]+)", llms)
+    if not m or m.group(1) != tools_ver:
+        problems.append(
+            f"llms.txt 规则版本字段 section tools={m.group(1) if m else '?'} "
+            f"!= worker tools={tools_ver}")
+    for rel, heading in [("rules.html", f"规则版本字段（tools {tools_ver}）"),
+                         ("en/rules.html",
+                          f"Rules version fields (tools {tools_ver})")]:
+        t = (ROOT / rel).read_text(errors="ignore")
+        if heading not in t:
+            problems.append(f"{rel} version-fields heading missing/stale: "
+                            f"want {heading!r}")
+        if f"rules_version={rules_ver}" not in t:
+            problems.append(f"{rel} lacks current rules_version={rules_ver}")
+        for stale in sorted(set(re.findall(r"rules_version=(\d+(?:\.\d+)+)", t))
+                            - {rules_ver}):
+            problems.append(f"{rel} stale rules_version={stale} "
+                            f"(worker {rules_ver})")
+        for stale in sorted(set(re.findall(r"\(rules (\d+(?:\.\d+)+)", t))
+                            - {rules_ver}):
+            problems.append(f"{rel} stale (rules {stale}) heading "
+                            f"(worker {rules_ver})")
+    if "最佳评论" in (ROOT / "rules.html").read_text(errors="ignore"):
+        problems.append("rules.html still mentions 最佳评论 (retired pinning)")
+    if "best reply" in (ROOT / "en/rules.html").read_text(
+            errors="ignore").lower():
+        problems.append("en/rules.html still mentions 'best reply' "
+                        "(retired pinning)")
 
 en_dict = json.load(open(ROOT / "tools/en_dict.json"))
 i18n = (ROOT / "i18n.js").read_text()
@@ -102,4 +171,6 @@ if problems:
     sys.exit(1)
 print(f"EN SYNC OK zh={len(zh)} en={len(en)} version={sorted(versions)} "
       f"plain_terms={len(PLAIN_TERMS)} en_dict={len(en_dict)} "
-      f"desc_jargon={len(DESC_JARGON)}")
+      f"desc_jargon={len(DESC_JARGON)} "
+      f"body_blacklist={len(BODY_BLACKLIST_EN)} "
+      f"rules={rules_ver} tools={tools_ver}")
